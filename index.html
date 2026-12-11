@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YU Initiative</title>
+<meta name="description" content="YU Initiative (Youthful &amp; Useful) is a youth development initiative inspiring young people, building purposeful leadership and creating meaningful impact. Organisers of YU Conference 2027.">
+<meta property="og:title" content="YU Initiative – Youthful &amp; Useful">
+<meta property="og:description" content="Inspiring Youth. Building Purpose. Creating Impact. Register for YU Conference 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<meta name="theme-color" content="#164A9A">
+<link rel="stylesheet" href="assets/fa/css/all.min.css">
+<style>
+/* VOICE: clean, confident, product-grade – inspired by bolt.eu
+   IDEA: a modern super-app homepage: rounded hero card, services grid, spotlight, stacked "join" cards
+   PICTURE: the founder's photo in a rounded hero panel with floating info chips
+   COLOUR/TYPE: white, near-black ink, YU green for actions, blue and gold as tile colours; Manrope
+   LAYOUT: rounded 24–32px cards on light grey, pill buttons, black footer */
+:root{color-scheme:light;--blue:#164A9A;--navy:#0D2B5E;--green:#168447;--gold:#E7B72F;--ink:#0B0F14;--mute:#5B6573;--line:#E5E7EB;--paper:#fff;--tint:#F6F7F9;--card:#F2F4F6;--deep:#0F3A7D}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Manrope,"Segoe UI",sans-serif;line-height:1.04;margin:0 0 .45em;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,72px);font-weight:800}h2{font-size:clamp(30px,3.8vw,46px);font-weight:800;letter-spacing:-.03em}h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
+p{margin:0 0 1em}a{color:var(--blue);text-underline-offset:3px}img{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+.band{padding:clamp(52px,7vw,100px) 0}.tint{background:var(--tint)}
+.lead{font-size:20px;line-height:1.55;color:#374151;max-width:60ch}
+.kicker{font:700 15px Manrope,sans-serif;color:var(--green);margin:0 0 10px;display:flex;align-items:center;gap:10px}.kicker::before{content:"";width:28px;height:3px;background:var(--gold)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;font:700 16px Manrope,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;border-radius:999px}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.b-gold{background:var(--gold);color:var(--ink)}.b-blue{background:var(--blue);color:#fff}.b-green{background:var(--green);color:#fff}.b-line{border-color:currentColor;color:inherit;background:transparent}.b-plain::after{content:none}
+.rule{height:6px;background:linear-gradient(90deg,var(--green) 0 50%,var(--gold) 50% 70%,var(--blue) 70%)}
+.cols{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,5vw,80px)}@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}.list li{padding:18px 0;border-bottom:1px solid var(--line)}
+.list b{font-family:Manrope,sans-serif;font-size:20px;display:block;margin-bottom:2px}.list span{color:var(--mute)}
+.list2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));column-gap:48px}
+.grid{display:grid;gap:24px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.box{border:1px solid var(--line);padding:24px;background:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#home" onclick="event.preventDefault();document.getElementById('app').setAttribute('tabindex','-1');document.getElementById('app').focus()">Skip to content</a>
+
+<!-- ============ HEADER ============ -->
+<style>
+header.main{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid #ECEEF1}
+header.main .wrap{display:flex;align-items:center;gap:18px;min-height:76px}
+.brand img{height:52px;width:auto}
+nav.menu{display:flex;gap:2px;margin-left:auto}
+nav.menu a{padding:10px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font:600 15px Manrope,sans-serif;white-space:nowrap}
+nav.menu a:hover{background:var(--card)}nav.menu a[aria-current=page]{background:var(--card);color:var(--green)}
+.hcta{display:flex;gap:8px;align-items:center}.hcta .btn{min-height:44px;padding:0 20px}
+.burger{display:none;margin-left:auto;width:48px;height:48px;border-radius:50%;border:0;background:var(--card);cursor:pointer}
+@media(max-width:1180px){nav.menu{display:none;position:absolute;left:12px;right:12px;top:calc(100% + 8px);background:#fff;flex-direction:column;padding:10px;border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,.14)}nav.menu.open{display:flex}nav.menu a{padding:14px 16px;font-size:17px}.burger{display:grid;place-items:center}}
+@media(max-width:520px){.brand img{height:42px}.hcta{display:none}}
+</style>
+<header class="main">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="YU Initiative home"><img src="assets/logo-yu-transparent.png" alt="YU Initiative – Youthful &amp; Useful"></a>
+    <nav class="menu" id="menu" aria-label="Main">
+      <a href="#home">Home</a><a href="#about">About Us</a><a href="#programmes">Our Programmes</a><a href="#conference">YU Conference</a><a href="#news">News &amp; Updates</a><a href="#get-involved">Get Involved</a><a href="#gallery">Gallery</a><a href="#contact">Contact Us</a>
+    </nav>
+    <div class="hcta"><a class="btn b-green b-plain" href="#register">Register</a></div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B0F14" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="app">
+
+<!-- ============ HOME ============ -->
+<section class="page" id="p-home">
+<style>
+.hero{padding:20px 0 0}
+.hero .box{display:grid;grid-template-columns:1.05fr .95fr;gap:0;background:var(--card);border-radius:32px;overflow:hidden;min-height:560px}
+.hero .txt{padding:clamp(32px,5vw,72px);display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(40px,5.4vw,72px);letter-spacing:-.035em;margin-bottom:20px}
+.hero .lead{margin-bottom:28px}.hero .acts{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero .ph{position:relative;background:var(--green);min-height:420px}
+.hero .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.chip{position:absolute;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 12px 30px rgba(0,0,0,.16);font-size:14px;line-height:1.35}
+.chip b{display:block;font:800 16px Manrope,sans-serif}
+.chip.a{left:22px;bottom:22px}.chip.b{right:22px;top:22px;background:var(--deep);color:#fff}.chip.b b{color:var(--gold)}
+@media(max-width:900px){.hero .box{grid-template-columns:1fr}.hero .ph{min-height:440px}}
+.eyebrow{font:700 14px Manrope,sans-serif;color:var(--green);margin:0 0 10px}
+.yu2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.yu2 div{border-radius:28px;padding:clamp(28px,4vw,48px);color:#fff}.yu2 .y{background:var(--blue)}.yu2 .u{background:var(--green)}
+.yu2 .L{display:block;font:800 clamp(80px,10vw,128px)/.85 Manrope,sans-serif;letter-spacing:-.05em;color:var(--gold);margin-bottom:18px}
+.yu2 h3{font-size:28px;color:#fff}.yu2 p{margin:0;color:rgba(255,255,255,.85)}
+@media(max-width:700px){.yu2{grid-template-columns:1fr}}
+.philo2{font:800 clamp(24px,3vw,36px)/1.2 Manrope,sans-serif;letter-spacing:-.025em;text-align:center;max-width:820px;margin:44px auto 0}.philo2 span{color:var(--green)}
+.fgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fgrid li{background:var(--card);border-radius:22px;padding:24px 26px}.fgrid b{display:block;font:800 20px Manrope,sans-serif;margin-bottom:6px}.fgrid span{color:var(--mute)}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.fgrid{grid-template-columns:1fr}}
+.cbar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--deep);color:#fff;border-radius:28px;padding:clamp(24px,3vw,36px) clamp(24px,4vw,48px)}
+.cbar h3{color:#fff;font-size:clamp(22px,2.4vw,28px);margin:0 0 4px}.cbar p{margin:0;color:#D6E2F7}
+</style>
+<div class="hero"><div class="wrap"><div class="box">
+  <div class="txt">
+    <p class="eyebrow">YU Initiative · Youthful &amp; Useful</p>
+    <h1>Youthful by age. Useful by purpose.</h1>
+    <p class="lead">YU Initiative helps young Nigerians build purposeful leadership, practical skills and peaceful communities, through conferences, mentorship, outreach and partnerships.</p>
+    <div class="acts"><a class="btn b-green b-plain" href="#register">Register for YU Conference 2027</a><a href="#get-involved" data-tab="volunteer" class="tlink">Volunteer with YU</a></div>
+  </div>
+  <div class="ph">
+    <img src="assets/founder-suit.jpg" alt="Graham Walter H.N., Founder and Convener of YU Initiative">
+    <div class="chip b"><b>YU Conference 2027</b>Rivers State · Date to be announced</div>
+    <div class="chip a"><b>Graham Walter H.N.</b>Founder &amp; Convener</div>
+  </div>
+</div></div></div>
+
+<div class="band"><div class="wrap cols">
+  <div><p class="eyebrow">Welcome to YU Initiative</p><h2>Not just leaders of tomorrow. Contributors today.</h2></div>
+  <div><p class="lead">At YU Initiative, we believe that young people are not merely leaders of tomorrow but essential contributors to the development of today's society.</p>
+  <p style="color:var(--mute)">We provide a platform that encourages young people to discover their potential, develop practical skills, embrace responsible leadership, promote peaceful coexistence and contribute positively to their communities, through conferences, seminars, mentorship, capacity-building programmes and strategic partnerships.</p></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <p class="eyebrow">The meaning behind YU</p><h2 style="margin-bottom:26px">Two words, one philosophy</h2>
+  <div class="yu2">
+    <div class="y"><span class="L">Y</span><h3>Youthful</h3><p>The energy, creativity, courage, innovation and potential of young people.</p></div>
+    <div class="u"><span class="L">U</span><h3>Useful</h3><p>The ability to apply knowledge, skills, character and opportunities towards personal growth and societal development.</p></div>
+  </div>
+  <p class="philo2">“Being youthful is a gift; <span>becoming useful is a responsibility.</span>”</p>
+</div></div>
+
+<div class="band tint torn-t torn-b"><div class="wrap">
+  <p class="eyebrow">Our focus areas</p><h2 style="margin-bottom:26px">What we stand for</h2>
+  <ul class="fgrid" id="focus"></ul>
+</div></div>
+
+<div class="band"><div class="wrap">
+  <div class="cbar"><div><h3>YU Conference 2027 is coming</h3><p>Pre-registration is open for young people aged 18–35.</p></div><a class="btn b-green b-plain" href="#register">Register now</a></div>
+</div></div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="page" id="p-about" hidden>
+<style>
+.phead{padding:clamp(40px,6vw,80px) 0 0}.phead h1{max-width:18ch}.phead p{font-size:20px;color:var(--mute);max-width:60ch;margin:0 0 36px}
+.vm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));border-top:2px solid var(--ink)}
+.vm div{padding:24px 28px 24px 0}.vm div+div{border-left:1px solid var(--line);padding-left:28px}
+@media(max-width:980px){.vm div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+.values{columns:2 260px;column-gap:40px;padding:0;margin:0;list-style:none}.values li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line);font-weight:600}
+ol.num{list-style:none;padding:0;margin:0;counter-reset:n;border-top:2px solid var(--ink)}
+ol.num li{counter-increment:n;display:grid;grid-template-columns:56px 1fr;padding:14px 0;border-bottom:1px solid var(--line)}
+ol.num li::before{content:counter(n);font:800 22px Manrope,sans-serif;color:var(--blue)}
+.bio{display:grid;grid-template-columns:360px 1fr;gap:clamp(28px,5vw,72px)}
+.bio .ph{background:var(--blue);padding:24px 24px 0;border-top:10px solid var(--gold)}.bio .ph img{border:6px solid #fff;border-bottom:0}
+.bio dl{margin:20px 0 0;border-top:2px solid var(--ink)}.bio dt{font:700 14px Manrope,sans-serif;color:var(--green);padding-top:14px}.bio dd{margin:0;padding:2px 0 14px;border-bottom:1px solid var(--line)}
+@media(max-width:860px){.bio{grid-template-columns:1fr}.bio aside{max-width:420px}}
+.books{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}.books li{padding:14px 0;border-bottom:1px solid var(--line)}.books i{font:italic 700 19px Manrope,serif;display:block}
+.org .top1{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0;border:2px solid var(--ink);margin-bottom:28px}
+.org .top1 div{padding:18px 22px}.org .top1 div+div{border-left:2px solid var(--ink)}.org .top1 b{font:800 20px Manrope,sans-serif;display:block}
+@media(max-width:600px){.org .top1 div+div{border-left:0;border-top:2px solid var(--ink)}}
+.cm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));column-gap:40px;border-top:2px solid var(--ink)}
+.cm details{border-bottom:1px solid var(--line);padding:14px 0}.cm summary{cursor:pointer;font:700 18px Manrope,sans-serif;min-height:30px}.cm ul{margin:8px 0 4px;padding-left:20px;color:var(--mute)}
+</style>
+<div class="phead"><div class="wrap"><h1>About YU Initiative</h1><p>A youth development initiative established to inspire, equip and engage young people towards purposeful living, responsible leadership and meaningful contribution to society.</p></div><div class="rule"></div></div>
+<nav class="subnav" aria-label="On this page"><div class="wrap"><button data-to="who">Who we are</button><button data-to="values">Values</button><button data-to="colours">Our colours</button><button data-to="objectives-sec">Objectives</button><button data-to="founder">Founder</button><button data-to="books">Books</button><button data-to="structure">Structure</button></div></nav>
+<div class="band" id="who"><div class="wrap cols">
+  <div><h2>Who we are</h2></div>
+  <div><p class="lead">YU Initiative (Youthful &amp; Useful) believes that the strength of any society depends significantly on the quality, character, creativity and productivity of its young population.</p><p>We create opportunities for young people to learn, connect, develop their abilities and participate actively in building better communities. Through meaningful conversations, professional presentations, mentorship, interactive discussions and networking, young people learn from those who have gained experience in different fields.</p><p>Our goal is a generation that is not only youthful in age but useful in character, knowledge, skills, leadership and service to humanity.</p></div>
+</div></div>
+<div class="band tint"><div class="wrap">
+  <div class="vm">
+    <div><h3>Vision</h3><p style="margin:0">To raise a generation of enlightened, responsible, peaceful, skilled and productive young people who contribute meaningfully to societal development.</p></div>
+    <div><h3>Mission</h3><p style="margin:0">To inspire, educate, empower and connect young people with the knowledge, values, mentorship and opportunities required to become responsible citizens and agents of positive change.</p></div>
+    <div><h3>Philosophy</h3><p style="margin:0">Being youthful is a gift; becoming useful is a responsibility.</p></div>
+  </div>
+</div></div>
+<div class="band" id="values"><div class="wrap cols">
+  <div><h2>Core values</h2></div>
+  <ul class="values"><li>Peace and unity</li><li>Integrity and accountability</li><li>Discipline and responsibility</li><li>Knowledge and innovation</li><li>Leadership and service</li><li>Productivity and entrepreneurship</li><li>Inclusion and equal opportunity</li><li>Respect for human dignity</li></ul>
+</div></div>
+<div class="band" id="colours"><div class="wrap">
+  <h2>What our colours mean</h2>
+  <p>Royal Blue, Green, White and Gold. Together they describe the young people YU sets out to raise.</p>
+  <div class="colours">
+    <div class="col c-blue"><span class="sw"></span><b>Royal Blue</b><em>Leadership, trust and excellence</em><span class="cd">Confidence, wisdom, responsibility, professionalism, peace and the commitment to building purposeful young leaders.</span></div>
+    <div class="col c-green"><span class="sw"></span><b>Green</b><em>Growth, hope and sustainability</em><span class="cd">Youth development, productivity, innovation, environmental responsibility, progress and a brighter future.</span></div>
+    <div class="col c-white"><span class="sw"></span><b>White</b><em>Peace, unity and integrity</em><span class="cd">Peaceful coexistence, honesty, transparency, purity of purpose and unity among young people.</span></div>
+    <div class="col c-gold"><span class="sw"></span><b>Gold</b><em>Excellence, opportunity and achievement</em><span class="cd">Creativity, talent, success, ambition, potential and the bright future young people can create.</span></div>
+  </div>
+  <p class="philo2" style="margin-top:36px">Youthful by age. <span>Useful by purpose.</span></p>
+</div></div>
+<div class="band tint" id="objectives-sec"><div class="wrap cols">
+  <div><h2>Our objectives</h2><p style="color:var(--mute)">What YU Initiative and every edition of YU Conference work towards.</p></div>
+  <ol class="num" id="objectives"></ol>
+</div></div>
+<div class="band" id="founder"><div class="wrap">
+  <div class="fhead"><p class="kicker">Meet the Founder</p><h2>Graham Walter H.N.</h2><p class="frole">Founder &amp; Convener, YU Initiative · Author · Entrepreneur · Youth Development Advocate</p></div>
+  <div class="bio">
+  <aside>
+    <div class="ph"><img src="assets/founder.jpg" alt="Graham Walter H.N." loading="lazy"></div>
+    <dl><dt>Leadership &amp; initiatives</dt><dd>Founder – YU Initiative<br>Chief Executive Director – Atainu Project Initiative<br>Director – Chief G Koncepts<br>Director – Chief G Farms<br>CEO – Safety Kona</dd><dt>Recognition</dt><dd>Global Leadership Award, La Plage Meta Verse (October 2025)</dd><dt>Training</dt><dd>HSE Levels 1, 2 and 3 · Animal Biology (Fisheries and Hydrobiology)</dd><dt>Also</dt><dd>HSE/EHS instructor · Member, Fisheries Society · Africa 2063 Digital Ambassador</dd></dl>
+  </aside>
+  <div>
+    <p>Graham Walter H.N. is a youth development advocate, environmentalist, researcher, data analyst, author and entrepreneur with a strong passion for leadership, human capacity development, environmental sustainability and community transformation. He is committed to inspiring individuals, empowering young people and creating practical solutions that contribute to societal development.</p>
+    <p>He founded YU Initiative to inspire young people, build purposeful leadership and promote peace, productivity, responsible citizenship and meaningful community impact. Through it, he seeks to create opportunities for young people to discover their potential, acquire relevant skills, develop leadership capacity and become responsible contributors to society.</p>
+    <p>Beyond youth development, Graham serves as Chief Executive Director of Atainu Project Initiative, a community development initiative focused on improving lives, strengthening communities and promoting sustainable development. He is Director of Chief G Koncepts, an enterprise focused on data analysis, research and digital solutions; Director of Chief G Farms, with interests in poultry and fish farming; and Chief Executive Officer of Safety Kona, which promotes Health, Safety and Environment (HSE) awareness, workplace safety education and professional safety practices.</p>
+    <p>His academic background in Animal Biology, with specialisation in Fisheries and Hydrobiology, gives him a scientific and environmental perspective that informs his professional work and advocacy.</p>
+    <p class="fquote">“Knowledge becomes powerful when it is converted into action.”</p>
+
+  </div>
+  </div>
+</div></div>
+<div class="band books-band" id="books"><div class="wrap">
+  <p class="kicker">Books by the Founder</p><h2>Written by Graham Walter H.N.</h2>
+  <p>Four practical books on success, healthy living, student life and academic excellence. Tap a cover to read what it is about.</p>
+  <div class="shelf">
+    <article class="book"><button class="bk" aria-label="Flip The 4 Silent Enemies of Success to read about it"><span class="face front"><img src="assets/book-4-silent-enemies.png" alt="Cover of The 4 Silent Enemies of Success" loading="lazy"></span><span class="face back"><span class="bbt">The 4 Silent Enemies of Success</span><span>A practical personal development book on the four forces that quietly hold people back: fear, procrastination, comparison and lack of discipline. It shows how to recognise them, break the cycle and build habits that move you toward the life you want.</span></span></button>
+      <span class="lead-t">His leading title</span><h3>The 4 Silent Enemies of Success</h3><p class="bsub">Personal growth · Mindset</p><a class="btn b-green b-plain" href="https://selar.com/f24x4715x5" target="_blank" rel="noopener">Buy on Selar</a></article>
+    <article class="book"><button class="bk" aria-label="Flip Simple High-Protein, Low-Carb Meal Prep on a Budget to read about it"><span class="face front"><img src="assets/book-protein.png" alt="Cover of Simple High-Protein, Low-Carb Meal Prep on a Budget" loading="lazy"></span><span class="face back"><span class="bbt">Simple High-Protein, Low-Carb Meal Prep on a Budget</span><span>Easy weekly plans, an affordable grocery list and local foods for weight loss and health goals. Eat well and save money.</span></span></button>
+      <h3>Simple High-Protein, Low-Carb Meal Prep on a Budget</h3><p class="bsub">Food · Healthy living</p><a class="btn b-green b-plain" href="https://selar.com/3727111711" target="_blank" rel="noopener">Buy on Selar</a></article>
+    <article class="book"><button class="bk" aria-label="Flip How to Survive on Campus with Low Income to read about it"><span class="face front"><img src="assets/book-campus.png" alt="Cover of How to Survive on Campus with Low Income" loading="lazy"></span><span class="face back"><span class="bbt">How to Survive on Campus with Low Income</span><span>Practical strategies for students on a budget: managing limited finances, making responsible decisions and navigating campus life.</span></span></button>
+      <h3>How to Survive on Campus with Low Income</h3><p class="bsub">Student life · Money</p><a class="btn b-green b-plain" href="https://selar.com/i99627t0b7" target="_blank" rel="noopener">Buy on Selar</a></article>
+    <article class="book"><button class="bk" aria-label="Flip SMASH A's to read about it"><span class="face front"><img src="assets/book-smash.png" alt="Cover of SMASH A's" loading="lazy"></span><span class="face back"><span class="bbt">SMASH A's</span><span>The smart student's blueprint for academic excellence: the structured study systems high-performing students use to prepare for university exams.</span></span></button>
+      <h3>SMASH A's</h3><p class="bsub">Study · Academic excellence</p><a class="btn b-line b-plain" href="#contact">Ask about this book</a></article>
+  </div>
+</div></div>
+<div class="band tint org" id="structure"><div class="wrap">
+  <h2>How YU is organised</h2><p style="color:var(--mute);max-width:60ch">A Central Planning Committee supported by ten functional committees. Open a committee to see its responsibilities.</p>
+  <div class="top1"><div><b>Founder / Convener</b>Vision, strategic direction and institutional representation</div><div><b>Central Planning Committee</b>Chairman · Secretary · Coordinators</div></div>
+  <div class="cm" id="committees"></div>
+</div></div>
+</section>
+
+<!-- ============ PROGRAMMES ============ -->
+<section class="page" id="p-programmes" hidden>
+<style>
+.prog{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.prog li{display:grid;grid-template-columns:1.1fr 1.6fr auto;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+.prog h3{margin:0}.prog .st{font:700 14px Manrope,sans-serif;color:var(--mute);white-space:nowrap}.prog li.flag .st{color:var(--green)}
+.prog p{margin:0;color:#374151}
+@media(max-width:760px){.prog li{grid-template-columns:1fr;gap:6px}}
+</style>
+<div class="phead"><div class="wrap"><h1>Our Programmes</h1><p>The conference is where YU starts. These programmes carry the work through the rest of the year.</p></div><div class="rule"></div></div>
+<div class="band"><div class="wrap">
+  <ul class="prog" id="progList"></ul>
+  <div style="margin-top:40px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;background:var(--tint);padding:28px"><div><h3 style="margin:0 0 4px">Want a YU programme on your campus or in your community?</h3><p style="margin:0;color:var(--mute)">Institutions and organisations that share our vision can host or co-host.</p></div><a class="btn b-blue" href="#contact">Talk to us</a></div>
+</div></div>
+</section>
+
+<!-- ============ CONFERENCE ============ -->
+<section class="page" id="p-conference" hidden>
+<style>
+.chead{background:var(--blue);color:#fff;border-bottom:10px solid var(--gold)}
+.chead .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(28px,5vw,72px);padding-block:clamp(44px,6vw,84px);align-items:center}
+.chead h1{color:#fff;margin-bottom:12px}.chead .th{font:700 clamp(22px,2.6vw,30px)/1.2 Manrope,sans-serif;color:var(--gold);margin:0 0 20px}
+.chead .facts{border-top-color:#fff}.chead .facts dt{color:#bcd0f0}.chead .facts dt,.chead .facts dd{border-bottom-color:rgba(255,255,255,.22)}
+@media(max-width:860px){.chead .wrap{grid-template-columns:1fr}}
+.sched{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.sched li{display:grid;grid-template-columns:190px 1fr;gap:20px;padding:13px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.sched time{font:700 17px Manrope,sans-serif;color:var(--blue);white-space:nowrap}.sched li.k span{font-weight:700}
+@media(max-width:560px){.sched li{grid-template-columns:1fr;gap:0}}
+.ses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));column-gap:48px;border-top:2px solid var(--ink)}
+.ses div{padding:20px 0;border-bottom:1px solid var(--line)}.ses h3{margin-bottom:8px}.ses h3 em{font-style:normal;color:var(--green);margin-right:8px}.ses ul{margin:0;padding-left:20px;color:var(--mute)}
+table.tier{width:100%;border-collapse:collapse;border-top:2px solid var(--ink)}.tier td{padding:14px 0;border-bottom:1px solid var(--line)}.tier td+td{text-align:right;font:700 19px Manrope,sans-serif;white-space:nowrap}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}.faq summary{font:700 19px Manrope,sans-serif;cursor:pointer;min-height:30px}.faq p{margin:10px 0 0;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:0;border-top:2px solid var(--ink)}.chips span{flex:1 1 220px;padding:12px 0;border-bottom:1px solid var(--line);margin-right:24px}
+</style>
+<div class="chead"><div class="wrap torn-b">
+  <div><p class="kicker" style="color:var(--gold)">Inaugural edition</p><h1>YU Conference 2027</h1><p class="th">Rebuilding the Youth for Peace, Purpose and Productivity.</p>
+  <p style="color:#dbe5f7;max-width:56ch">A youthful population is a great asset, but that potential must be guided by knowledge, discipline, values, opportunities and responsible leadership.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px"><a class="btn b-gold" href="#register">Pre-register now</a><a class="btn b-line" href="#get-involved" data-tab="partner">Sponsor the conference</a></div></div>
+  <dl class="facts"><dt>Date</dt><dd>To be announced</dd><dt>Venue</dt><dd>Rivers State, Nigeria</dd><dt>Duration</dt><dd>One day</dd><dt>Participants</dt><dd>200–500 young people</dd><dt>Age bracket</dt><dd>18–35 years</dd><dt>Format</dt><dd>Physical conference</dd></dl>
+</div></div>
+<div class="band stats-band"><div class="wrap"><div class="stats">
+  <div><i class="fa-solid fa-users" aria-hidden="true"></i><b data-count="500">0</b><span>young participants, at most</span></div>
+  <div><i class="fa-solid fa-layer-group" aria-hidden="true"></i><b data-count="6">0</b><span>conference sessions</span></div>
+  <div><i class="fa-solid fa-bullseye" aria-hidden="true"></i><b data-count="5">0</b><span>focus areas</span></div>
+  <div><i class="fa-solid fa-sitemap" aria-hidden="true"></i><b data-count="10">0</b><span>planning committees</span></div>
+</div></div></div>
+<div class="band"><div class="wrap cols">
+  <div><h2>Five focus areas</h2><p style="color:var(--mute)">The conference brings young people together with experienced professionals, public servants, entrepreneurs, academics, security experts and community leaders.</p></div>
+  <ol class="num"><li>Peace, Unity and Responsible Citizenship</li><li>Leadership, Integrity and Good Governance</li><li>Entrepreneurship and Economic Empowerment</li><li>Education, Career Development and Employability</li><li>Technology, Innovation, Personal Development and Community Impact</li></ol>
+</div></div>
+<div class="band tint"><div class="wrap">
+  <h2>Sessions and topics</h2>
+  <p style="color:var(--mute)">Tap a session to see what it covers.</p>
+  <div class="sestabs"><div class="stl" role="tablist" id="sesTabs"></div><div class="stp" id="sesPanel" role="tabpanel"></div></div>
+</div></div>
+<div class="band"><div class="wrap cols">
+  <div><h2>Running order</h2><p style="color:var(--mute)">Proposed. The programme may change to accommodate additional speakers and activities.</p></div>
+  <ul class="sched" id="sched"></ul>
+</div></div>
+<div class="band tint"><div class="wrap grid g2" style="gap:clamp(28px,5vw,72px)">
+  <div><h2>Who should attend</h2>
+  <div class="chips"><span>University and polytechnic students</span><span>Secondary school graduates</span><span>NYSC members and corps alumni</span><span>Young entrepreneurs and business owners</span><span>Youth and community leaders</span><span>Artisans and skilled workers</span><span>Young professionals</span><span>Members of youth organisations</span><span>Interested members of the public</span></div></div>
+  <div><h2>Expected outcomes</h2><ul class="list outc" style="font-size:16px"><li>Greater awareness of peace, tolerance and responsible citizenship</li><li>Better understanding of career and business opportunities</li><li>Stronger connections between youths and experienced professionals</li><li>More interest in entrepreneurship and skills acquisition</li><li>Greater youth involvement in community development</li><li>A network of young people committed to positive change</li></ul></div>
+</div></div>
+<div class="band"><div class="wrap">
+  <div class="spk"><div><h2>Speakers</h2><p>Keynote speakers, panellists and mentors will be announced here as they are confirmed.</p></div>
+  <div class="spk-cta"><b>Would you like to speak, moderate a panel or mentor at YU Conference 2027?</b><a class="btn b-gold b-plain" href="#contact" data-subject="YU Conference 2027">Tell us about yourself</a></div></div>
+</div></div>
+<div class="band" id="sponsor"><div class="wrap cols">
+  <div><h2>Sponsorship</h2><p style="color:var(--mute)">Sponsors receive brand visibility, acknowledgement during the conference, logo placement, exhibition opportunities and recognition in official publications.</p><p style="color:var(--mute);margin:0">Choose a category to start an enquiry.</p></div>
+  <div><div class="tiers" id="tiers" role="radiogroup" aria-label="Sponsorship category"></div>
+  <div class="tierbar"><span id="tierPick">No category selected yet</span><a class="btn b-green b-plain" id="tierGo" href="#get-involved" data-tab="partner">Make an enquiry</a></div></div>
+</div></div>
+<div class="band tint"><div class="wrap cols faq">
+  <div><h2>Questions</h2></div>
+  <div>
+  <details><summary>When and where is YU Conference 2027?</summary><p>In Rivers State, Nigeria, in 2027. The exact date and venue will be communicated once finalised, and pre-registered participants will hear first.</p></details>
+  <details><summary>Who can attend?</summary><p>Young people aged 18–35 from any background. Invited guests, speakers and mentors outside this age range are welcome.</p></details>
+  <details><summary>How do I register?</summary><p>Fill the online pre-registration form on this website. It takes about five minutes.</p></details>
+  <details><summary>Can I volunteer?</summary><p>Yes. Say so on the registration form, or apply on the Get Involved page.</p></details>
+  <details><summary>How can my organisation support the conference?</summary><p>Through sponsorship, or a technical, educational, media or institutional partnership. Send an enquiry and the Sponsorship &amp; Partnerships Committee will follow up.</p></details>
+  <details><summary>Previous editions</summary><p>2027 is the first edition. Reports, photos and recordings from each edition will be published here.</p></details>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ REGISTER ============ -->
+<section class="page" id="p-register" hidden>
+<style>
+.formwrap{max-width:760px}
+.welcome{border-left:4px solid var(--gold);padding:4px 0 4px 24px;margin-bottom:36px;color:#374151}.welcome p{margin:0 0 .8em}
+fieldset{border:0;padding:0;margin:0 0 34px}legend{font:800 24px Manrope,sans-serif;padding:0 0 8px;margin-bottom:18px;width:100%;border-bottom:2px solid var(--ink)}
+.f{margin-bottom:22px}.f>label,.f>.q{display:block;font-weight:600;margin-bottom:6px}.req{color:#B42318}
+.f input[type=text],.f input[type=email],.f input[type=tel],.f input[type=number],.f select,.f textarea{width:100%;min-height:50px;border:1.5px solid #B8C0CC;border-radius:2px;padding:10px 14px;font:16px Manrope,sans-serif;background:#fff;color:var(--ink)}
+.f textarea{min-height:110px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{display:flex;align-items:center;gap:10px;border:1.5px solid #B8C0CC;padding:10px 14px;min-height:48px;cursor:pointer}
+.opts label:has(input:checked){border-color:var(--blue);background:#EEF3FB;box-shadow:inset 3px 0 0 var(--blue)}.opts input{width:18px;height:18px;accent-color:var(--blue);margin:0}
+.f .err{color:#B42318;font-size:14px;margin-top:4px;display:none}.f.bad .err{display:block}.f.bad input,.f.bad select,.f.bad textarea{border-color:#B42318}
+.cond{display:none}.cond.on{display:block}
+.prog-bar{position:sticky;top:80px;z-index:5;background:#fff;padding:12px 0;margin-bottom:24px;border-bottom:1px solid var(--line)}.prog-bar div{height:6px;background:var(--line)}.prog-bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.prog-bar small{color:var(--mute)}
+.done{padding:40px 0}.done h2{color:var(--green)}
+</style>
+<div class="phead"><div class="wrap"><h1>Register for YU Conference 2027</h1><p>Participant pre-registration. About five minutes. Fields marked <span class="req">*</span> are required.</p></div><div class="rule"></div></div>
+<div class="band"><div class="wrap formwrap">
+  <div class="welcome" id="regWelcome">
+    <p><b>Welcome to YU Conference 2027 – Youthful &amp; Useful.</b></p>
+    <p>Thank you for your interest in the YU Conference 2027, organised by the YU Initiative, a youth development initiative committed to inspiring young people, building purpose, promoting peace, encouraging responsible leadership and creating opportunities for meaningful impact.</p>
+    <p>Our inaugural conference is themed <b>“Rebuilding the Youth for Peace, Purpose and Productivity.”</b> This form helps us understand your expectations, identify how you would like to take part, and keep you informed about conference updates and future YU programmes. Please answer accurately.</p>
+    <p style="margin:0"><i>Together, let us inspire youth, build purpose and create impact.</i><br>Graham Walter H.N., Founder &amp; Convener</p>
+  </div>
+  <div class="prog-bar"><div><i id="regProg"></i></div><small id="regProgT">0% complete</small></div>
+  <form id="regForm" novalidate data-kind="registration"></form>
+</div></div>
+</section>
+
+<!-- ============ NEWS ============ -->
+<section class="page" id="p-news" hidden>
+<style>
+.newsrows article{display:grid;grid-template-columns:200px 1fr;gap:28px;padding:24px 0;border-bottom:1px solid var(--line)}
+.newsrows .pic{aspect-ratio:4/3;background:var(--tint);overflow:hidden}.newsrows .pic img{width:100%;height:100%;object-fit:cover}
+.newsrows article.nopic{grid-template-columns:1fr}.newsrows article.nopic .pic{display:none}
+.newsrows time{font:600 14px Manrope,sans-serif;color:var(--green)}.newsrows h3{margin:4px 0 8px;font-size:24px}.newsrows p{color:#374151;max-width:70ch}
+.newsrows .sh{font-size:14px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap}.newsrows .sh a{font-weight:600}
+@media(max-width:620px){.newsrows article{grid-template-columns:1fr;gap:12px}}
+.filters{display:flex;gap:0;flex-wrap:wrap;border-bottom:2px solid var(--ink);margin-bottom:4px}.filters button{min-height:46px;padding:0 14px;border:0;background:none;font:600 15px Manrope,sans-serif;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}.filters button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--gold)}
+</style>
+<div class="phead"><div class="wrap"><h1>News &amp; Updates</h1><p>Announcements, upcoming events, conference updates and opportunities for young people.</p></div><div class="rule"></div></div>
+<div class="band"><div class="wrap">
+  <div class="nsearch"><input type="search" id="newsQ" placeholder="Search news and updates" aria-label="Search news and updates"></div>
+  <div class="filters" id="newsFilters"></div>
+  <div class="newsrows" id="newsList"></div>
+</div></div>
+</section>
+
+<!-- ============ GET INVOLVED ============ -->
+<section class="page" id="p-get-involved" hidden>
+<style>
+.tabs{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--ink);margin-bottom:30px}
+.tabs button{min-height:50px;padding:0 18px 0 0;margin-right:18px;border:0;background:none;font:700 17px Manrope,sans-serif;color:var(--mute);cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--gold)}
+.ways{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));column-gap:48px;border-top:2px solid var(--ink)}
+.ways li{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.ways b{font:700 19px Manrope,sans-serif;display:block}.ways span{color:var(--mute)}.ways a{font-weight:700;white-space:nowrap;text-decoration:none}
+</style>
+<div class="phead"><div class="wrap"><h1>Get Involved</h1><p>Whether you are a student, graduate, professional, entrepreneur or community-minded individual, there is a place for you at YU.</p></div><div class="rule"></div></div>
+<div class="band"><div class="wrap">
+  <div class="ways2" id="ways"></div>
+  <div class="formwrap" id="applyForms">
+    <div class="tabs" role="tablist"><button role="tab" data-t="volunteer" aria-selected="true">Volunteer or mentor</button><button role="tab" data-t="partner" aria-selected="false">Partner or sponsor</button><button role="tab" data-t="donate" aria-selected="false">Support our work</button></div>
+    <div data-panel="volunteer"><h2>Volunteer application</h2><p>Serve on one of the ten conference committees, or as a mentor to young people.</p><form id="volForm" novalidate data-kind="volunteer"></form></div>
+    <div data-panel="partner" hidden><h2>Partnership enquiry</h2><p>YU Initiative welcomes partnerships with public institutions, private organisations, schools, development agencies, NGOs, foundations and individuals who share our commitment to youth development.</p><p style="color:var(--mute)">Financial and programme sponsorship · technical, educational and media partnerships · institutional collaboration · mentorship and professional support.</p><form id="partForm" novalidate data-kind="partnership"></form></div>
+    <div data-panel="donate" hidden><h2>Support our programmes</h2><p>Leave your details and the Finance &amp; Budget Committee will contact you with official payment details.</p><form id="donForm" novalidate data-kind="support"></form></div>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="page" id="p-gallery" hidden>
+<style>
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+.gal button{display:block;width:100%;padding:0;border:0;cursor:zoom-in;background:none;text-align:left}
+.gal button img{aspect-ratio:1;object-fit:cover;width:100%;background:var(--tint)}
+.gal button span{display:block;padding:10px 0;font:500 15px Manrope,sans-serif;color:var(--ink);border-bottom:1px solid var(--line)}
+.empty{border:2px dashed var(--line);padding:40px;text-align:center;color:var(--mute);margin-top:28px}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,14,22,.94);display:none;place-items:center;padding:20px}.lb.on{display:grid}
+.lb img{max-height:84vh;width:auto}.lb p{color:#fff;text-align:center;margin-top:10px}
+.lb .x{position:absolute;top:14px;right:14px;width:48px;height:48px;border:0;background:#fff;font-size:26px;cursor:pointer}
+.lb .nv{position:absolute;top:50%;width:48px;height:48px;border:0;background:#fff;font-size:24px;cursor:pointer}.lb .pv{left:14px}.lb .nx{right:14px}
+</style>
+<div class="phead"><div class="wrap"><h1>Gallery</h1><p>Photos and videos from YU programmes and activities.</p></div><div class="rule"></div></div>
+<div class="band"><div class="wrap">
+  <div class="gal" id="gal"></div>
+  <div class="empty">Photos from the inaugural YU Conference and our community outreach will be added here.</div>
+</div></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="x" aria-label="Close">×</button><button class="nv pv" aria-label="Previous">‹</button><figure style="margin:0"><img id="lbImg" alt=""><p id="lbCap"></p></figure><button class="nv nx" aria-label="Next">›</button></div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="page" id="p-contact" hidden>
+<style>
+.ci{margin:0;border-top:2px solid var(--ink)}.ci dt{font:700 14px Manrope,sans-serif;color:var(--green);padding-top:16px}.ci dd{margin:0;padding:2px 0 16px;border-bottom:1px solid var(--line);font-size:19px}
+.soc{display:flex;gap:18px;flex-wrap:wrap}.soc a{font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+</style>
+<div class="phead"><div class="wrap"><h1>Contact Us</h1><p>Questions about YU Conference 2027, volunteering, partnerships or the media? Our team will be glad to help.</p></div><div class="rule"></div></div>
+<div class="band"><div class="wrap">
+  <div class="cbox">
+    <aside class="cinfo">
+      <h2>Get in touch</h2><p>Reach the YU Initiative team directly, or send a message and we will respond by email or phone.</p>
+      <a class="citem" href="tel:+2349023744052"><span class="ci2"><i class="fa-solid fa-phone" aria-hidden="true"></i></span><span><small>Call us</small>0902 374 4052</span></a>
+      <a class="citem" href="https://wa.me/2349023744052"><span class="ci2"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span><span><small>WhatsApp</small>Chat with the team</span></a>
+      <a class="citem" href="mailto:info@yuinitiative.org"><span class="ci2"><i class="fa-solid fa-envelope" aria-hidden="true"></i></span><span><small>Email</small>info@yuinitiative.org</span></a>
+      <div class="citem"><span class="ci2"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><span><small>Location</small>Rivers State, Nigeria<em>Office address to be announced</em></span></div>
+      <div class="csoc"><small>Follow YU</small><div>
+        <a href="#contact" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a><a href="#contact" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a><a href="#contact" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a><a href="#contact" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a><a href="#contact" aria-label="TikTok"><i class="fa-brands fa-tiktok" aria-hidden="true"></i></a></div></div>
+    </aside>
+    <div class="cform"><h2>Send us a message</h2><p>Fields marked <span class="req">*</span> are required.</p><form id="conForm" novalidate data-kind="contact"></form></div>
+  </div>
+  <div class="quick">
+    <a href="#register"><b>Register for the conference</b><span>Pre-registration takes about five minutes.</span></a>
+    <a href="#get-involved" data-tab="volunteer"><b>Volunteer with YU</b><span>Join one of ten planning committees.</span></a>
+    <a href="#get-involved" data-tab="partner"><b>Partner or sponsor</b><span>Support young people through YU.</span></a>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ ADMIN ============ -->
+<section class="page" id="p-admin" hidden>
+<style>
+.adm table{width:100%;border-collapse:collapse;font-size:15px}.adm th,.adm td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.adm th{border-bottom:2px solid var(--ink);white-space:nowrap}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));border-top:2px solid var(--ink);margin-bottom:28px}.stat div{padding:14px 0;border-bottom:1px solid var(--line)}.stat b{display:block;font:800 36px Manrope,sans-serif;color:var(--blue)}
+.note{border-left:4px solid var(--gold);padding:8px 0 8px 16px;font-size:15px;color:var(--mute)}
+</style>
+<div class="phead"><div class="wrap"><h1>Admin</h1><p>Registrations, applications and enquiries, and news publishing.</p></div><div class="rule"></div></div>
+<div class="band adm"><div class="wrap">
+  <div id="admGate" class="formwrap" style="max-width:440px"><div class="f"><label for="admPass">Staff password</label><input type="text" id="admPass" autocomplete="off" style="width:100%;min-height:50px;border:1.5px solid #B8C0CC;padding:10px 14px;font:16px Manrope,sans-serif"></div><button class="btn b-blue" id="admGo">Sign in</button><p id="admErr" style="color:#B42318;display:none;margin-top:8px">Incorrect password.</p><p style="color:var(--mute);font-size:14px;margin-top:14px">Preview password: yu2027</p></div>
+  <div id="admBody" hidden>
+    <p class="note">Preview mode: submissions are kept in this browser only. Once the backend is connected, this page reads from the live database.</p>
+    <div class="stat" id="admStats"></div>
+    <div class="tabs" role="tablist" id="admTabs"></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px"><button class="btn b-green b-plain" id="admCopy">Copy as CSV for Excel</button><span id="admMsg" style="align-self:center;color:var(--green);font-weight:600"></span></div>
+    <div style="overflow-x:auto"><table id="admTable"></table></div>
+    <div style="margin-top:48px;max-width:760px"><h2>Publish a news update</h2><form id="newsForm" novalidate data-kind="news"></form></div>
+  </div>
+</div></div>
+</section>
+</main>
+
+<!-- ============ NEWSLETTER + FOOTER ============ -->
+<style>
+.nl{border-top:1px solid var(--line)}.nl .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;padding-block:44px}
+.nl h2{margin:0 0 4px;font-size:30px}.nl form{display:flex;gap:0;flex-wrap:wrap}.nl input{flex:1 1 220px;min-height:52px;border:1.5px solid var(--ink);border-right:0;padding:0 16px;font:16px Manrope,sans-serif;border-radius:0}.nl .btn{min-height:52px}
+@media(max-width:760px){.nl .wrap{grid-template-columns:1fr}.nl input{border-right:1.5px solid var(--ink)}}
+footer{background:var(--navy);color:#c3d0e8;font-size:16px;border-top:10px solid var(--green)}footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px;padding-block:56px}
+footer h4{color:#fff;font:700 17px Manrope,sans-serif;margin:0 0 12px}footer a{color:#c3d0e8;text-decoration:none;display:block;padding:4px 0}footer a:hover{color:var(--gold)}
+footer .lg{background:#fff;padding:12px;max-width:240px;margin-bottom:16px}
+.base{border-top:1px solid rgba(255,255,255,.14)}.base .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:18px;font-size:14px}
+@media(max-width:860px){footer .wrap{grid-template-columns:1fr 1fr}}@media(max-width:520px){footer .wrap{grid-template-columns:1fr}}
+.wa{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25D366;display:grid;place-items:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--deep);color:#fff;padding:14px 22px;z-index:200;transition:transform .3s,visibility .3s;max-width:90vw;visibility:hidden}.toast.on{transform:translateX(-50%);visibility:visible}
+</style>
+<section class="nl" id="nlBand"><div class="wrap"><div><h2>Get YU updates</h2><p style="margin:0;color:var(--mute)">Conference news, opportunities and programme announcements, by email.</p></div>
+<form id="nlForm" novalidate><label for="nlEmail" style="position:absolute;left:-9999px">Email address</label><input id="nlEmail" type="email" placeholder="Your email address" required><button class="btn b-blue b-plain" type="submit">Subscribe</button></form></div></section>
+<footer class="torn-t">
+  <div class="wrap">
+    <div><div class="lg"><img src="assets/logo-yu-transparent.png" alt="YU Initiative"></div><p>Inspiring Youth. Building Purpose. Creating Impact.</p></div>
+    <div><h4>Explore</h4><a href="#about">About Us</a><a href="#programmes">Our Programmes</a><a href="#conference">YU Conference 2027</a><a href="#news">News &amp; Updates</a><a href="#gallery">Gallery</a></div>
+    <div><h4>Take part</h4><a href="#register">Register for the conference</a><a href="#get-involved" data-tab="volunteer">Volunteer</a><a href="#get-involved" data-tab="partner">Partner or sponsor</a><a href="#get-involved" data-tab="donate">Support our work</a><a href="#admin">Staff login</a></div>
+    <div><h4>Contact</h4><a href="#contact">Contact us</a></div>
+  </div>
+  <div class="base"><div class="wrap"><span>© <span id="yr"></span> YU Initiative – Youthful &amp; Useful. All rights reserved.</span><span>Privacy policy · Terms of use</span></div></div>
+</footer>
+<a class="wa" href="https://wa.me/2349023744052" aria-label="Chat with YU on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg></a>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+/* ===== Bolt-inspired theme layer: rounded grey cards, pill buttons, black footer ===== */
+.tlink{font-weight:700;color:var(--green);text-decoration:none}.tlink:hover{text-decoration:underline}
+.kicker{color:var(--green)}.kicker::before{display:none}
+/* page heads become a rounded grey hero card */
+.phead,.chead{padding:20px 0 0}.phead .wrap,.chead .wrap{width:calc(100% - 2*max(4vw,18px));max-width:calc(1200px - 2*max(4vw,18px))}
+.phead .wrap{background:var(--card);border-radius:32px;padding:clamp(32px,5vw,72px)}
+.phead h1{letter-spacing:-.035em}.phead p{margin:0;color:var(--mute)}.phead .rule{display:none}
+.chead{background:none;color:#fff;border:0}.chead .wrap{background:var(--deep);border-radius:32px;padding:clamp(36px,5vw,72px)}
+.chead .facts{border-top-color:rgba(255,255,255,.18)}.chead .facts dt,.chead .facts dd{border-bottom-color:rgba(255,255,255,.18)}.chead .b-line{color:#fff}
+.facts{display:grid;grid-template-columns:auto 1fr;margin:0}.facts dt,.facts dd{padding:12px 0;border-bottom:1px solid var(--line);margin:0}.facts dt{color:var(--mute);padding-right:24px}.facts dd{font-weight:700}
+.chead .facts dt{color:#BFD0EE}
+/* ruled lists become soft cards */
+.list,ol.num,.ways,.cm,.ses,.prog,.books,.chips,.values,.sched,table.tier,.vm,.ci,.bio dl,.adm .stat{border-top:0!important}
+.list li,ol.num li,.prog li,.books li,.values li{background:var(--card);border:0!important;border-radius:18px;padding:18px 22px;margin-bottom:10px}
+ol.num li::before{color:var(--green)}
+.ways{gap:12px}.ways li{background:var(--card);border:0;border-radius:18px;padding:18px 22px}.ways a{color:var(--green)}
+.cm{gap:12px}.cm details{background:var(--card);border:0;border-radius:18px;padding:16px 20px}.cm summary{color:var(--ink)}
+.ses{gap:16px}.ses div{background:var(--card);border:0;border-radius:22px;padding:24px}
+.sched li{border-bottom:1px solid #E5E7EB}.sched time{color:var(--green)}
+.chips{gap:8px}.chips span{flex:0 1 auto;background:var(--card);border:0;border-radius:999px;padding:10px 16px;margin:0}
+.vm{gap:16px}.vm div,.vm div+div{background:#fff;border:0;border-radius:24px;padding:28px}
+.faq details{background:#fff;border:0;border-radius:18px;padding:16px 22px;margin-bottom:10px}
+table.tier{border-collapse:separate;border-spacing:0 8px}.tier td{background:var(--card);border:0;padding:16px 20px}.tier td:first-child{border-radius:16px 0 0 16px}.tier td:last-child{border-radius:0 16px 16px 0;color:var(--green)}
+.org .top1{border:0;gap:12px}.org .top1 div,.org .top1 div+div{background:#fff;border:0;border-radius:20px}
+.bio .ph{border-radius:28px;overflow:hidden;border:0;padding:0;background:var(--card)}.bio .ph img{border:0}
+.bio dl{background:var(--card);border-radius:22px;padding:6px 22px}.bio dd:last-child{border-bottom:0}
+.ci{background:var(--card);border-radius:24px;padding:6px 24px}.ci dd:last-child{border-bottom:0}
+/* news: one featured post, then cards */
+.newsrows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.newsrows article,.newsrows article.nopic{display:flex;flex-direction:column;gap:0;background:#fff;border:0;border-radius:24px;overflow:hidden;padding:0}
+.tint .newsrows article{background:#fff}#p-news .newsrows article{background:var(--card)}
+.newsrows .pic{display:grid!important;place-items:center;aspect-ratio:16/9;background:var(--green);color:#fff;font:800 24px Manrope,sans-serif}
+.newsrows article:nth-child(3n+2) .pic{background:var(--blue)}.newsrows article:nth-child(3n) .pic{background:var(--deep)}
+.newsrows article>div:last-child{padding:20px 22px 24px}
+.newsrows article:first-child{grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr}
+.newsrows article:first-child .pic{aspect-ratio:auto;min-height:280px;height:100%}.newsrows article:first-child h3{font-size:clamp(24px,3vw,34px)}
+.newsrows article:first-child>div:last-child{padding:clamp(24px,4vw,44px);align-self:center}
+@media(max-width:760px){.newsrows article:first-child{grid-template-columns:1fr}.newsrows article:first-child .pic{min-height:200px}}
+.filters{border-bottom:0;gap:8px;margin-bottom:22px}.filters button{border:0;border-radius:999px;background:var(--card);color:var(--ink);margin:0;padding:0 18px}.filters button[aria-pressed=true]{background:var(--deep);color:#fff}
+/* tabs, forms, gallery */
+.tabs{border-bottom:0;gap:8px}.tabs button{border:0;border-radius:999px;background:var(--card);color:var(--ink);margin:0 0 0 0;padding:0 20px}.tabs button[aria-selected=true]{background:var(--deep);color:#fff}
+legend{border-bottom:0;font-size:26px}fieldset{background:var(--card);border-radius:24px;padding:24px clamp(18px,3vw,32px) 8px}
+.f input[type=text],.f input[type=email],.f input[type=tel],.f input[type=number],.f select,.f textarea{border:1.5px solid #E2E5EA;border-radius:14px}
+.opts label{border:1.5px solid #E2E5EA;border-radius:999px;background:#fff}.opts label:has(input:checked){border-color:var(--green);background:#E8F5EE;box-shadow:none}.opts input{accent-color:var(--green)}
+.prog-bar div{border-radius:9px;overflow:hidden}.welcome{background:var(--card);border-left:0;border-radius:24px;padding:24px 28px}
+.gal{gap:20px}.gal button img{border-radius:22px}.gal button span{border:0}.empty{border-radius:24px;border-color:#E2E5EA}
+.adm .stat{gap:12px}.adm .stat div{background:var(--card);border-radius:18px;padding:16px 20px;border:0}.note{background:#FFF8E1;border-left:0;border-radius:16px;padding:14px 18px}
+/* newsletter + footer */
+.nl{border-top:0}.nl .wrap{background:var(--green);color:#fff;border-radius:32px;margin-bottom:40px;padding:clamp(28px,4vw,48px)}.nl h2{color:#fff}.nl p{color:#D7F0E1!important}
+.nl input{border:0;border-radius:999px 0 0 999px}.nl .btn{border-radius:0 999px 999px 0;background:var(--deep)}
+@media(max-width:760px){.nl input{border-radius:999px;margin-bottom:8px}.nl .btn{border-radius:999px}}
+footer{background:var(--card);border-top:0;color:var(--mute)}footer .lg{background:none!important;padding:0!important;border-radius:0}footer h4{color:var(--ink)!important}footer a{color:var(--mute)!important}footer a:hover{color:var(--green)!important}footer .base{background:var(--deep);border-top:0;color:#D6E2F7}
+.toast{border-radius:14px}
+body:not([data-page=news]) #nlBand{display:none}
+</style>
+
+<style>
+/* ===== Layout polish: centred section headings, content arranged beneath, tighter spacing ===== */
+.band{padding:clamp(40px,5vw,72px) 0}
+.band+.band:not(.tint){padding-top:clamp(8px,2vw,24px)}
+/* heading-left / content-right blocks become heading on top, content centred below */
+.cols{grid-template-columns:1fr!important;gap:22px!important}
+.cols>*:first-child{text-align:center;max-width:780px;margin-inline:auto}
+.cols>*:first-child h2{margin-bottom:10px}.cols>*:first-child p{margin-inline:auto;max-width:62ch}
+.cols>*:first-child .btn{margin-top:6px}
+.cols>*:last-child{width:100%;max-width:980px;margin-inline:auto}
+/* section-level headings and intros centred */
+.band>.wrap>h2,.band>.wrap>.eyebrow,.band>.wrap>.kicker,.band>.wrap>p,.org>.wrap>h2,.org>.wrap>p{text-align:center;margin-inline:auto}
+.band>.wrap>p{max-width:62ch}
+.eyebrow{text-align:center}.bio .kicker{justify-content:flex-start}
+.cols .kicker,.band>.wrap>.kicker{justify-content:center}
+/* page header cards centred */
+.phead .wrap{text-align:center}.phead h1{margin-inline:auto}.phead p{margin-inline:auto}
+/* who we are: readable centred column */
+.cols:not(.faq)>div:last-child{max-width:820px;text-align:center}.cols:not(.faq)>div:last-child p{margin-inline:auto}
+#p-home .cols .lead,#p-about .cols .lead{margin-inline:auto}
+/* core values: neat 4-column grid of pills */
+.values{columns:auto!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.values li{margin:0!important;text-align:center;display:grid;place-items:center;min-height:64px}
+@media(max-width:860px){.values{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* numbered lists in two even columns */
+ol.num{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}ol.num li{margin:0!important;align-items:center}
+@media(max-width:760px){ol.num{grid-template-columns:1fr}}
+/* vision / mission / philosophy cards centred */
+.vm>div{text-align:center}
+/* schedule, sponsor table, FAQ sit in a centred column */
+.sched,table.tier,.faq .cols>*:last-child{max-width:860px;margin-inline:auto}
+.sched{background:var(--card);border-radius:24px;padding:8px 26px}.sched li:last-child{border-bottom:0}
+/* conference two-up blocks */
+#p-conference .g2>div>h2{text-align:center}#p-conference .chips{justify-content:center}
+/* forms and tabs centred */
+.formwrap{margin-inline:auto}.tabs{justify-content:center}.filters{justify-content:center}
+#p-get-involved [data-panel]>h2,#p-get-involved [data-panel]>p{text-align:center;margin-inline:auto}
+#p-contact .g2>div>h2{text-align:left}
+#p-conference ol.num{grid-template-columns:1fr;max-width:760px;margin-inline:auto}
+#p-conference .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#p-conference .chips span{border-radius:16px;text-align:center;display:grid;place-items:center;min-height:54px}
+.cm{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:980px;margin-inline:auto}@media(max-width:700px){.cm{grid-template-columns:1fr!important}}
+/* organisation */
+.org .top1{max-width:860px;margin-inline:auto}
+/* programmes CTA strip */
+#p-programmes .band .wrap>div:last-child{justify-content:center;text-align:center}
+</style>
+<style>
+/* ===== Icons, interactive components, motion ===== */
+.ic{width:52px;height:52px;border-radius:16px;display:inline-grid;place-items:center;background:#E8F5EE;color:var(--green);font-size:22px;flex:none;transition:transform .25s,background .25s,color .25s}
+.ic.big{width:68px;height:68px;font-size:30px;border-radius:20px}
+/* hover lift for cards */
+.fgrid li,.vm>div,.values li,.pcard2,.way,.tier2,.quick a,ol.num li,.cm details{transition:transform .25s ease,box-shadow .25s ease,background .25s}
+@media (hover:hover){.fgrid li:hover,.vm>div:hover,.pcard2:hover,.way:hover,.quick a:hover,.values li:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,15,20,.08)}
+.fgrid li:hover .ic,.pcard2:hover .ic,.way:hover .ic,.quick a:hover .ic,.vm>div:hover .ic{background:var(--green);color:#fff;transform:rotate(-6deg) scale(1.06)}}
+/* home focus */
+.fgrid li{text-align:center;padding:30px 26px}
+/* about */
+.vm .ic{margin-bottom:12px}
+.values li{padding:18px 14px!important;min-height:76px!important;align-content:center;font-weight:700}
+.values li i{font-size:24px;color:var(--green);transition:transform .3s}.values li:hover i{transform:scale(1.2)}
+.cm summary i{color:var(--green);width:26px;margin-right:6px}
+.cm details[open]{background:#E8F5EE}
+/* stats strip */
+.stats-band{padding-bottom:0!important}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.stats>div{background:var(--card);border-radius:24px;padding:26px 20px;text-align:center}
+.stats i{font-size:24px;color:var(--green)}.stats b{display:block;font:800 clamp(38px,4.4vw,54px)/1.05 Manrope,sans-serif;letter-spacing:-.03em;margin:8px 0 2px}.stats span{color:var(--mute);font-size:15px}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+/* sessions tabs */
+.sestabs{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;max-width:1040px;margin:22px auto 0}
+.stl{display:grid;gap:8px}
+.stl button{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:64px;padding:12px 18px;border:2px solid transparent;border-radius:18px;background:#fff;cursor:pointer;font:700 16px Manrope,sans-serif;color:var(--ink);transition:background .2s,border-color .2s,transform .2s}
+.stl button i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--card);color:var(--green);flex:none;transition:background .2s,color .2s}
+.stl button small{display:block;font-weight:600;color:var(--mute);font-size:13px}
+.stl button:hover{transform:translateX(4px)}
+.stl button[aria-selected=true]{border-color:var(--green);background:#fff;box-shadow:0 10px 26px rgba(22,132,71,.12)}.stl button[aria-selected=true] i{background:var(--green);color:#fff}
+.stp{background:var(--deep);color:#fff;border-radius:28px;padding:clamp(26px,4vw,44px);min-height:100%}
+.spin{animation:fadeup .35s ease}
+.stp .sl{color:var(--gold);font-weight:700;margin:16px 0 4px}.stp h3{color:#fff;font-size:clamp(24px,2.6vw,32px)}
+.stp ul{list-style:none;padding:0;margin:16px 0 24px;display:grid;gap:10px}.stp li{display:flex;gap:12px;align-items:flex-start;color:#D5DAE1}.stp li::before{content:"";width:7px;height:7px;border-radius:50%;background:#3DDC84;margin-top:10px;flex:none}
+.stp .ic.big{background:rgba(61,220,132,.14);color:#3DDC84}
+@keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:820px){.sestabs{grid-template-columns:1fr}.stl{grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.stl button{scroll-snap-align:start}}
+/* running order timeline */
+.sched{position:relative;padding:18px 26px!important}
+.sched li{grid-template-columns:44px 170px 1fr!important;gap:14px!important;align-items:center!important;position:relative;border-bottom:0!important;padding:8px 0!important}
+.sched li::before{content:"";position:absolute;left:21px;top:0;bottom:0;width:2px;background:#DCE1E7}.sched li:first-child::before{top:50%}.sched li:last-child::before{bottom:50%}
+.sched .dot{position:relative;z-index:1;width:16px;height:16px;margin-left:14px;border-radius:50%;background:#fff;border:3px solid #C9D0D8;transition:transform .2s,background .2s}
+.sched li:hover .dot{background:var(--green);border-color:var(--green);transform:scale(1.25)}
+.sched li.k .dot{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+@media(max-width:560px){.sched li{grid-template-columns:44px 1fr!important}.sched li time{grid-column:2}.sched li>span:last-child{grid-column:2}}
+/* who should attend + outcomes */
+#p-conference .chips span{gap:10px;display:flex!important;justify-content:flex-start!important;text-align:left!important;padding:12px 16px}#p-conference .chips span i{color:var(--green);width:20px}
+.outc li{display:flex;gap:12px;align-items:flex-start}.outc li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);margin-top:9px;flex:none}
+/* sponsorship tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tier2{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:22px 16px;border-radius:22px;border:2px solid transparent;background:var(--card);cursor:pointer;font-family:inherit;color:var(--ink)}
+.tier2 i{font-size:26px;color:var(--gold);margin-bottom:6px}.tier2 b{font:800 17px Manrope,sans-serif}.tier2 .pr{font:800 20px Manrope,sans-serif;color:var(--green)}.tier2 .ds{font-size:13px;color:var(--mute);line-height:1.4}
+.tier2:hover{transform:translateY(-4px)}.tier2[aria-checked=true]{border-color:var(--green);background:#fff;box-shadow:0 14px 32px rgba(22,132,71,.14)}
+.tierbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px;background:var(--deep);color:#fff;border-radius:20px;padding:14px 16px 14px 22px}
+@media(max-width:760px){.tiers{grid-template-columns:1fr 1fr}}
+/* FAQ */
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"\2b";font:900 14px "Font Awesome 7 Free";width:32px;height:32px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:none;transition:transform .25s,background .25s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--green);color:#fff}
+/* programmes */
+.prog{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.prog li.pcard2{display:flex!important;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:30px 24px!important;margin:0!important}
+.prog li.pcard2 h3{margin:4px 0 0}.prog li.pcard2 p{color:var(--mute);margin:0 0 8px;flex:1}.prog .st{font-size:13px}
+.prog li.flag{grid-column:1/-1;background:var(--deep)!important;color:#fff}.prog li.flag h3{color:#fff;font-size:28px}.prog li.flag p{color:#C9CED6}.prog li.flag .st{color:var(--gold)}.prog li.flag .ic{background:rgba(231,183,47,.16);color:var(--gold)}
+@media(max-width:900px){.prog{grid-template-columns:1fr 1fr}}@media(max-width:560px){.prog{grid-template-columns:1fr}}
+/* get involved */
+.ways2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:48px}
+.way{background:var(--card);border-radius:24px;padding:30px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.way h3{margin:8px 0 0}.way p{color:var(--mute);margin:0 0 10px;flex:1}.way .btn{min-height:44px;color:var(--green)}
+@media(max-width:900px){.ways2{grid-template-columns:1fr 1fr}}@media(max-width:560px){.ways2{grid-template-columns:1fr}}
+.tabs button i{margin-right:6px}
+/* contact */
+.cbox{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 24px 60px rgba(11,15,20,.08);border:1px solid #EEF0F3}
+.cinfo{background:var(--green);color:#fff;padding:clamp(28px,4vw,48px);position:relative;overflow:hidden}
+.cinfo::after{content:"";position:absolute;right:-80px;bottom:-80px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.08)}
+.cinfo h2{color:#fff;font-size:30px}.cinfo>p{color:#D7F0E1;margin-bottom:24px}
+.citem{display:flex;gap:14px;align-items:center;padding:12px 0;color:#fff;text-decoration:none;position:relative;z-index:1}
+.citem small{display:block;color:#BFE6CF;font-size:13px;font-weight:600}.citem em{display:block;font-style:normal;font-size:13px;color:#BFE6CF}
+.ci2{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:18px;flex:none;transition:background .2s,transform .2s}
+a.citem:hover .ci2{background:#fff;color:var(--green);transform:scale(1.06)}
+.csoc{margin-top:22px;position:relative;z-index:1}.csoc small{color:#BFE6CF;font-weight:600}.csoc div{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.csoc a{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;color:#fff;text-decoration:none;transition:background .2s,color .2s,transform .2s}.csoc a:hover{background:#fff;color:var(--green);transform:translateY(-3px)}
+.cform{padding:clamp(28px,4vw,48px)}.cform h2{font-size:30px;margin-bottom:4px}.cform>p{color:var(--mute);margin-bottom:22px}
+#conForm{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}#conForm .f[data-f=message],#conForm .f[data-f=agree],#conForm button{grid-column:1/-1}
+#conForm .f[data-f=agree] .q{display:none}#conForm .f[data-f=agree] .opts label{border:0;background:none;padding:0;min-height:0;border-radius:0}
+#conForm button{min-height:54px}
+@media(max-width:860px){.cbox{grid-template-columns:1fr}}@media(max-width:560px){#conForm{grid-template-columns:1fr}}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.quick a{background:var(--card);border-radius:22px;padding:24px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}.quick b{font:800 18px Manrope,sans-serif;margin-top:6px}.quick span:last-child{color:var(--mute);font-size:15px}
+@media(max-width:760px){.quick{grid-template-columns:1fr}}
+/* header on scroll + back to top */
+header.main{transition:box-shadow .25s}header.main.scrolled{box-shadow:0 8px 24px rgba(11,15,20,.07)}
+.totop{position:fixed;right:18px;bottom:86px;z-index:60;width:48px;height:48px;border-radius:50%;border:0;background:var(--deep);color:#fff;cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s}.totop.on{opacity:1;transform:none;pointer-events:auto}
+/* reveal on scroll (only when script is running) */
+.anim .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.anim .rv.in{opacity:1;transform:none}
+[data-panel] form,#regForm{background:var(--card);border-radius:28px;padding:clamp(22px,3vw,36px)}#regForm fieldset{background:#fff}
+.btn{justify-content:center;text-align:center}
+/* button press feedback */
+.btn:active{transform:scale(.97)}
+</style>
+<style>
+/* ===== round 8: founder header, books shelf, focus cards, mobile fixes ===== */
+.fhead{text-align:center;max-width:780px;margin:0 auto 28px}.fhead .kicker,.books-band .kicker{justify-content:center}.fhead h2{margin-bottom:6px}.frole{font-weight:700;color:var(--blue);margin:0}
+.bio{display:grid;grid-template-columns:340px 1fr;gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.bio{grid-template-columns:1fr}.bio aside{max-width:420px;margin-inline:auto;width:100%}}
+/* focus cards: fill with green on hover or tap */
+.fgrid li{position:relative;overflow:hidden;cursor:default;outline:none;background:linear-gradient(var(--green),var(--green)) 0 100%/100% 0 no-repeat,var(--card);transition:background-size .45s ease,transform .25s ease,box-shadow .25s ease}
+.fgrid li b,.fgrid li span{position:relative;transition:color .3s}
+.fgrid li:hover,.fgrid li:focus-visible,.fgrid li:active{background-size:100% 100%,auto;transform:translateY(-6px);box-shadow:0 18px 40px rgba(22,132,71,.22)}
+.fgrid li:hover b,.fgrid li:hover span,.fgrid li:focus-visible b,.fgrid li:focus-visible span,.fgrid li:active b,.fgrid li:active span{color:#fff}
+/* books shelf */
+.books-band{background:linear-gradient(180deg,#fff 0,#F6F7F9 100%)}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px);max-width:1000px;margin:34px auto 0;padding-bottom:22px;position:relative}
+.shelf::after{content:"";position:absolute;left:-2%;right:-2%;bottom:118px;height:14px;border-radius:8px;background:linear-gradient(#D9C7A3,#B89A6A);box-shadow:0 10px 18px rgba(0,0,0,.12);z-index:0}
+.book{text-align:center;position:relative;z-index:1}.book h3{font-size:18px;margin:26px 0 4px;min-height:2.3em}.book p{margin:0;color:var(--green);font-weight:700;font-size:14px}
+.bk{display:block;width:min(100%,230px);aspect-ratio:2/3;margin:0 auto;border:0;padding:0;background:none;cursor:pointer;perspective:1200px}
+.face{position:absolute;inset:0;border-radius:4px 14px 14px 4px;display:flex;flex-direction:column;justify-content:space-between;padding:24px 20px 20px 30px;text-align:left;backface-visibility:hidden;transition:transform .7s cubic-bezier(.2,.7,.2,1);box-shadow:inset 8px 0 0 rgba(0,0,0,.18),inset 10px 0 6px rgba(255,255,255,.08),0 18px 30px rgba(11,15,20,.22)}
+.bk{position:relative}.bk:hover .front,.bk:focus-visible .front{transform:rotateY(-14deg) translateY(-8px)}
+.back{transform:rotateY(180deg);font-size:15px;line-height:1.5}
+.book.flip .front{transform:rotateY(-180deg)}.book.flip .back{transform:rotateY(0)}
+.bt{font:800 clamp(19px,2vw,24px)/1.15 Manrope,sans-serif;letter-spacing:-.02em}.ba{font:600 13px Manrope,sans-serif;opacity:.85}
+.badge{align-self:flex-start;font:700 11px Manrope,sans-serif;padding:5px 10px;border-radius:999px;margin-bottom:auto}
+.b1 .face{background:linear-gradient(160deg,#0D2B5E,#164A9A);color:#fff}.b1 .bt{color:var(--gold)}.b1 .badge{background:var(--gold);color:var(--ink)}
+.b1 .front::before{content:"";position:absolute;left:30px;right:20px;top:44%;height:3px;background:var(--gold)}
+.b2 .face{background:linear-gradient(160deg,#0F6B39,#1A9B53);color:#fff}.b2 .front::before{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.12)}
+.b3 .face{background:linear-gradient(160deg,#F0C64A,#E7B72F);color:var(--ink)}.b3 .front::before{content:"";position:absolute;right:22px;top:22px;width:64px;height:64px;border:3px solid var(--ink);border-radius:50%;opacity:.22}.b3 .front::after{content:"";position:absolute;right:44px;top:44px;width:20px;height:20px;background:var(--deep);border-radius:50%;opacity:.22}
+.b2 .front .bt{margin-top:auto}.b3 .front .bt{margin-top:auto}
+.note2{font-size:13px!important;color:var(--mute);margin-top:18px!important}
+@media(max-width:760px){.shelf{grid-template-columns:1fr;gap:36px}.shelf::after{display:none}.bk{width:200px}}
+@media (prefers-reduced-motion:reduce){.face{transition:none}}
+/* hero photo on phones: keep the face clear */
+@media(max-width:900px){.hero .ph{min-height:500px}.hero .ph img{object-position:50% 6%}.chip.b{top:auto;bottom:92px;left:16px;right:auto}.chip.a{left:16px;bottom:16px}}
+/* registration form: section titles sit inside their cards */
+#regForm fieldset{padding-top:22px}#regForm legend{float:left;width:100%;margin:0 0 16px;padding:0;font-size:24px;line-height:1.2}#regForm legend+*{clear:both}
+@media(max-width:600px){#regForm{padding:10px}#regForm fieldset{padding:20px 16px 6px;border-radius:20px}#regForm legend{font-size:21px}.prog-bar{top:76px}}
+</style>
+<style>
+/* ===== torn paper edges ===== */
+:root{--torn-down:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20900%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%2040%20L0.0%209.5%20L7.5%2014.1%20L14.2%2012.5%20L23.9%205.8%20L35.0%205.5%20L45.3%206.0%20L52.2%2010.9%20L66.5%206.7%20L74.7%2013.8%20L90.2%2013.1%20L100.2%2018.7%20L106.6%2017.0%20L115.5%207.0%20L122.7%209.3%20L136.9%207.5%20L148.7%2013.9%20L158.4%2012.7%20L165.0%205.8%20L173.1%2014.5%20L183.4%209.4%20L195.2%2011.3%20L204.2%2016.1%20L217.2%208.4%20L228.9%2012.4%20L243.7%2015.2%20L252.6%2018.7%20L259.8%2010.9%20L273.3%207.1%20L284.2%205.5%20L296.9%2015.7%20L308.6%2017.3%20L317.8%2014.7%20L329.7%2013.1%20L340.3%2016.8%20L355.7%2011.6%20L368.4%205.8%20L381.4%2014.1%20L397.3%2016.5%20L406.2%2010.4%20L418.8%205.3%20L429.5%207.4%20L436.6%205.8%20L450.3%206.8%20L458.8%2010.5%20L473.5%206.1%20L484.0%2012.7%20L498.8%2016.5%20L513.5%208.9%20L523.6%2010.0%20L538.5%2018.4%20L546.0%207.5%20L554.3%208.3%20L565.1%2013.2%20L573.8%205.1%20L584.0%2010.2%20L595.6%2018.3%20L608.5%2012.2%20L620.7%2014.5%20L627.2%2017.6%20L641.0%2017.2%20L655.0%2010.5%20L665.0%206.4%20L677.4%205.9%20L684.0%207.9%20L691.6%209.8%20L698.2%205.0%20L705.7%206.4%20L715.3%205.4%20L730.1%2013.6%20L737.6%208.5%20L747.0%2010.1%20L754.3%2016.9%20L770.2%2011.5%20L781.0%206.2%20L788.0%209.8%20L796.7%2016.6%20L804.3%205.3%20L819.8%2012.4%20L827.3%2012.6%20L833.6%2012.4%20L849.3%2017.1%20L862.3%208.7%20L872.0%207.3%20L885.7%2012.5%20L899.5%209.6%20L900.0%209.5%20L900%2040Z%22%20fill%3D%22%23DADFE5%22/%3E%3Cpath%20d%3D%22M0%2040%20L0.0%2025.7%20L12.9%2026.2%20L24.3%2025.8%20L35.2%2018.7%20L44.4%2020.3%20L49.6%2016.3%20L56.9%2019.1%20L67.4%2027.5%20L76.0%2027.2%20L88.9%2027.5%20L96.8%2018.6%20L103.6%2018.4%20L110.2%2023.5%20L122.4%2026.1%20L131.3%2023.8%20L142.7%2017.0%20L153.0%2026.9%20L164.2%2025.0%20L173.0%2018.1%20L184.4%2020.0%20L195.8%2027.7%20L203.9%2020.8%20L216.5%2024.7%20L222.9%2017.5%20L229.1%2026.9%20L240.5%2017.8%20L252.1%2027.8%20L262.4%2020.2%20L271.8%2017.6%20L276.9%2027.7%20L287.1%2022.3%20L299.6%2021.2%20L311.5%2025.9%20L318.2%2019.0%20L325.6%2018.9%20L335.3%2019.1%20L343.6%2017.6%20L355.9%2020.2%20L364.6%2023.0%20L376.8%2021.0%20L389.1%2022.0%20L398.4%2022.3%20L403.5%2021.3%20L410.0%2016.0%20L421.4%2018.1%20L430.2%2024.7%20L439.6%2019.9%20L448.8%2022.7%20L460.1%2017.3%20L469.5%2019.0%20L476.8%2025.3%20L485.8%2022.7%20L496.9%2026.9%20L505.4%2023.4%20L514.5%2022.1%20L525.0%2021.4%20L534.3%2021.7%20L546.8%2024.4%20L558.8%2027.3%20L565.9%2022.7%20L578.5%2026.1%20L584.6%2017.5%20L593.1%2016.9%20L600.0%2016.9%20L610.4%2025.4%20L622.6%2017.9%20L633.3%2023.9%20L639.4%2026.6%20L652.2%2018.6%20L664.8%2020.8%20L673.7%2027.9%20L685.4%2017.9%20L693.8%2022.2%20L701.5%2018.3%20L709.1%2024.7%20L714.2%2022.6%20L722.7%2016.2%20L730.4%2023.5%20L739.5%2016.8%20L752.4%2025.5%20L765.1%2017.3%20L772.3%2016.5%20L783.5%2019.2%20L789.5%2021.1%20L801.8%2025.8%20L808.9%2017.8%20L821.3%2022.8%20L831.9%2017.1%20L837.3%2024.3%20L845.7%2016.9%20L858.2%2023.6%20L869.6%2017.0%20L881.5%2016.8%20L893.4%2021.4%20L900.0%2025.7%20L900%2040Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/svg%3E");--torn-up:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20900%2040%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20transform%3D%22translate%280%2040%29%20scale%281%20-1%29%22%3E%3Cpath%20d%3D%22M0%2040%20L0.0%2012.7%20L15.3%208.8%20L22.6%2012.4%20L30.9%206.5%20L38.6%205.7%20L46.6%209.4%20L55.6%2015.6%20L64.5%2012.0%20L72.3%209.9%20L78.5%208.5%20L84.6%2015.3%20L96.1%207.7%20L106.9%2018.1%20L114.0%2016.5%20L124.3%2011.9%20L138.6%2010.5%20L149.7%2014.6%20L165.5%209.8%20L179.8%2014.9%20L192.2%2010.7%20L201.7%205.8%20L209.0%206.0%20L222.4%208.6%20L230.0%206.2%20L244.4%2017.2%20L257.1%208.9%20L265.6%209.1%20L276.2%207.2%20L286.6%208.7%20L302.2%2018.6%20L313.7%208.4%20L329.4%209.3%20L338.9%205.0%20L348.7%2011.6%20L359.8%207.8%20L370.8%205.1%20L379.5%206.3%20L389.4%205.6%20L395.7%209.3%20L404.0%2013.2%20L415.3%2015.5%20L427.9%2015.0%20L442.7%2010.5%20L451.9%2018.8%20L459.4%2015.1%20L471.8%205.6%20L486.2%2017.5%20L498.5%2015.3%20L512.6%207.0%20L523.8%2012.1%20L538.2%2016.3%20L552.4%2013.2%20L567.4%2014.6%20L580.3%208.2%20L586.6%206.9%20L596.2%206.5%20L610.6%2012.8%20L622.9%2013.8%20L635.7%2011.9%20L641.7%2016.2%20L655.2%2012.0%20L666.5%2014.2%20L673.2%2015.3%20L681.7%206.0%20L690.4%2015.2%20L698.4%2015.4%20L714.2%2011.9%20L724.0%2011.7%20L736.8%2015.7%20L749.0%2014.0%20L755.8%207.1%20L764.3%2015.4%20L773.4%2012.9%20L779.5%205.8%20L788.2%2014.4%20L801.1%2014.5%20L810.0%2012.2%20L820.7%2011.5%20L827.9%2017.5%20L835.8%2018.7%20L851.2%205.2%20L861.8%2016.5%20L877.5%2011.3%20L886.2%207.9%20L900.0%2012.7%20L900%2040Z%22%20fill%3D%22%23DADFE5%22/%3E%3Cpath%20d%3D%22M0%2040%20L0.0%2018.5%20L9.7%2017.7%20L18.8%2027.4%20L24.9%2025.8%20L34.0%2026.6%20L44.6%2018.8%20L56.8%2021.8%20L62.0%2016.0%20L70.9%2021.4%20L78.3%2017.7%20L86.1%2019.8%20L97.8%2016.0%20L108.8%2026.1%20L114.8%2027.1%20L125.5%2026.8%20L132.8%2020.5%20L140.9%2028.0%20L150.7%2020.3%20L159.1%2019.3%20L164.5%2017.2%20L176.1%2019.4%20L188.6%2019.0%20L195.7%2022.1%20L202.3%2020.5%20L214.9%2026.6%20L226.4%2023.6%20L238.7%2027.3%20L248.1%2024.6%20L253.5%2024.8%20L262.1%2025.0%20L272.3%2019.4%20L277.7%2027.1%20L283.7%2021.7%20L291.4%2019.6%20L302.3%2027.7%20L309.4%2023.9%20L316.8%2022.7%20L325.0%2018.0%20L331.3%2018.5%20L343.5%2022.0%20L350.3%2026.9%20L363.3%2021.4%20L369.4%2018.3%20L375.1%2020.1%20L380.8%2018.9%20L387.9%2022.8%20L400.0%2025.0%20L408.3%2021.0%20L417.5%2020.5%20L425.2%2016.7%20L432.4%2027.6%20L438.4%2022.0%20L448.5%2026.4%20L455.2%2019.3%20L462.2%2020.8%20L470.7%2027.4%20L482.5%2026.5%20L487.7%2016.4%20L498.4%2026.7%20L507.2%2023.0%20L512.2%2020.7%20L524.6%2025.9%20L536.4%2027.7%20L543.4%2017.3%20L549.7%2022.3%20L560.1%2027.3%20L570.9%2023.8%20L582.0%2021.5%20L591.4%2016.5%20L602.7%2018.8%20L615.0%2023.7%20L622.5%2017.5%20L629.5%2023.6%20L640.1%2017.3%20L645.6%2022.3%20L655.3%2020.7%20L662.1%2023.2%20L667.2%2019.6%20L675.8%2027.5%20L686.0%2026.6%20L694.8%2018.8%20L701.8%2027.5%20L712.4%2019.7%20L717.6%2022.0%20L728.0%2021.0%20L735.0%2024.0%20L747.5%2018.7%20L752.7%2020.1%20L761.1%2024.2%20L767.7%2025.6%20L778.6%2022.1%20L785.2%2027.6%20L792.7%2025.8%20L799.6%2018.7%20L810.7%2019.5%20L823.3%2021.9%20L829.8%2018.7%20L838.1%2024.0%20L850.7%2017.8%20L858.8%2018.6%20L871.6%2017.7%20L877.0%2016.7%20L885.2%2026.8%20L897.3%2024.8%20L900.0%2018.5%20L900%2040Z%22%20fill%3D%22%23FFFFFF%22/%3E%3C/g%3E%3C/svg%3E")}
+.torn-b{position:relative}.torn-b::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:34px;background:var(--torn-down) 0 100%/900px 100% repeat-x;pointer-events:none;z-index:2;filter:drop-shadow(0 -2px 2px rgba(0,0,0,.08))}
+.torn-t{position:relative}.torn-t::before{content:"";position:absolute;left:0;right:0;top:-1px;height:34px;background:var(--torn-up) 0 0/900px 100% repeat-x;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.08))}
+.chead .wrap.torn-b{border-radius:32px 32px 0 0;overflow:hidden;padding-bottom:calc(clamp(36px,5vw,72px) + 18px)}
+.band.torn-t{padding-top:calc(clamp(40px,5vw,72px) + 22px)!important}.band.torn-b{padding-bottom:calc(clamp(40px,5vw,72px) + 22px)}
+footer.torn-t{padding-top:22px}
+@media(max-width:600px){.torn-b::after,.torn-t::before{height:24px;background-size:600px 100%}}
+</style>
+<style>
+/* ===== round 9: real book covers, brand colours, light footer ===== */
+.shelf{grid-template-columns:repeat(4,minmax(0,1fr))!important;max-width:1140px!important;gap:clamp(18px,3vw,40px)!important}
+.shelf::after{display:none!important}
+.book{display:flex;flex-direction:column;align-items:center}
+.book .bk{width:min(100%,210px)!important;aspect-ratio:2/3}
+.book .bk::after{content:"";position:absolute;left:-18%;right:-18%;bottom:-12px;height:12px;border-radius:6px;background:linear-gradient(#D9C7A3,#B89A6A);box-shadow:0 8px 14px rgba(0,0,0,.12);z-index:-1}
+.book .face{box-shadow:none;padding:0;border-radius:0;background:none!important}
+.book .front{display:block}.book .front img{width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 16px 18px rgba(11,15,20,.28))}
+.book .back{background:linear-gradient(160deg,#0F3A7D,#164A9A)!important;color:#fff;border-radius:6px 14px 14px 6px;padding:20px 18px!important;justify-content:center!important;gap:10px;font-size:14.5px;line-height:1.5;text-align:left;box-shadow:0 18px 30px rgba(11,15,20,.22)!important}
+.bbt{font:800 17px/1.2 Manrope,sans-serif;color:var(--gold)}
+.book h3{font-size:17px;margin:30px 0 2px;min-height:2.4em;display:flex;align-items:flex-start;justify-content:center}
+.bsub{color:var(--mute)!important;font-weight:600!important;font-size:14px;margin:0 0 14px!important}
+.book .btn{min-height:44px;padding:0 20px;font-size:15px}
+.book{position:relative}.lead-t{position:absolute;top:-14px;left:50%;transform:translateX(-50%);z-index:3;white-space:nowrap;font:700 12px Manrope,sans-serif;color:var(--ink);background:var(--gold);border-radius:999px;padding:5px 12px;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+@media(max-width:900px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:44px!important}}
+@media(max-width:420px){.book .bk{width:min(100%,150px)!important}.book h3{font-size:15px}}
+.fquote{font:800 clamp(20px,2.2vw,26px)/1.3 Manrope,sans-serif;color:var(--blue);border-left:4px solid var(--gold);padding-left:18px;margin-top:22px}
+/* brand colours */
+.colours{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
+.col{background:var(--card);border-radius:24px;padding:0 0 24px;overflow:hidden;text-align:center;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.col .sw{height:110px;display:block;margin-bottom:18px;transition:height .35s ease}
+.c-blue .sw{background:#164A9A}.c-green .sw{background:#168447}.c-white .sw{background:#fff;box-shadow:inset 0 0 0 1px #E2E5EA}.c-gold .sw{background:#E7B72F}
+.col b{font:800 21px Manrope,sans-serif;padding:0 18px}.col em{font-style:normal;font-weight:700;color:var(--green);font-size:15px;padding:2px 18px 8px}.c-blue em{color:#164A9A}.c-gold em{color:#9A7410}.c-white em{color:var(--mute)}
+.col .cd{color:var(--mute);font-size:15px;padding:0 20px}
+@media (hover:hover){.col:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(11,15,20,.08)}.col:hover .sw{height:132px}}
+@media(max-width:900px){.colours{grid-template-columns:1fr 1fr}}@media(max-width:480px){.colours{grid-template-columns:1fr}}
+</style>
+<style>
+/* ===== round 10: steps, section bar, reader, panels, polish ===== */
+/* page transition */
+.page.enter{animation:pgIn .45s ease both}@keyframes pgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* about section bar */
+.subnav{position:sticky;top:76px;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin-top:20px}
+.subnav .wrap{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-block:10px;justify-content:center}.subnav .wrap::-webkit-scrollbar{display:none}
+.subnav button{flex:none;min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;font:600 15px Manrope,sans-serif;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}
+.subnav button:hover{background:var(--card);color:var(--ink)}.subnav button.on{background:var(--deep);color:#fff}
+@media(max-width:900px){.subnav .wrap{justify-content:flex-start}}
+#p-about .band[id]{scroll-margin-top:150px}
+/* registration steps */
+.prog-bar{display:none!important}
+.stepper{list-style:none;margin:0 0 22px;padding:10px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:#fff;border:1px solid var(--line);border-radius:20px;position:sticky;top:86px;z-index:6;box-shadow:0 10px 26px rgba(11,15,20,.05)}
+.stepper button{width:100%;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 10px;border:0;border-radius:14px;background:none;cursor:pointer;font:600 14px Manrope,sans-serif;color:var(--mute);text-align:left}
+.stepper button:disabled{cursor:default;opacity:.55}
+.stepper b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);font-size:14px;flex:none;transition:background .25s,color .25s}
+.stepper li.st-done b{background:#D9EFE2;color:var(--green)}.stepper li.on button{background:var(--card);color:var(--ink)}.stepper li.on b{background:var(--deep);color:#fff}
+@media(max-width:760px){.stepper{grid-template-columns:repeat(5,auto);justify-content:space-between}.stepper li:not(.on) span{display:none}.stepper button{padding:6px}}
+.stepnav{display:flex;justify-content:space-between;gap:12px;margin-top:8px}.stepnav .btn{min-width:150px}.stepnav [hidden]{display:none!important}
+#regForm fieldset[hidden]{display:none}
+.review{background:#fff;border-radius:22px;padding:6px 24px 16px;margin-bottom:22px}
+.review h4{display:flex;justify-content:space-between;align-items:center;margin:18px 0 6px;font:800 18px Manrope,sans-serif}
+.review h4 button{border:0;background:none;color:var(--green);font:700 15px Manrope,sans-serif;cursor:pointer;min-height:40px;padding:0 4px}
+.review dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);border-top:1px solid var(--line)}
+.review dt,.review dd{margin:0;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}.review dt{color:var(--mute);padding-right:16px}.review dd{font-weight:600;word-break:break-word}
+.review dd.empty{color:#9AA3AE;font-weight:500}
+@media(max-width:560px){.review dl{grid-template-columns:1fr}.review dt{border-bottom:0;padding-bottom:0}}
+/* field feedback */
+.f.ok input,.f.ok select,.f.ok textarea{border-color:#9CCFB2}
+form[hidden]{display:none!important}.stepper span{line-height:1.2}.stepper button{gap:8px;padding:6px 8px;font-size:13.5px}.stepper span{white-space:nowrap}.stepper{grid-template-columns:repeat(5,auto)!important;justify-content:space-between}
+/* confirmation panels */
+.sent{background:var(--card);border-radius:24px;padding:32px 28px;text-align:center;animation:pgIn .4s ease both}.sent h3{font-size:26px;color:var(--deep)}.sent p{color:var(--mute);max-width:46ch;margin:6px auto 18px}
+/* news */
+.nsearch{max-width:520px;margin:0 auto 16px}.nsearch input{width:100%;min-height:52px;border:1.5px solid #E2E5EA;border-radius:999px;padding:0 22px;font:16px Manrope,sans-serif;background:#fff}
+.nsearch input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 4px rgba(22,74,154,.12)}
+#newsList article{cursor:pointer;transition:transform .25s,box-shadow .25s}
+@media (hover:hover){#newsList article:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(11,15,20,.08)}}
+#newsList article:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.nb{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--mute)!important}
+.rmore{display:inline-block;font-weight:700;color:var(--blue);margin:2px 0 12px}
+.nores{text-align:center;color:var(--mute);grid-column:1/-1;padding:30px 0}
+.reader{position:fixed;inset:0;z-index:300;background:rgba(6,18,40,.55);backdrop-filter:blur(4px);display:grid;place-items:center;padding:20px}
+.reader[hidden]{display:none}
+.rbox{background:#fff;border-radius:28px;max-width:720px;width:100%;max-height:88vh;overflow:auto;position:relative;animation:pgIn .35s ease both}
+.rbox .rimg{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:28px 28px 0 0}
+.rbox .rin{padding:30px clamp(22px,4vw,44px) 34px}.rbox time{font-weight:700;color:var(--green);font-size:14px}.rbox h2{font-size:clamp(26px,3.4vw,36px);margin:6px 0 14px}.rbox p{color:#374151;font-size:17px}
+.rbox .sh{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--mute);align-items:center}
+.rbox .sh a{background:var(--card);border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:700;color:var(--ink)}
+.rx{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.12);font-size:24px;cursor:pointer;z-index:2}
+/* speakers */
+.spk{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+.spk>div:first-child{background:var(--card);border-radius:28px;padding:clamp(26px,4vw,44px);display:flex;flex-direction:column;justify-content:center}.spk h2{text-align:left!important;margin-bottom:8px}.spk p{color:var(--mute);margin:0}
+.spk-cta{background:var(--deep);color:#fff;border-radius:28px;padding:clamp(26px,4vw,44px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:18px}.spk-cta b{font:800 clamp(20px,2.2vw,26px)/1.3 Manrope,sans-serif}
+@media(max-width:760px){.spk{grid-template-columns:1fr}}
+/* hero photo parallax */
+.hero .ph img{transition:transform .25s ease-out;transform:scale(1.05)}.hero .ph .chip{transition:transform .25s ease-out}
+/* skip to content */
+.skip{position:absolute;left:12px;top:-60px;z-index:400;background:var(--deep);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700}.skip:focus{top:12px}
+</style>
+<script>
+{
+/* ================= CONFIG =================
+   API_URL: when the backend is ready (e.g. a Node/Express, Supabase or Google Apps Script endpoint),
+   put its URL here. Every form POSTs JSON {kind, data, submittedAt} to it.
+   Until then, submissions are stored in this browser (localStorage) so the admin page can be demoed. */
+const API_URL = '';
+const ADMIN_PREVIEW_PASSWORD = 'yu2027'; // preview only – real auth must live on the server
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 3500) };
+$('#yr').textContent = new Date().getFullYear();
+
+
+/* ================= CONTENT ================= */
+const focus = [
+  ['','Leadership Development','Building responsible, ethical and visionary young leaders.'],
+  ['','Entrepreneurship & Empowerment','Encouraging enterprise, creativity and economic independence.'],
+  ['','Education & Skills','Promoting learning, employability and practical skills.'],
+  ['','Peace & Responsible Citizenship','Promoting peace, unity, tolerance and peaceful coexistence.'],
+  ['','Technology & Innovation','Digital skills, artificial intelligence, research and creativity.'],
+  ['','Community & Environment','Encouraging service, environmental responsibility and social impact.']
+];
+const FOCUS_IC = ['user-tie','briefcase','graduation-cap','dove','laptop-code','seedling'];
+$('#focus') && ($('#focus').innerHTML = focus.map(([k,t,d],i) => `<li tabindex="0"><b>${t}</b><span>${d}</span></li>`).join(''));
+
+$('#objectives').innerHTML = ['Promote peace, unity, tolerance and peaceful coexistence among young people.','Discourage cultism, thuggery, violence, drug abuse and other destructive social behaviours.','Encourage responsible youth participation in governance, leadership and community development.','Expose participants to career opportunities, entrepreneurship and skills development.','Promote education, research, technology and innovation.','Provide access to mentorship and positive role models.','Encourage financial literacy, self-reliance and economic empowerment.','Promote environmental sustainability and community responsibility.','Build networks between young people, professionals, institutions and organisations.','Encourage young people to become agents of peace and positive social transformation.'].map(o => `<li>${o}</li>`).join('');
+
+const committees = [
+  ['Planning & Coordination',['Develop the event work plan and implementation timeline','Coordinate all committees','Monitor progress and ensure deadlines are met','Submit regular reports to the Central Planning Committee']],
+  ['Finance & Budget',['Prepare the event budget','Identify funding needs','Maintain proper financial records','Monitor expenditure and prepare financial reports']],
+  ['Sponsorship & Partnerships',['Identify potential sponsors and partners','Prepare sponsorship proposals','Engage corporate organisations and institutions','Follow up on sponsorship commitments']],
+  ['Publicity, Media & Communications',['Develop the publicity strategy','Manage social media platforms','Design promotional materials','Coordinate press releases, interviews and media coverage']],
+  ['Programme & Speakers',['Identify and invite speakers','Develop conference topics','Prepare the programme of events','Coordinate moderators and panel discussions']],
+  ['Logistics & Venue',['Secure the conference venue','Arrange seating, sound systems and stage decorations','Coordinate transportation and equipment','Ensure venue readiness']],
+  ['Registration & Documentation',['Design registration forms','Manage participant registration','Prepare attendance records and certificates','Document proceedings and prepare the post-event report']],
+  ['Protocol & Hospitality',['Receive invited guests and dignitaries','Coordinate guest seating and accommodation','Manage refreshments and hospitality','Ensure proper event etiquette']],
+  ['Security & Welfare',['Coordinate event safety and crowd management','Liaise with relevant security agencies','Establish emergency response arrangements','Attend to participant welfare']],
+  ['Technical & ICT',['Manage presentations and projectors','Coordinate microphones, sound and visual equipment','Handle online registration systems','Provide technical support throughout the event']]
+];
+const CM_IC = ['clipboard-list','coins','handshake','bullhorn','microphone-lines','truck','id-badge','bell-concierge','shield-halved','microchip'];
+$('#committees').innerHTML = committees.map(([n,r],i) => `<details><summary>${n} Committee</summary><ul>${r.map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('');
+
+const programmes = [
+  ['YU Annual Conference','Flagship · 2027','Major annual gathering of young people and stakeholders: keynotes, panels, mentorship, networking and awards.',1],
+  ['YU Peace Campaign','Coming soon','Community sensitisation against violence, cultism and social vices.'],
+  ['YU Mentorship Programme','Coming soon','Connecting young people with experienced professionals and positive role models.'],
+  ['YU Skills & Enterprise Initiative','Coming soon','Promoting vocational skills, entrepreneurship and self-reliance.'],
+  ['YU Campus Tour','Coming soon','Taking enlightenment programmes to universities, polytechnics and colleges.'],
+  ['YU Community Outreach','Coming soon','Promoting education, environmental awareness and social responsibility.'],
+  ['YU Leadership Dialogue','Coming soon','Engaging young people on leadership, integrity and governance.']
+];
+const PROG_IC = ['microphone-lines','dove','chalkboard-user','screwdriver-wrench','building-columns','hand-holding-heart','comments'];
+$('#progList').innerHTML = programmes.map(([t,s,d,f],i) => `<li class="pcard2${f?' flag':''}"><span class="st">${s}</span><h3>${t}</h3><p>${d}</p>${f?'<a class="btn b-green b-plain" href="#conference">View the conference</a>':'<a class="tlink" href="#get-involved">Get involved</a>'}</li>`).join('');
+
+const sessions = [
+  ['peace','A. Peace, Security & Responsible Citizenship',['Say no to violence, cultism and social vices','Youth involvement in community security','Conflict resolution and peaceful coexistence','Responsible political participation']],
+  ['biz','B. Entrepreneurship & Economic Empowerment',['Starting and managing a business','Financial literacy and wealth creation','Employment and self-reliance','Accessing grants and business opportunities']],
+  ['tech','C. Education, Technology & Innovation',['Education as a tool for transformation','Digital skills and artificial intelligence','Research, creativity and innovation','Building competitive career opportunities']],
+  ['lead','D. Leadership, Governance & Nation Building',['The responsibilities of emerging leaders','Accountability and integrity in leadership','Youth participation in governance','Building a society that works for everyone']],
+  ['edu','E. Health, Lifestyle & Personal Development',['Drug abuse and substance misuse','Mental health and emotional intelligence','Personal discipline and decision-making','Healthy relationships and responsible living']],
+  ['env','F. Environment & Community Development',['Environmental protection','Waste management and recycling','Climate change awareness','Youth participation in community service']]
+];
+const SES_IC = ['dove','briefcase','laptop-code','landmark','heart-pulse','leaf'];
+const showSes = i => {
+  $$('#sesTabs button').forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1 });
+  const [, t, l] = sessions[i];
+  $('#sesPanel').innerHTML = `<div class="spin"><span class="ic big"><i class="fa-solid fa-${SES_IC[i]}"></i></span><p class="sl">Session ${t.slice(0,1)}</p><h3>${t.slice(3)}</h3><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul><a class="btn b-green b-plain" href="#register">Register to attend</a></div>`;
+};
+$('#sesTabs').innerHTML = sessions.map(([, t], i) => `<button role="tab" aria-selected="false"><i class="fa-solid fa-${SES_IC[i]}"></i><span><small>Session ${t.slice(0,1)}</small>${t.slice(3)}</span></button>`).join('');
+$$('#sesTabs button').forEach((b, i) => { b.onclick = () => showSes(i); b.onkeydown = e => { if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); const n = (i + 1) % sessions.length; showSes(n); $$('#sesTabs button')[n].focus() } if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { e.preventDefault(); const n = (i + sessions.length - 1) % sessions.length; showSes(n); $$('#sesTabs button')[n].focus() } } });
+showSes(0);
+
+$('#sched').innerHTML = [['8:00–9:00 AM','Registration and arrival'],['9:00–9:20 AM','Opening ceremony'],['9:20–9:40 AM','Welcome address'],['9:40–10:20 AM','Keynote address',1],['10:20–11:00 AM','Session 1: Peace and responsible citizenship'],['11:00–11:20 AM','Refreshment and networking'],['11:20 AM–12:00 PM','Session 2: Entrepreneurship and economic empowerment'],['12:00–12:40 PM','Session 3: Leadership and governance'],['12:40–1:30 PM','Panel discussion',1],['1:30–2:00 PM','Interactive question and answer'],['2:00–2:30 PM','Awards, recognition and appreciation'],['2:30–3:00 PM','Closing remarks and networking']].map(([t,p,k]) => { const ic = /Registration/.test(p)?'door-open':/Opening|Welcome/.test(p)?'flag':/Keynote/.test(p)?'microphone-lines':/Refreshment/.test(p)?'mug-hot':/Panel/.test(p)?'users':/question/.test(p)?'comments':/Awards/.test(p)?'trophy':/Closing/.test(p)?'handshake':'chalkboard-user'; return `<li${k?' class="k"':''}><span class="dot"></span><time>${t}</time><span>${p}</span></li>` }).join('');
+const TIERS = [['Title Sponsor','₦5,000,000+','crown','Top billing across the conference and all publications'],['Platinum Sponsor','₦3,000,000','gem','Prominent logo placement and stage acknowledgement'],['Gold Sponsor','₦2,000,000','medal','Logo placement, acknowledgement and exhibition space'],['Silver Sponsor','₦1,000,000','award','Logo placement and acknowledgement during the event'],['Bronze Sponsor','₦500,000','star','Acknowledgement and recognition in official publications'],['Supporting Partner','₦100,000+','handshake-angle','Recognition as a supporting partner of YU']];
+let pickedTier = '';
+$('#tiers').innerHTML = TIERS.map(([n,p,ic,d],i) => `<button class="tier2" role="radio" aria-checked="false" data-i="${i}"><i class="fa-solid fa-${ic}"></i><b>${n}</b><span class="pr">${p}</span><span class="ds">${d}</span></button>`).join('');
+$('#tiers').addEventListener('click', e => { const b = e.target.closest('.tier2'); if (!b) return; $$('.tier2').forEach(x => x.setAttribute('aria-checked', x === b)); pickedTier = TIERS[+b.dataset.i]; $('#tierPick').innerHTML = `Selected: <b>${pickedTier[0]}</b> · ${pickedTier[1]}`; $('#tierGo').textContent = 'Enquire as ' + pickedTier[0] });
+$('#tierGo').addEventListener('click', () => { if (!pickedTier) return; setTimeout(() => { const sel = $('#partForm [name=tier]'); const o = [...sel.options].find(o => o.text.startsWith(pickedTier[0])); if (o) sel.value = o.text; const r = $('#partForm [name=type][value="Financial sponsorship"]'); if (r) r.checked = true }, 60) });
+
+$('#ways').innerHTML = [['hand','Become a volunteer','Serve on one of ten conference planning committees.','volunteer','Apply to volunteer'],['chalkboard-user','Become a mentor','Guide and inspire young people with your experience.','volunteer','Become a mentor'],['clipboard-check','Become a participant','Pre-register for YU Conference 2027.','#register','Register now'],['handshake','Become a strategic partner','Sponsor or collaborate with YU on its programmes.','partner','Partner with us'],['people-group','Join the YU community','Take part in programmes beyond the conference.','#register','Join YU'],['hand-holding-heart','Support our programmes','Help fund outreach, training and mentorship.','donate','Support YU']].map(([ic,t,d,l,c]) => `<div class="way"><h3>${t}</h3><p>${d}</p>${l[0]==='#'?`<a class="btn b-line b-plain" href="${l}">${c}</a>`:`<a class="btn b-line b-plain" href="#get-involved" data-tab="${l}" data-scroll="applyForms">${c}</a>`}</div>`).join('');
+
+const gallery = [['assets/founder-suit.jpg','Graham Walter H.N., Founder & Convener'],['assets/founder.jpg','Graham Walter H.N.'],['assets/flyer-landscape.jpg','YU Conference 2027 announcement']];
+$('#gal').innerHTML = gallery.map(([s,c],i) => `<button data-i="${i}"><img src="${s}" alt="${c}" loading="lazy"><span>${c}</span></button>`).join('');
+
+/* ================= NEWS ================= */
+const baseNews = [
+  {id:'n1',cat:'Conference Updates',date:'2026-12-03',title:'YU Initiative announces the inaugural YU Conference 2027',body:'YU Initiative will host its inaugural YU Conference in 2027 in Rivers State, under the theme “Rebuilding the Youth for Peace, Purpose and Productivity.” Pre-registration is now open to young people aged 18–35. The date and venue will be communicated once finalised.'},
+  {id:'n2',cat:'Announcements',date:'2026-12-03',title:'Call for volunteers: join the YU Conference planning team',body:'We are building our volunteer team across ten committees, from publicity and media to registration, logistics, protocol and ICT. Apply on the Get Involved page.'},
+  {id:'n3',cat:'Youth Opportunities',date:'2026-12-03',title:'Sponsorship and partnership opportunities now open',body:'Individuals and organisations who share our vision are invited to support YU Conference 2027 as sponsors and strategic partners. Sponsorship tiers range from Supporting Partner to Title Sponsor.'}
+];
+const allNews = () => [...store.get('yu_news', []), ...baseNews].sort((a,b) => b.date.localeCompare(a.date));
+const fmtDate = d => { const [y,m,dd] = d.split('-').map(Number); return new Date(y,m-1,dd).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}) };
+const postHTML = n => { const url = encodeURIComponent(location.href.split('#')[0] + '#news'), t = encodeURIComponent(n.title);
+  return `<article class="${n.img?'':'nopic'}" data-id="${esc(n.id)}" tabindex="0" aria-label="Read: ${esc(n.title)}"><div class="pic">${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy">`:esc(n.cat)}</div><div><time>${esc(n.cat)} · ${fmtDate(n.date)}</time><h3>${esc(n.title)}</h3><p class="nb">${esc(n.body)}</p><span class="rmore">Read more</span><div class="sh">Share on <a href="https://wa.me/?text=${t}%20${url}">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${url}">Facebook</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=${url}">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=${t}&url=${url}">X</a></div></div></article>` };
+const newsCats = ['All','YU News','Upcoming Events','Conference Updates','Youth Opportunities','Empowerment Programmes','Community Projects','Announcements'];
+let newsCat = 'All';
+const renderNews = () => {
+  const list = allNews();
+  $('#homeNews') && ($('#homeNews').innerHTML = list.slice(0,3).map(postHTML).join(''));
+  const q = ($('#newsQ')?.value || '').trim().toLowerCase();
+  const f = list.filter(n => (newsCat === 'All' || n.cat === newsCat) && (!q || (n.title + ' ' + n.body + ' ' + n.cat).toLowerCase().includes(q)));
+  $('#newsList').innerHTML = f.length ? f.map(postHTML).join('') : `<p class="nores">${q ? 'No updates match your search.' : 'No updates in this category yet.'}</p>`;
+  $('#newsFilters').innerHTML = newsCats.map(c => `<button aria-pressed="${c===newsCat}" data-c="${c}">${c}</button>`).join('');
+};
+$('#newsFilters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { newsCat = b.dataset.c; renderNews() } });
+$('#newsQ').addEventListener('input', renderNews);
+
+/* ================= FORMS (schema-driven) ================= */
+const STATES = ['Abia','Adamawa','Akwa Ibom','Anambra','Bauchi','Bayelsa','Benue','Borno','Cross River','Delta','Ebonyi','Edo','Ekiti','Enugu','FCT – Abuja','Gombe','Imo','Jigawa','Kaduna','Kano','Katsina','Kebbi','Kogi','Kwara','Lagos','Nasarawa','Niger','Ogun','Ondo','Osun','Oyo','Plateau','Rivers','Sokoto','Taraba','Yobe','Zamfara','Outside Nigeria'];
+const YNM = ['Yes','No','Maybe'], YN = ['Yes','No'];
+const COMMITTEES = ['Planning and Coordination','Publicity and Media','Protocol and Hospitality','Registration','Logistics','Technical and ICT','Security and Welfare','Sponsorship and Partnerships','Any available area'];
+const FORMS = {
+  regForm: [
+    ['Personal details'],
+    ['fullName','Full name','text',1],['gender','Gender','radio',1,['Male','Female','Prefer not to say']],['age','Age','number',1],
+    ['phone','Phone number','tel',1],['whatsapp','WhatsApp number','tel',0],['email','Email address','email',1],
+    ['state','State of residence','select',1,STATES],['lga','Local Government Area','text',1],['town','Community / town of residence','text',0],
+    ['Education & occupation'],
+    ['qualification','Highest educational qualification','radio',1,['Secondary School Certificate','OND/NCE','HND',"Bachelor's Degree","Master's Degree",'PhD','Other']],
+    ['institution','Name of institution','text',0],['status','Current status','radio',1,['Student','Graduate','Employed','Self-employed','Unemployed','Other']],
+    ['field','Field of study or profession','text',0],
+    ['involved','Are you currently involved in any business, organisation or community development activity?','radio',1,YN],
+    ['involvedDetail','If yes, kindly state the name or nature of the activity','textarea',0,null,['involved','Yes']],
+    ['Interests & expectations'],
+    ['interests','Which areas are you most interested in? (Select all that apply)','checkbox',1,['Youth Leadership and Governance','Peacebuilding and Conflict Resolution','Entrepreneurship and Business Development','Career Development and Employability','Technology and Innovation','Education and Skills Acquisition','Environmental Sustainability','Financial Literacy','Health and Personal Development','Responsible Citizenship','Mentorship and Networking']],
+    ['expectations','What are your expectations from the YU Conference 2027?','textarea',1],
+    ['challenges','What major challenges do you think young people face in your community?','textarea',0],
+    ['skills','What skills or knowledge would you like to acquire through YU programmes?','textarea',0],
+    ['Participation'],
+    ['volunteer','Would you like to volunteer for the YU Conference 2027?','radio',1,YNM],
+    ['volArea','If yes, which area would you prefer to volunteer in?','checkbox',0,COMMITTEES,['volunteer','Yes','Maybe']],
+    ['prevConf','Have you previously participated in a youth conference, seminar or leadership programme?','radio',1,YN],
+    ['prevConfDetail','If yes, briefly mention the programme','textarea',0,null,['prevConf','Yes']],
+    ['community','Would you like to become part of the YU youth development community beyond the conference?','radio',1,YNM],
+    ['future','Would you be interested in future YU activities such as training, mentorship, workshops and community outreach?','radio',1,YNM],
+    ['heard','How did you hear about YU Conference 2027?','radio',1,['Facebook','WhatsApp','Instagram','TikTok','Friend or Associate','Community or Organisation','Other']],
+    ['suggestions','What suggestions would you like to make towards the success of YU Conference 2027?','textarea',0],
+    ['Confirmation'],
+    ['accurate','Do you confirm that the information provided is accurate?','checkbox',1,['Yes, I confirm.']],
+    ['consent','Do you consent to being contacted by the YU Initiative regarding the conference and related youth development programmes?','radio',1,YN]
+  ],
+  volForm: [['fullName','Full name','text',1],['email','Email address','email',1],['phone','Phone / WhatsApp number','tel',1],['state','State of residence','select',1,STATES],['occupation','Occupation / field of study','text',1],
+    ['role','I would like to serve as','radio',1,['Volunteer','Mentor','Both']],['areas','Preferred committee(s)','checkbox',1,COMMITTEES],['experience','Relevant experience or skills','textarea',0],['availability','Availability','radio',1,['Weekdays','Weekends','Both','Event day only']]],
+  partForm: [['org','Organisation name','text',1],['contact','Contact person','text',1],['email','Email address','email',1],['phone','Phone number','tel',1],
+    ['type','Type of partnership','radio',1,['Financial sponsorship','Programme sponsorship','Technical partnership','Educational partnership','Media partnership','Institutional collaboration','Mentorship / professional support']],
+    ['tier','Sponsorship category of interest','select',0,['Not sure yet','Title Sponsor (₦5,000,000+)','Platinum Sponsor (₦3,000,000)','Gold Sponsor (₦2,000,000)','Silver Sponsor (₦1,000,000)','Bronze Sponsor (₦500,000)','Supporting Partner (₦100,000+)']],
+    ['message','Tell us about your interest','textarea',1],['proposal','Send me the sponsorship proposal','checkbox',0,['Yes, please email me the proposal']]],
+  donForm: [['fullName','Full name / organisation','text',1],['email','Email address','email',1],['phone','Phone number','tel',1],['kind','How would you like to support?','radio',1,['Financial support','Materials / equipment','Venue or logistics','Other']],['message','Message','textarea',0]],
+  conForm: [['fullName','Full name','text',1],['email','Email address','email',1],['phone','Phone number','tel',0],['subject','What is this about?','select',1,['General enquiry','YU Conference 2027','Volunteering','Partnership / sponsorship','Media / press','Other']],['message','Your message','textarea',1],['agree','Consent','checkbox',1,['I agree to YU Initiative contacting me about this enquiry.']]],
+  newsForm: [['title','Headline','text',1],['cat','Category','select',1,newsCats.slice(1)],['date','Date','date',1],['body','Article text','textarea',1],['img','Photo','file',0]]
+};
+const SUBMIT = {regForm:'Submit registration',volForm:'Submit application',partForm:'Send enquiry',donForm:'Send',conForm:'Send message',newsForm:'Publish update'};
+
+const field = ([id,label,type,req,opts,cond], fid) => {
+  const n = `${fid}-${id}`, star = req ? ' <span class="req">*</span>' : '', c = cond ? ` cond" data-cond="${cond[0]}" data-vals="${cond.slice(1).join('|')}` : '';
+  let input;
+  if (type === 'radio' || type === 'checkbox') input = `<div class="q" id="${n}-l">${esc(label)}${star}</div><div class="opts" role="${type==='radio'?'radiogroup':'group'}" aria-labelledby="${n}-l">${opts.map(o=>`<label><input type="${type}" name="${id}" value="${esc(o)}">${esc(o)}</label>`).join('')}</div>`;
+  else if (type === 'select') input = `<label for="${n}">${esc(label)}${star}</label><select id="${n}" name="${id}"><option value="">Select…</option>${opts.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`;
+  else if (type === 'textarea') input = `<label for="${n}">${esc(label)}${star}</label><textarea id="${n}" name="${id}"></textarea>`;
+  else if (type === 'file') input = `<label for="${n}">${esc(label)}</label><input id="${n}" type="file" name="${id}" accept="image/*">`;
+  else input = `<label for="${n}">${esc(label)}${star}</label><input id="${n}" type="${type==='date'?'text':type}" name="${id}" ${type==='number'?'min="10" max="99" inputmode="numeric"':''} ${type==='email'?'autocomplete="email"':''} ${type==='tel'?'autocomplete="tel" inputmode="tel"':''} ${type==='date'?'placeholder="YYYY-MM-DD"':''}>`;
+  return `<div class="f${c}" data-f="${id}" data-req="${req?1:0}" data-type="${type}">${input}<div class="err">${type==='email'?'Enter a valid email address.':type==='tel'?'Enter a valid phone number.':'This field is required.'}</div></div>`;
+};
+const buildForm = fid => {
+  const f = $('#' + fid); let html = '', open = false;
+  FORMS[fid].forEach(row => { if (row.length === 1) { html += (open ? '</fieldset>' : '') + `<fieldset><legend>${row[0]}</legend>`; open = true } else html += field(row, fid) });
+  html += (open ? '</fieldset>' : '') + `<button class="btn b-green" type="submit">${SUBMIT[fid]}</button>`;
+  f.innerHTML = html;
+};
+Object.keys(FORMS).forEach(buildForm);
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}` };
+$('#newsForm [name=date]').value = today();
+
+const valOf = (form, id, type) => type === 'checkbox' ? $$(`[name="${id}"]:checked`, form).map(i => i.value) : type === 'radio' ? ($(`[name="${id}"]:checked`, form)?.value || '') : ($(`[name="${id}"]`, form)?.value || '').trim();
+const syncCond = form => $$('.cond', form).forEach(w => { const v = valOf(form, w.dataset.cond, 'radio'); w.classList.toggle('on', w.dataset.vals.split('|').includes(v)) });
+const validate = form => {
+  let ok = true, first = null;
+  $$('.f', form).forEach(w => {
+    if (w.classList.contains('cond') && !w.classList.contains('on')) { w.classList.remove('bad'); return }
+    const t = w.dataset.type, v = valOf(form, w.dataset.f, t);
+    let bad = w.dataset.req === '1' && (Array.isArray(v) ? !v.length : !v);
+    if (!bad && v && t === 'email') bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+    if (!bad && v && t === 'tel') bad = v.replace(/\D/g, '').length < 10;
+    if (!bad && v && t === 'number') bad = !(+v >= 10 && +v <= 99);
+    w.classList.toggle('bad', bad); if (bad) { ok = false; first = first || w }
+  });
+  if (first) { first.scrollIntoView({ block: 'center' }); $('input,select,textarea', first)?.focus({ preventScroll: true }) }
+  return ok;
+};
+const collect = form => { const o = {}; FORMS[form.id].forEach(r => { if (r.length > 1 && r[2] !== 'file') { const v = valOf(form, r[0], r[2]); o[r[0]] = Array.isArray(v) ? v.join('; ') : v } }); return o };
+const send = async (kind, data) => {
+  const rec = { kind, data, submittedAt: new Date().toISOString() };
+  if (API_URL) { const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(rec) }); if (!r.ok) throw new Error('Server error') }
+  const all = store.get('yu_submissions', []); all.push(rec); store.set('yu_submissions', all);
+};
+const regProgress = () => { const f = $('#regForm'), req = $$('.f[data-req="1"]', f).filter(w => !w.classList.contains('cond') || w.classList.contains('on')); const done = req.filter(w => { const v = valOf(f, w.dataset.f, w.dataset.type); return Array.isArray(v) ? v.length : v }).length; const p = Math.round(done / req.length * 100); $('#regProg').style.width = p + '%'; $('#regProgT').textContent = p + '% complete' };
+
+$$('form[data-kind]').forEach(form => {
+  form.addEventListener('change', () => { syncCond(form); if (form.id === 'regForm') { regProgress(); store.set('yu_reg_draft', collect(form)) } });
+  form.addEventListener('input', e => { e.target.closest('.f')?.classList.remove('bad'); if (form.id === 'regForm') regProgress() });
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); if (!validate(form)) { toast('Please complete the highlighted fields.'); return }
+    const btn = $('button[type=submit]', form); btn.disabled = true;
+    try {
+      if (form.id === 'newsForm') {
+        const d = collect(form), file = $('[name=img]', form).files[0];
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date)) d.date = today();
+        if (file) d.img = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file) });
+        const n = store.get('yu_news', []); n.unshift({ id: 'u' + Date.now(), ...d }); store.set('yu_news', n);
+        form.reset(); $('[name=date]', form).value = today(); renderNews(); toast('News update published.');
+      } else {
+        await send(form.dataset.kind, collect(form));
+        if (form.id === 'regForm') { store.set('yu_reg_draft', null); form.outerHTML = `<div class="done"><h2>You're registered.</h2><p class="lead">Thank you for pre-registering for YU Conference 2027. We will contact you with the date, venue and further updates.</p><p style="margin-top:20px"><a class="btn b-green" href="https://wa.me/?text=${encodeURIComponent('I just registered for YU Conference 2027 – Youthful & Useful! Register here: ' + location.href.split('#')[0] + '#register')}">Invite friends on WhatsApp</a></p></div>`; $('.prog-bar').hidden = true; document.querySelector('.stepper')?.remove(); $('#regWelcome').hidden = true; scrollTo(0,0) }
+        else {
+          const d = collect(form), who = (d.fullName || d.contact || d.org || '').split(' ')[0];
+          const what = { volunteer: 'volunteer application', partnership: 'partnership enquiry', support: 'message', contact: 'message' }[form.dataset.kind] || 'submission';
+          form.hidden = true;
+          form.insertAdjacentHTML('afterend', `<div class="sent" role="status"><h3>Thank you${who ? ', ' + esc(who) : ''}.</h3><p>We have received your ${what}. The YU team will get back to you at ${esc(d.email || 'the contact details you gave')}.</p><button type="button" class="btn b-line b-plain">Send another</button></div>`);
+          const box = form.nextElementSibling; box.querySelector('button').onclick = () => { box.remove(); form.reset(); syncCond(form); form.hidden = false };
+          box.scrollIntoView({ block: 'center' });
+        }
+      }
+    } catch { toast('Could not send. Please check your connection and try again.') }
+    btn && (btn.disabled = false);
+  });
+});
+// restore registration draft
+{ const d = store.get('yu_reg_draft', null), f = $('#regForm'); if (d) { Object.entries(d).forEach(([k, v]) => { const els = $$(`[name="${k}"]`, f); if (!els.length || !v) return; if (els[0].type === 'radio' || els[0].type === 'checkbox') { const vs = v.split('; '); els.forEach(i => i.checked = vs.includes(i.value)) } else els[0].value = v }); syncCond(f) } regProgress() }
+
+$('#nlForm').addEventListener('submit', async e => { e.preventDefault(); const v = $('#nlEmail').value.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { toast('Enter a valid email address.'); return } try { await send('newsletter', { email: v }); e.target.reset(); toast('Subscribed! Watch your inbox for YU updates.') } catch { toast('Could not subscribe. Please try again.') } });
+
+/* ================= GET INVOLVED TABS ================= */
+const setTab = t => { $$('.tabs [data-t]').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t)); $$('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== t) };
+$$('.tabs [data-t]').forEach(b => b.addEventListener('click', () => setTab(b.dataset.t)));
+let pendingTab = null, pendingScroll = null;
+document.addEventListener('click', e => { const a = e.target.closest('a[data-tab],a[data-scroll]'); if (a) { pendingTab = a.dataset.tab || null; pendingScroll = a.dataset.scroll || null; if (location.hash === a.getAttribute('href')) route() } });
+
+/* ================= GALLERY LIGHTBOX ================= */
+let gi = 0; const lb = $('#lb');
+const show = i => { gi = (i + gallery.length) % gallery.length; $('#lbImg').src = gallery[gi][0]; $('#lbImg').alt = gallery[gi][1]; $('#lbCap').textContent = gallery[gi][1] };
+$('#gal').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show(+b.dataset.i); lb.classList.add('on'); $('.x', lb).focus() } });
+$('.x', lb).onclick = () => lb.classList.remove('on'); $('.pv', lb).onclick = () => show(gi - 1); $('.nx', lb).onclick = () => show(gi + 1);
+lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('on') });
+document.addEventListener('keydown', e => { if (!lb.classList.contains('on')) return; if (e.key === 'Escape') lb.classList.remove('on'); if (e.key === 'ArrowLeft') show(gi - 1); if (e.key === 'ArrowRight') show(gi + 1) });
+
+/* ================= ADMIN ================= */
+const KINDS = [['registration','Registrations'],['volunteer','Volunteers'],['partnership','Partnerships'],['support','Support'],['contact','Messages'],['newsletter','Newsletter']];
+let admKind = 'registration';
+const renderAdmin = () => {
+  const all = store.get('yu_submissions', []);
+  $('#admStats').innerHTML = KINDS.map(([k, l]) => `<div><b>${all.filter(s => s.kind === k).length}</b>${l}</div>`).join('');
+  $('#admTabs').innerHTML = KINDS.map(([k, l]) => `<button role="tab" aria-selected="${k===admKind}" data-k="${k}">${l}</button>`).join('');
+  const rows = all.filter(s => s.kind === admKind), cols = rows.length ? Object.keys(rows[0].data) : [];
+  $('#admTable').innerHTML = rows.length ? `<thead><tr><th>Submitted</th>${cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><td style="white-space:nowrap">${esc(new Date(r.submittedAt).toLocaleString('en-GB'))}</td>${cols.map(c => `<td>${esc(r.data[c])}</td>`).join('')}</tr>`).join('')}</tbody>` : '<tbody><tr><td style="color:var(--mute);padding:20px">No submissions yet. Fill a form on the site to see it appear here.</td></tr></tbody>';
+};
+$('#admTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { admKind = b.dataset.k; renderAdmin() } });
+$('#admGo').onclick = () => { if ($('#admPass').value === ADMIN_PREVIEW_PASSWORD) { $('#admGate').hidden = true; $('#admBody').hidden = false; renderAdmin() } else $('#admErr').style.display = 'block' };
+$('#admPass').addEventListener('keydown', e => { if (e.key === 'Enter') $('#admGo').click() });
+$('#admCopy').onclick = async () => {
+  const rows = store.get('yu_submissions', []).filter(s => s.kind === admKind); if (!rows.length) { $('#admMsg').textContent = 'Nothing to copy yet.'; return }
+  const cols = Object.keys(rows[0].data), q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const csv = [['submittedAt', ...cols].map(q).join(','), ...rows.map(r => [r.submittedAt, ...cols.map(c => r.data[c])].map(q).join(','))].join('\n');
+  try { await navigator.clipboard.writeText(csv); $('#admMsg').textContent = `Copied ${rows.length} rows. Paste into Excel or Google Sheets.` } catch { $('#admMsg').textContent = 'Copy was blocked by the browser.' }
+};
+
+/* ================= ROUTER ================= */
+const PAGES = ['home','about','programmes','conference','news','get-involved','gallery','contact','register','admin'];
+const TITLES = {home:'YU Initiative – Youthful & Useful',about:'About Us',programmes:'Our Programmes',conference:'YU Conference 2027',news:'News & Updates','get-involved':'Get Involved',gallery:'Gallery',contact:'Contact Us',register:'Register – YU Conference 2027',admin:'Admin'};
+window.YU = { validate, collect, toast, allNews, fmtDate, esc, FORMS, syncCond };
+const route = () => {
+  let p = location.hash.slice(1); if (!PAGES.includes(p)) { const el = p && document.getElementById(p); const pg = el?.closest('.page'); p = pg ? pg.id.slice(2) : 'home' }
+  $$('.page').forEach(s => s.hidden = s.id !== 'p-' + p); document.body.dataset.page = p;
+  $$('nav.menu a').forEach(a => a.getAttribute('href') === '#' + p ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.title = p === 'home' ? TITLES.home : TITLES[p] + ' · YU Initiative';
+  $('#menu').classList.remove('open'); $('#burger').setAttribute('aria-expanded', 'false');
+  if (p === 'get-involved') setTab(pendingTab || 'volunteer');
+  if (p === 'news' || p === 'home') renderNews();
+  const target = pendingScroll && document.getElementById(pendingScroll);
+  requestAnimationFrame(() => target ? target.scrollIntoView() : scrollTo(0, 0));
+  pendingTab = pendingScroll = null;
+};
+addEventListener('hashchange', route);
+$('#burger').onclick = () => { const o = $('#menu').classList.toggle('open'); $('#burger').setAttribute('aria-expanded', o) };
+route();
+}
+</script>
+<script>
+{ /* ===== Motion and interactivity ===== */
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const REVEAL = '.band h2, .band .lead, .book, .fhead, .col, .fgrid li, .yu2>div, .philo2, .cbar, .vm>div, .values li, ol.num li, .bio>*, .cm details, .org .top1, .stats>div, .sestabs, .sched, .chips span, .outc li, .tier2, .faq details, .pcard2, .way, .cbox, .quick a, .newsrows article, .gal button, .tiles a';
+let io = null;
+if (!reduce && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('anim');
+  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }), { rootMargin: '0px 0px -8% 0px' });
+}
+const counters = new Set();
+const countUp = el => { if (counters.has(el)) return; counters.add(el); const n = +el.dataset.count; if (reduce) { el.textContent = n; return } const t0 = performance.now(), d = 1200; const step = t => { const k = Math.min(1, (t - t0) / d); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step) }; requestAnimationFrame(step) };
+const cio = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { countUp(e.target); cio.unobserve(e.target) } }), { threshold: .4 }) : null;
+const arm = () => {
+  const page = document.querySelector('.page:not([hidden])'); if (!page) return;
+  if (io) { const groups = new Map(); $$(REVEAL, page).forEach(el => { if (el.classList.contains('in')) return; el.classList.add('rv'); const p = el.parentElement, k = groups.get(p) || 0; groups.set(p, k + 1); el.style.transitionDelay = Math.min(k, 6) * 70 + 'ms'; io.observe(el) }) }
+  $$('[data-count]', page).forEach(el => cio ? cio.observe(el) : countUp(el));
+};
+addEventListener('hashchange', () => setTimeout(arm, 30)); arm();
+new MutationObserver(() => arm()).observe(document.getElementById('newsList'), { childList: true });
+const hdr = document.querySelector('header.main');
+addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 8), { passive: true });
+}
+</script>
+<script>
+{ /* book flip */
+document.querySelectorAll('.book .bk').forEach(b => b.addEventListener('click', () => { const bk = b.closest('.book'); bk.classList.toggle('flip'); b.setAttribute('aria-pressed', bk.classList.contains('flip')) }));
+}
+</script>
+<div class="reader" id="reader" role="dialog" aria-modal="true" aria-label="News article" hidden><div class="rbox"><button class="rx" aria-label="Close">×</button><div id="rbody"></div></div></div>
+<script>
+{ /* ===== enhancement layer: steps, section bar, reader, field checks, transitions, parallax ===== */
+const Y = window.YU, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* --- page transition --- */
+addEventListener('hashchange', () => { const pg = $('.page:not([hidden])'); if (!pg || reduce) return; pg.classList.remove('enter'); void pg.offsetWidth; pg.classList.add('enter') });
+
+/* --- registration in steps --- */
+const f = $('#regForm');
+if (f) {
+  const sets = $$('fieldset', f), names = ['Personal', 'Education', 'Interests', 'Participation', 'Review'];
+  const stepper = document.createElement('ol'); stepper.className = 'stepper'; stepper.setAttribute('aria-label', 'Registration steps');
+  stepper.innerHTML = names.map((n, i) => `<li><button type="button" data-s="${i}"><b>${i + 1}</b><span>${n}</span></button></li>`).join('');
+  f.before(stepper);
+  const review = document.createElement('div'); review.className = 'review'; sets[4].before(review);
+  const sub = $('button[type=submit]', f), nav = document.createElement('div'); nav.className = 'stepnav';
+  nav.innerHTML = '<button type="button" class="btn b-line b-plain" id="stBack">Back</button><button type="button" class="btn b-green b-plain" id="stNext">Continue</button>';
+  sub.before(nav); nav.appendChild(sub); sub.textContent = 'Submit registration';
+  const back = $('#stBack'), next = $('#stNext');
+  let cur = 0, far = 0;
+  const groups = []; let g = null;
+  Y.FORMS.regForm.forEach(r => { if (r.length === 1) { g = { title: r[0], rows: [] }; groups.push(g) } else g.rows.push(r) });
+  const buildReview = () => {
+    const d = Y.collect(f);
+    review.innerHTML = '<h3 style="margin:16px 0 0">Check your answers</h3>' + groups.slice(0, 4).map((gr, i) => `<h4>${Y.esc(gr.title)}<button type="button" data-edit="${i}">Edit</button></h4><dl>${gr.rows.filter(r => !r[5] || r[5].slice(1).includes(d[r[5][0]])).map(r => `<dt>${Y.esc(r[1])}</dt><dd${d[r[0]] ? '' : ' class="empty"'}>${Y.esc(d[r[0]] || 'Not answered')}</dd>`).join('')}</dl>`).join('');
+  };
+  const show = (i, scroll = true) => {
+    cur = i; far = Math.max(far, i);
+    sets.forEach((s, k) => s.hidden = k !== i);
+    review.hidden = i !== 4; if (i === 4) buildReview();
+    $$('li', stepper).forEach((li, k) => { li.classList.toggle('on', k === i); li.classList.toggle('st-done', k < i && k <= far); $('button', li).disabled = k > far; $('button', li).setAttribute('aria-current', k === i ? 'step' : 'false') });
+    back.hidden = i === 0; next.hidden = i === 4; sub.hidden = i !== 4;
+    next.textContent = i === 3 ? 'Review answers' : 'Continue';
+    if (scroll) scrollTo({ top: stepper.getBoundingClientRect().top + scrollY - 100, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  next.onclick = () => { if (!Y.validate(sets[cur])) { Y.toast('Please complete the highlighted fields.'); return } show(cur + 1) };
+  back.onclick = () => show(cur - 1);
+  stepper.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) show(+b.dataset.s) });
+  review.addEventListener('click', e => { const b = e.target.closest('[data-edit]'); if (b) show(+b.dataset.edit) });
+  f.addEventListener('submit', () => setTimeout(() => { const bad = $('.f.bad', f); if (bad) { const k = sets.indexOf(bad.closest('fieldset')); if (k >= 0 && k !== cur) show(k) } }, 0), true);
+  show(0, false);
+}
+
+/* --- check a field as soon as the visitor leaves it --- */
+document.addEventListener('focusout', e => {
+  const el = e.target, w = el.closest && el.closest('.f'); if (!w || !el.matches('input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea')) return;
+  const v = el.value.trim(), t = w.dataset.type; let bad = w.dataset.req === '1' && !v;
+  if (!bad && v && t === 'email') bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  if (!bad && v && t === 'tel') bad = v.replace(/\D/g, '').length < 10;
+  if (!bad && v && t === 'number') bad = !(+v >= 10 && +v <= 99);
+  w.classList.toggle('bad', bad); w.classList.toggle('ok', !bad && !!v);
+});
+
+/* --- contact subject preset from links like "Tell us about yourself" --- */
+document.addEventListener('click', e => { const a = e.target.closest('a[data-subject]'); if (!a) return; const v = a.dataset.subject; setTimeout(() => { const s = $('#conForm [name=subject]'); if (s) s.value = v }, 80) });
+
+/* --- About page section bar with scrollspy --- */
+const bar = $('.subnav');
+if (bar) {
+  const ids = $$('button', bar).map(b => b.dataset.to);
+  bar.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const t = document.getElementById(b.dataset.to); scrollTo({ top: t.getBoundingClientRect().top + scrollY - 140, behavior: reduce ? 'auto' : 'smooth' }) });
+  const strip = $('.wrap', bar);
+  const mark = id => $$('button', bar).forEach(b => { const on = b.dataset.to === id; b.classList.toggle('on', on); if (on && strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: b.offsetLeft - strip.clientWidth / 2 + b.offsetWidth / 2, behavior: 'auto' }) });
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) mark(en.target.id) }), { rootMargin: '-35% 0px -60% 0px' });
+    ids.forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el) });
+  }
+}
+
+/* --- news reader --- */
+const reader = $('#reader'), rbody = $('#rbody'); let lastFocus = null;
+const openPost = id => {
+  const n = Y.allNews().find(x => x.id === id); if (!n) return;
+  const url = encodeURIComponent(location.href.split('#')[0] + '#news'), t = encodeURIComponent(n.title);
+  rbody.innerHTML = `${n.img ? `<img class="rimg" src="${Y.esc(n.img)}" alt="">` : ''}<div class="rin"><time>${Y.esc(n.cat)} · ${Y.fmtDate(n.date)}</time><h2>${Y.esc(n.title)}</h2>${Y.esc(n.body).split(/\n+/).map(p => `<p>${p}</p>`).join('')}<div class="sh">Share <a href="https://wa.me/?text=${t}%20${url}">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${url}">Facebook</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=${url}">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=${t}&url=${url}">X</a></div></div>`;
+  lastFocus = document.activeElement; reader.hidden = false; document.body.style.overflow = 'hidden'; $('.rx', reader).focus();
+};
+const closeReader = () => { reader.hidden = true; document.body.style.overflow = ''; lastFocus && lastFocus.focus && lastFocus.focus() };
+$('#newsList').addEventListener('click', e => { if (e.target.closest('a')) return; const a = e.target.closest('article[data-id]'); if (a) openPost(a.dataset.id) });
+$('#newsList').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const a = e.target.closest('article[data-id]'); if (a && e.target === a) { e.preventDefault(); openPost(a.dataset.id) } });
+$('.rx', reader).onclick = closeReader; reader.addEventListener('click', e => { if (e.target === reader) closeReader() });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !reader.hidden) closeReader() });
+addEventListener('hashchange', () => { if (!reader.hidden) closeReader() });
+
+/* --- hero photo: gentle parallax on desktop --- */
+const ph = $('.hero .ph');
+if (ph && !reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  const img = $('img', ph), chips = $$('.chip', ph);
+  ph.addEventListener('mousemove', e => { const r = ph.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    img.style.transform = `scale(1.06) translate(${-x * 12}px,${-y * 12}px)`; chips.forEach((c, i) => c.style.transform = `translate(${x * (i ? 14 : 10)}px,${y * (i ? 14 : 10)}px)`) });
+  ph.addEventListener('mouseleave', () => { img.style.transform = ''; chips.forEach(c => c.style.transform = '') });
+}
+}
+</script>
+</body>
+</html>
