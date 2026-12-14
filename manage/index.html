@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>YU Initiative · Staff</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#164A9A;--deep:#0F3A7D;--green:#168447;--gold:#E7B72F;--ink:#0B0F14;--mute:#5B6573;--line:#E5E7EB;--card:#F2F4F6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F6F7F9;color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
+header{background:#fff;border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;gap:16px;min-height:72px}
+header img{height:46px}header b{font-weight:800}header span{color:var(--mute);font-size:14px}header a{margin-left:auto;color:var(--green);font-weight:700;text-decoration:none}
+h1{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;margin:34px 0 4px}h2{font-size:24px;letter-spacing:-.02em;margin:0 0 14px}
+.note{background:#FFF8E1;border-radius:14px;padding:12px 16px;font-size:14px;color:#6B5310;margin:14px 0 24px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:22px}
+.stats button{background:#fff;border:2px solid transparent;border-radius:18px;padding:16px 18px;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.stats button[aria-pressed=true]{border-color:var(--deep)}.stats b{display:block;font-size:34px;font-weight:800;color:var(--deep);line-height:1.1}.stats span{color:var(--mute);font-size:14px}
+.panel{background:#fff;border-radius:22px;padding:clamp(18px,3vw,28px);margin-bottom:22px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar input{flex:1 1 220px;min-height:46px;border:1.5px solid #E2E5EA;border-radius:999px;padding:0 18px;font:inherit}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;border:0;font:700 15px Manrope,sans-serif;cursor:pointer;background:var(--green);color:#fff}.btn.line{background:none;border:2px solid var(--ink);color:var(--ink)}.btn.red{background:none;border:2px solid #B42318;color:#B42318}
+#msg{color:var(--green);font-weight:700;font-size:14px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}th{white-space:nowrap;background:var(--card);position:sticky;top:0}
+td.empty{color:var(--mute);padding:28px 10px;text-align:center}
+.f{margin-bottom:14px}.f label{display:block;font-weight:700;margin-bottom:6px}.f input,.f select,.f textarea{width:100%;min-height:46px;border:1.5px solid #E2E5EA;border-radius:12px;padding:10px 14px;font:inherit}.f textarea{min-height:120px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:640px){.g2{grid-template-columns:1fr}}
+.posts{list-style:none;margin:0;padding:0}.posts li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.posts small{color:var(--mute)}
+.posts button{background:none;border:0;color:#B42318;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="wrap"><img src="../assets/logo-yu-transparent.png" alt="YU Initiative"><div><b>Staff area</b><br><span>Not linked from the public website</span></div><a href="../">View website</a></div></header>
+<main class="wrap">
+  <h1>Submissions</h1>
+  <p class="note" id="note">Every submission from every visitor is in Netlify: open the site in Netlify, then Forms. You can download each form as a spreadsheet there and turn on email alerts. The list below only shows submissions made on this browser, which is useful for testing.</p>
+  <div class="stats" id="stats"></div>
+  <div class="panel">
+    <div class="bar"><input type="search" id="q" placeholder="Search this list" aria-label="Search submissions"><button class="btn" id="copy">Copy for Excel</button><button class="btn red" id="clear">Clear this list</button><span id="msg" role="status"></span></div>
+    <div class="tw"><table id="tbl"></table></div>
+  </div>
+  <div class="panel">
+    <h2>Publish a news update</h2>
+    <form id="news" novalidate>
+      <div class="g2"><div class="f"><label for="n-title">Headline</label><input id="n-title" required></div>
+      <div class="f"><label for="n-cat">Category</label><select id="n-cat"><option>YU News</option><option>Upcoming Events</option><option>Conference Updates</option><option>Youth Opportunities</option><option>Empowerment Programmes</option><option>Community Projects</option><option>Announcements</option></select></div></div>
+      <div class="g2"><div class="f"><label for="n-date">Date</label><input id="n-date" type="date" required></div><div class="f"><label for="n-img">Photo (optional)</label><input id="n-img" type="file" accept="image/*"></div></div>
+      <div class="f"><label for="n-body">Article text</label><textarea id="n-body" required></textarea></div>
+      <button class="btn" type="submit">Publish update</button>
+    </form>
+    <h2 style="margin-top:28px">Published from this page</h2>
+    <ul class="posts" id="posts"></ul>
+  </div>
+</main>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
+const KINDS = [['registration', 'Registrations'], ['volunteer', 'Volunteers'], ['partnership', 'Partnerships'], ['support', 'Support'], ['contact', 'Messages'], ['newsletter', 'Newsletter']];
+let kind = 'registration';
+const NAMES = { fullName: 'Full name', lga: 'LGA', whatsapp: 'WhatsApp', involvedDetail: 'Involvement details', prevConf: 'Previous programme', prevConfDetail: 'Which programme', volArea: 'Volunteer area', heard: 'Heard about us via', accurate: 'Confirmed accurate', consent: 'Consent to contact', agree: 'Consent', org: 'Organisation', tier: 'Sponsorship tier', proposal: 'Wants proposal', kind: 'Type of support', areas: 'Committees', role: 'Role', availability: 'Availability' };
+const nice = k => NAMES[k] || k.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase());
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` };
+const rowsOf = () => store.get('yu_submissions', []).filter(s => s.kind === kind);
+const render = () => {
+  const all = store.get('yu_submissions', []), q = $('#q').value.trim().toLowerCase();
+  $('#stats').innerHTML = KINDS.map(([k, l]) => `<button aria-pressed="${k === kind}" data-k="${k}"><b>${all.filter(s => s.kind === k).length}</b><span>${l}</span></button>`).join('');
+  const rows = rowsOf().filter(r => !q || JSON.stringify(r.data).toLowerCase().includes(q));
+  const cols = rows.length ? Object.keys(rows[0].data) : [];
+  $('#tbl').innerHTML = rows.length
+    ? `<thead><tr><th>Submitted</th>${cols.map(c => `<th>${esc(nice(c))}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><td style="white-space:nowrap">${esc(new Date(r.submittedAt).toLocaleString('en-GB'))}</td>${cols.map(c => `<td>${esc(r.data[c])}</td>`).join('')}</tr>`).join('')}</tbody>`
+    : `<tbody><tr><td class="empty">${q ? 'Nothing matches your search.' : 'Nothing here yet.'}</td></tr></tbody>`;
+  const mine = store.get('yu_news', []);
+  $('#posts').innerHTML = mine.length ? mine.map(n => `<li><span><b>${esc(n.title)}</b><br><small>${esc(n.cat)} · ${esc(n.date)}</small></span><button data-del="${esc(n.id)}">Remove</button></li>`).join('') : '<li><small>No updates published from this page yet.</small></li>';
+};
+$('#stats').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { kind = b.dataset.k; $('#msg').textContent = ''; render() } });
+$('#q').addEventListener('input', render);
+$('#copy').onclick = async () => {
+  const rows = rowsOf(); if (!rows.length) { $('#msg').textContent = 'Nothing to copy yet.'; return }
+  const cols = Object.keys(rows[0].data), q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const csv = [['Submitted', ...cols.map(nice)].map(q).join(','), ...rows.map(r => [r.submittedAt, ...cols.map(c => r.data[c])].map(q).join(','))].join('\n');
+  try { await navigator.clipboard.writeText(csv); $('#msg').textContent = `Copied ${rows.length} rows. Paste into Excel or Google Sheets.` } catch { $('#msg').textContent = 'Copy was blocked by the browser.' }
+};
+let armed = false;
+$('#clear').onclick = () => {
+  if (!armed) { armed = true; $('#clear').textContent = 'Tap again to clear'; setTimeout(() => { armed = false; $('#clear').textContent = 'Clear this list' }, 3000); return }
+  store.set('yu_submissions', store.get('yu_submissions', []).filter(s => s.kind !== kind)); armed = false; $('#clear').textContent = 'Clear this list'; $('#msg').textContent = 'List cleared.'; render();
+};
+$('#n-date').value = today();
+$('#news').addEventListener('submit', async e => {
+  e.preventDefault();
+  const t = $('#n-title').value.trim(), b = $('#n-body').value.trim(); if (!t || !b) { $('#msg').textContent = ''; alertBox('Add a headline and the article text.'); return }
+  const file = $('#n-img').files[0];
+  const img = file ? await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file) }) : '';
+  const n = store.get('yu_news', []); n.unshift({ id: 'u' + Date.now(), title: t, cat: $('#n-cat').value, date: /^\d{4}-\d{2}-\d{2}$/.test($('#n-date').value) ? $('#n-date').value : today(), body: b, img }); store.set('yu_news', n);
+  e.target.reset(); $('#n-date').value = today(); render(); alertBox('Update published.');
+});
+$('#posts').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; store.set('yu_news', store.get('yu_news', []).filter(n => n.id !== b.dataset.del)); render() });
+function alertBox(t) { const m = document.createElement('p'); m.className = 'note'; m.textContent = t; $('#news').after(m); setTimeout(() => m.remove(), 2600) }
+render();
+}
+</script>
+</body>
+</html>

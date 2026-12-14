@@ -1,0 +1,9 @@
+[build]
+  publish = "."
+
+# The staff area must never be cached or indexed by search engines
+[[headers]]
+  for = "/manage/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
