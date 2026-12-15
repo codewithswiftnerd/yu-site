@@ -207,7 +207,7 @@ ol.num li::before{content:counter(n);font:800 22px Manrope,sans-serif;color:var(
     <article class="book"><button class="bk" aria-label="Flip How to Survive on Campus with Low Income to read about it"><span class="face front"><img src="assets/book-campus.png" alt="Cover of How to Survive on Campus with Low Income" loading="lazy"></span><span class="face back"><span class="bbt">How to Survive on Campus with Low Income</span><span>Practical strategies for students on a budget: managing limited finances, making responsible decisions and navigating campus life.</span></span></button>
       <h3>How to Survive on Campus with Low Income</h3><p class="bsub">Student life · Money</p><a class="btn b-green b-plain" href="https://selar.com/i99627t0b7" target="_blank" rel="noopener">Buy on Selar</a></article>
     <article class="book"><button class="bk" aria-label="Flip SMASH A's to read about it"><span class="face front"><img src="assets/book-smash.png" alt="Cover of SMASH A's" loading="lazy"></span><span class="face back"><span class="bbt">SMASH A's</span><span>The smart student's blueprint for academic excellence: the structured study systems high-performing students use to prepare for university exams.</span></span></button>
-      <h3>SMASH A's</h3><p class="bsub">Study · Academic excellence</p><a class="btn b-line b-plain" href="#contact">Ask about this book</a></article>
+      <h3>SMASH A's</h3><p class="bsub">Study · Academic excellence</p><a class="btn b-line b-plain" href="#contact">Ask about it</a></article>
   </div>
 </div></div>
 <div class="band tint org" id="structure"><div class="wrap">
@@ -884,6 +884,18 @@ footer .lg{display:flex;justify-content:center}footer .lg img{margin:0 auto}
 footer>.wrap p{margin-left:auto;margin-right:auto;max-width:280px}
 footer .base .wrap{justify-content:center;flex-direction:column;align-items:center;gap:6px;text-align:center}
 @media(max-width:700px){footer>.wrap{grid-template-columns:1fr 1fr!important;row-gap:30px}footer>.wrap>div:first-child,footer>.wrap>div:last-child{grid-column:1/-1}}
+
+/* buttons: one line, centred, nothing squeezed */
+.btn{white-space:nowrap;line-height:1.2;justify-content:center;text-align:center;flex-shrink:0}
+@media(max-width:480px){
+  .btn{padding:0 18px;font-size:15.5px}
+  .book .btn{padding:0 14px;font-size:14px;min-height:42px}
+  .stepnav{gap:10px}.stepnav .btn{min-width:0;flex:1 1 auto}.stepnav #stBack,.stepnav .b-line{flex:0 0 auto;padding:0 20px}
+  .stepper button{padding:6px 5px;gap:6px}.stepper li.on span{font-size:13px}
+  .hx-acts .btn{width:100%}
+}
+.book{display:flex;flex-direction:column;align-items:center}.book .bsub{margin-bottom:14px}.book>.btn{margin-top:auto}
+@media(max-width:380px){.stepper b{width:28px;height:28px;font-size:13px}.stepper{padding:8px;gap:2px}}
 </style>
 <script>
 {

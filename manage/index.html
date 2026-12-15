@@ -2,75 +2,212 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>YU Initiative · Staff</title>
+<meta name="theme-color" content="#0F3A7D">
+<title>YU Initiative · Staff dashboard</title>
 <link rel="icon" type="image/png" href="../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--blue:#164A9A;--deep:#0F3A7D;--green:#168447;--gold:#E7B72F;--ink:#0B0F14;--mute:#5B6573;--line:#E5E7EB;--card:#F2F4F6}
+:root{--blue:#164A9A;--deep:#0F3A7D;--deeper:#0A2A5E;--green:#168447;--lgreen:#E8F5EE;--gold:#E7B72F;--ink:#0B0F14;--mute:#5B6573;--line:#E6E9EE;--card:#F3F5F8;--bg:#F5F7FA}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#F6F7F9;color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,18px)}
-header{background:#fff;border-bottom:1px solid var(--line)}header .wrap{display:flex;align-items:center;gap:16px;min-height:72px}
-header img{height:46px}header b{font-weight:800}header span{color:var(--mute);font-size:14px}header a{margin-left:auto;color:var(--green);font-weight:700;text-decoration:none}
-h1{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;margin:34px 0 4px}h2{font-size:24px;letter-spacing:-.02em;margin:0 0 14px}
-.note{background:#FFF8E1;border-radius:14px;padding:12px 16px;font-size:14px;color:#6B5310;margin:14px 0 24px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:22px}
-.stats button{background:#fff;border:2px solid transparent;border-radius:18px;padding:16px 18px;text-align:left;cursor:pointer;font:inherit;color:inherit}
-.stats button[aria-pressed=true]{border-color:var(--deep)}.stats b{display:block;font-size:34px;font-weight:800;color:var(--deep);line-height:1.1}.stats span{color:var(--mute);font-size:14px}
-.panel{background:#fff;border-radius:22px;padding:clamp(18px,3vw,28px);margin-bottom:22px}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
-.bar input{flex:1 1 220px;min-height:46px;border:1.5px solid #E2E5EA;border-radius:999px;padding:0 18px;font:inherit}
-.btn{min-height:46px;padding:0 20px;border-radius:999px;border:0;font:700 15px Manrope,sans-serif;cursor:pointer;background:var(--green);color:#fff}.btn.line{background:none;border:2px solid var(--ink);color:var(--ink)}.btn.red{background:none;border:2px solid #B42318;color:#B42318}
-#msg{color:var(--green);font-weight:700;font-size:14px}#msg.err{color:#B42318}.lead{color:var(--mute);margin:0 0 22px}.btn:disabled{opacity:.6;cursor:wait}
-.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}th{white-space:nowrap;background:var(--card);position:sticky;top:0}
-td.empty{color:var(--mute);padding:28px 10px;text-align:center}
-.f{margin-bottom:14px}.f label{display:block;font-weight:700;margin-bottom:6px}.f input,.f select,.f textarea{width:100%;min-height:46px;border:1.5px solid #E2E5EA;border-radius:12px;padding:10px 14px;font:inherit}.f textarea{min-height:120px}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}@media(max-width:640px){.g2{grid-template-columns:1fr}}
-.posts{list-style:none;margin:0;padding:0}.posts li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.posts small{color:var(--mute)}
-.posts button{background:none;border:0;color:#B42318;font-weight:700;cursor:pointer}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,18px)}
+a{color:inherit}
+
+/* top */
+.top{background:radial-gradient(900px 400px at 85% -20%,rgba(22,132,71,.45),transparent 60%),linear-gradient(160deg,#1B56B0,var(--deep) 55%,var(--deeper));color:#fff;padding:18px 0 96px;border-radius:0 0 36px 36px}
+.bar{display:flex;align-items:center;gap:14px}
+.logo{background:#fff;border-radius:16px;padding:6px 10px;display:flex}.logo img{height:38px;display:block}
+.bar .who b{display:block;font-weight:800;font-size:17px;line-height:1.2}.bar .who span{color:#BFD0EE;font-size:13.5px}
+.bar .acts{margin-left:auto;display:flex;gap:8px}
+.ghost{white-space:nowrap;flex-shrink:0;justify-content:center;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:none;color:#fff;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.ghost:hover{background:rgba(255,255,255,.12)}
+.hello{margin-top:34px}
+.hello h1{font-size:clamp(30px,4.2vw,46px);letter-spacing:-.035em;line-height:1.05;margin:0 0 8px}
+.hello p{margin:0;color:#D4E0F5;max-width:560px}
+
+/* list tabs */
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:-62px;position:relative}
+.tab{background:#fff;border:0;border-radius:22px;padding:18px 18px 16px;text-align:left;cursor:pointer;box-shadow:0 14px 34px rgba(15,58,125,.10);transition:transform .2s,background .2s}
+.tab:hover{transform:translateY(-3px)}
+.tab b{display:block;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--deep)}
+.tab span{color:var(--mute);font-size:14px;font-weight:600}
+.tab[aria-pressed=true]{background:var(--deep)}.tab[aria-pressed=true] b{color:var(--gold)}.tab[aria-pressed=true] span{color:#D4E0F5}
+.tab .new{display:inline-block;margin-left:6px;background:var(--green);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px;vertical-align:3px}
+@media(max-width:900px){.tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-left:calc(-1*max(4vw,18px));margin-right:calc(-1*max(4vw,18px));padding-left:max(4vw,18px);padding-right:max(4vw,18px);scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{flex:0 0 150px;scroll-snap-align:start}}
+
+/* toolbar */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:26px 0 16px}
+.tools h2{margin:0 auto 0 0;font-size:24px;letter-spacing:-.02em}
+.search{flex:1 1 260px;max-width:380px;min-height:46px;border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:0 18px}
+.search:focus{outline:none;border-color:var(--deep)}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;border:0;font-weight:800;font-size:14.5px;cursor:pointer;background:var(--green);color:#fff;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;line-height:1.2}
+.btn.line{background:#fff;border:1.5px solid var(--line);color:var(--ink)}.btn.line:hover{border-color:var(--ink)}
+.btn.red{background:#fff;border:1.5px solid #F3C7C3;color:#B42318}.btn.red.armed{background:#B42318;color:#fff;border-color:#B42318}
+.btn:disabled{opacity:.55;cursor:wait}
+#msg{font-weight:700;font-size:14px;color:var(--green);min-height:20px;margin:-6px 0 10px}#msg.err{color:#B42318}
+
+/* submission cards */
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-bottom:40px}
+.sub{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1.5px solid transparent;border-radius:22px;padding:18px;text-align:left;cursor:pointer;width:100%;transition:transform .2s,box-shadow .2s,border-color .2s}
+.sub:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(15,58,125,.10);border-color:#DCE4F1}
+.sub:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.av{flex:0 0 48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:var(--deep)}
+.av.c1{background:var(--green)}.av.c2{background:#B8860B}.av.c3{background:var(--blue)}
+.sub .t{flex:1}
+.sub .n{font-weight:800;font-size:16.5px;line-height:1.25}
+.sub .m{color:var(--mute);font-size:14px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sub .w{color:#8A93A0;font-size:12.5px;font-weight:700;margin-top:8px}
+.empty{grid-column:1/-1;background:#fff;border-radius:24px;padding:46px 24px;text-align:center;color:var(--mute)}
+.empty b{display:block;color:var(--ink);font-size:19px;margin-bottom:4px}
+
+/* news */
+.panel{background:#fff;border-radius:28px;padding:clamp(20px,3.4vw,34px);margin-bottom:60px}
+.panel h2{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}.panel>p{margin:0 0 22px;color:var(--mute)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}@media(max-width:680px){.g2{grid-template-columns:1fr}}
+.f{margin-bottom:16px}.f label{display:block;font-weight:700;margin-bottom:7px;font-size:15px}
+.f input,.f select,.f textarea{width:100%;min-height:50px;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;background:#fff}
+.f textarea{min-height:140px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--deep);box-shadow:0 0 0 4px rgba(15,58,125,.08)}
+.drop{display:flex;gap:14px;align-items:center;border:1.5px dashed #C9D3E1;border-radius:14px;padding:10px;min-height:50px;cursor:pointer;background:#FAFBFD}
+.drop img{width:64px;height:48px;object-fit:cover;border-radius:10px;display:none}.drop span{color:var(--mute);font-size:14.5px}
+.drop input{display:none}
+.posts{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
+.posts li{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px}
+.posts .ph{width:64px;height:48px;border-radius:10px;background:#DDE5F1 center/cover;flex:0 0 64px}
+.posts .tx{flex:1}.posts b{display:block;line-height:1.3}.posts small{color:var(--mute)}
+.posts button{background:none;border:0;color:#B42318;font-weight:800;cursor:pointer;padding:8px}
+.ok{background:var(--lgreen);color:var(--green);border-radius:14px;padding:12px 16px;font-weight:700;margin:14px 0 0}.ok.err{background:#FDECEA;color:#B42318}
+
+/* the form view */
+.ov{position:fixed;inset:0;background:rgba(6,20,45,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+.ov.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(760px,100%);background:var(--bg);z-index:51;transform:translateX(104%);transition:transform .35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.2)}
+.sheet.on{transform:none}
+@media(max-width:700px){.sheet{top:auto;height:94vh;height:94dvh;border-radius:26px 26px 0 0;transform:translateY(104%)}}
+.sh-head{background:linear-gradient(160deg,#1B56B0,var(--deep) 60%,var(--deeper));color:#fff;padding:20px clamp(18px,4vw,32px) 22px}
+@media(max-width:700px){.sh-head{border-radius:26px 26px 0 0}.sh-head::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.4);margin:-8px auto 14px}}
+.sh-row{display:flex;gap:14px;align-items:center}
+.sh-row .av{flex-basis:56px;height:56px;font-size:21px;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.sh-row h3{margin:0;font-size:clamp(21px,3vw,26px);letter-spacing:-.02em;line-height:1.15}
+.sh-row p{margin:2px 0 0;color:#C9D7EF;font-size:14px}
+.x{margin-left:auto;align-self:flex-start;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:24px;line-height:1;cursor:pointer;flex:0 0 42px}
+.x:hover{background:rgba(255,255,255,.25)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.quick a,.quick button{white-space:nowrap;justify-content:center;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.quick a:hover,.quick button:hover{background:rgba(255,255,255,.26)}
+.quick .wa{background:#25D366;color:#073B1C}.quick .del{margin-left:auto;background:rgba(180,35,24,.25)}.quick .del.armed{background:#B42318}
+.sh-body{flex:1;overflow-y:auto;padding:22px clamp(16px,4vw,32px) 30px;-webkit-overflow-scrolling:touch}
+fieldset{border:0;margin:0 0 16px;padding:22px clamp(16px,3vw,26px) 8px;background:#fff;border-radius:24px}
+legend{float:left;width:100%;font-weight:800;font-size:19px;letter-spacing:-.015em;margin-bottom:16px;padding:0;display:flex;align-items:center;gap:10px}
+legend i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--deep);color:var(--gold);display:grid;place-items:center;font-size:14px}
+fieldset>.fv:first-of-type{clear:both}
+.fv{margin-bottom:18px}
+.fv .q{font-weight:700;font-size:15px;margin-bottom:8px;color:#1F2733}
+.fv .a{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;white-space:pre-wrap;word-break:break-word;min-height:50px}
+.fv .a.long{min-height:90px}
+.fv .a.none{background:none;border-style:dashed;color:#9AA3AF;text-align:center}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:inline-flex;align-items:center;gap:9px;border:1.5px solid var(--line);border-radius:999px;padding:8px 15px 8px 11px;font-size:14.5px;color:#9AA3AF;background:#fff}
+.opt .bx{width:18px;height:18px;border:2px solid #CDD3DB;border-radius:50%;flex:0 0 18px;display:grid;place-items:center}
+.opt.ck .bx{border-radius:6px}
+.opt.on{border-color:var(--green);background:var(--lgreen);color:var(--ink);font-weight:700}
+.opt.on .bx{border-color:var(--green);background:var(--green)}
+.opt.on .bx::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.opt.ck.on .bx::after{width:5px;height:9px;border-radius:0;background:none;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.meta{color:var(--mute);font-size:13.5px;text-align:center;margin:6px 0 0}
+.sh-foot{display:flex;gap:10px;padding:14px clamp(16px,4vw,32px) calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
+.sh-foot .btn{flex:1}
+.sh-foot .pos{align-self:center;color:var(--mute);font-weight:700;font-size:14px;white-space:nowrap;padding:0 6px}
+body.lock{overflow:hidden}
+.kick{display:none;color:#BFD0EE;font-weight:700;font-size:14px;margin-bottom:6px}@media(max-width:420px){.bar .who{display:none}.kick{display:block}}
+@media(max-width:600px){.logo img{height:30px}.bar{gap:10px}.bar .who b{font-size:14px;line-height:1.15}.bar .who span{display:none}.bar .who{flex:1 1 auto}.ghost{min-height:38px;padding:0 14px;font-size:13.5px}.bar .acts{gap:6px}.tabs{scroll-padding-left:max(4vw,18px)}.top{padding-bottom:88px}.quick .del{margin-left:0}}
+@media print{body>*:not(.sheet){display:none!important}.sheet{position:static;transform:none;width:auto;box-shadow:none}.sh-foot,.quick,.x{display:none!important}.sh-body{overflow:visible}fieldset{break-inside:avoid;border:1px solid #ddd}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><img src="../assets/logo-yu-transparent.png" alt="YU Initiative"><div><b>Staff area</b><br><span>Not linked from the public website</span></div><a href="../">View website</a></div></header>
+<div class="top">
+  <div class="wrap">
+    <div class="bar">
+      <div class="logo"><img src="../assets/logo-yu-transparent.png" alt="YU Initiative"></div>
+      <div class="who"><b>Staff dashboard</b><span>YU Initiative</span></div>
+      <div class="acts"><button class="ghost" id="refresh">Refresh</button><a class="ghost" href="../">View site</a></div>
+    </div>
+    <div class="hello"><div class="kick">Staff dashboard</div><h1 id="hi">Welcome back</h1><p id="note">Every form sent from the website lands here. Tap a box to switch lists, then tap a person to see their form.</p></div>
+  </div>
+</div>
 <main class="wrap">
-  <h1>Submissions</h1>
-  <p class="lead" id="note">Every form sent from the website lands here. Tap a box to switch lists.</p>
-  <div class="stats" id="stats"></div>
-  <div class="panel">
-    <div class="bar"><input type="search" id="q" placeholder="Search this list" aria-label="Search submissions"><button class="btn line" id="refresh">Refresh</button><button class="btn" id="copy">Copy for Excel</button><button class="btn red" id="clear">Clear this list</button><span id="msg" role="status"></span></div>
-    <div class="tw"><table id="tbl"></table></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="tools">
+    <h2 id="listTitle">Registrations</h2>
+    <input class="search" type="search" id="q" placeholder="Search by name, phone, email…" aria-label="Search this list">
+    <button class="btn line" id="copy">Copy for Excel</button>
+    <button class="btn red" id="clear">Clear list</button>
   </div>
-  <div class="panel">
+  <div id="msg" role="status"></div>
+  <div class="list" id="list"></div>
+
+  <section class="panel">
     <h2>Publish a news update</h2>
+    <p>It goes straight to the News page and the homepage for everyone.</p>
     <form id="news" novalidate>
-      <div class="g2"><div class="f"><label for="n-title">Headline</label><input id="n-title" required></div>
-      <div class="f"><label for="n-cat">Category</label><select id="n-cat"><option>YU News</option><option>Upcoming Events</option><option>Conference Updates</option><option>Youth Opportunities</option><option>Empowerment Programmes</option><option>Community Projects</option><option>Announcements</option></select></div></div>
-      <div class="g2"><div class="f"><label for="n-date">Date</label><input id="n-date" type="date" required></div><div class="f"><label for="n-img">Photo (optional)</label><input id="n-img" type="file" accept="image/*"></div></div>
-      <div class="f"><label for="n-body">Article text</label><textarea id="n-body" required></textarea></div>
-      <button class="btn" type="submit">Publish update</button>
+      <div class="f"><label for="n-title">Headline</label><input id="n-title" required placeholder="e.g. Planning meeting held for YU Conference 2027"></div>
+      <div class="g2">
+        <div class="f"><label for="n-cat">Category</label><select id="n-cat"><option>YU News</option><option>Upcoming Events</option><option>Conference Updates</option><option>Youth Opportunities</option><option>Empowerment Programmes</option><option>Community Projects</option><option>Announcements</option></select></div>
+        <div class="f"><label for="n-date">Date</label><input id="n-date" type="date" required></div>
+      </div>
+      <div class="f"><label>Photo (optional)</label><label class="drop" for="n-img"><img id="n-prev" alt=""><span id="n-pt">Tap to choose a photo</span><input id="n-img" type="file" accept="image/*"></label></div>
+      <div class="f"><label for="n-body">Article text</label><textarea id="n-body" required placeholder="Write the update here."></textarea></div>
+      <button class="btn" type="submit" id="n-go">Publish update</button>
     </form>
-    <h2 style="margin-top:28px">Published updates</h2>
+    <h2 style="margin-top:34px;font-size:20px">Published updates</h2>
     <ul class="posts" id="posts"></ul>
-  </div>
+  </section>
 </main>
+
+<div class="ov" id="ov"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName">
+  <div class="sh-head">
+    <div class="sh-row"><div class="av" id="shAv"></div><div><h3 id="shName"></h3><p id="shSub"></p></div><button class="x" id="shX" aria-label="Close">×</button></div>
+    <div class="quick" id="shQuick"></div>
+  </div>
+  <div class="sh-body" id="shBody"></div>
+  <div class="sh-foot"><button class="btn line" id="shPrev">Previous</button><span class="pos" id="shPos"></span><button class="btn line" id="shNext">Next</button></div>
+</aside>
+
 <script>
 {
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const local = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
-const KINDS = [['registration', 'Registrations'], ['volunteer', 'Volunteers'], ['partnership', 'Partnerships'], ['support', 'Support'], ['contact', 'Messages'], ['newsletter', 'Newsletter']];
-const NAMES = { fullName: 'Full name', lga: 'LGA', whatsapp: 'WhatsApp', involvedDetail: 'Involvement details', prevConf: 'Previous programme', prevConfDetail: 'Which programme', volArea: 'Volunteer area', heard: 'Heard about us via', accurate: 'Confirmed accurate', consent: 'Consent to contact', agree: 'Consent', org: 'Organisation', tier: 'Sponsorship tier', proposal: 'Wants proposal', kind: 'Type of support', areas: 'Committees', role: 'Role', availability: 'Availability' };
-const nice = k => NAMES[k] || k.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase());
+
+/* The questions, sections and options of each form on the website (taken from index.html). */
+const SCHEMA = {"regForm":[{"t":"Personal details","f":[{"id":"fullName","q":"Full name","type":"text","opts":null},{"id":"gender","q":"Gender","type":"radio","opts":["Male","Female","Prefer not to say"]},{"id":"age","q":"Age","type":"number","opts":null},{"id":"phone","q":"Phone number","type":"tel","opts":null},{"id":"whatsapp","q":"WhatsApp number","type":"tel","opts":null},{"id":"email","q":"Email address","type":"email","opts":null},{"id":"state","q":"State of residence","type":"select","opts":null},{"id":"lga","q":"Local Government Area","type":"text","opts":null},{"id":"town","q":"Community / town of residence","type":"text","opts":null}]},{"t":"Education & occupation","f":[{"id":"qualification","q":"Highest educational qualification","type":"radio","opts":["Secondary School Certificate","OND/NCE","HND","Bachelor's Degree","Master's Degree","PhD","Other"]},{"id":"institution","q":"Name of institution","type":"text","opts":null},{"id":"status","q":"Current status","type":"radio","opts":["Student","Graduate","Employed","Self-employed","Unemployed","Other"]},{"id":"field","q":"Field of study or profession","type":"text","opts":null},{"id":"involved","q":"Are you currently involved in any business, organisation or community development activity?","type":"radio","opts":["Yes","No"]},{"id":"involvedDetail","q":"If yes, kindly state the name or nature of the activity","type":"textarea","opts":null}]},{"t":"Interests & expectations","f":[{"id":"interests","q":"Which areas are you most interested in? (Select all that apply)","type":"checkbox","opts":["Youth Leadership and Governance","Peacebuilding and Conflict Resolution","Entrepreneurship and Business Development","Career Development and Employability","Technology and Innovation","Education and Skills Acquisition","Environmental Sustainability","Financial Literacy","Health and Personal Development","Responsible Citizenship","Mentorship and Networking"]},{"id":"expectations","q":"What are your expectations from the YU Conference 2027?","type":"textarea","opts":null},{"id":"challenges","q":"What major challenges do you think young people face in your community?","type":"textarea","opts":null},{"id":"skills","q":"What skills or knowledge would you like to acquire through YU programmes?","type":"textarea","opts":null}]},{"t":"Participation","f":[{"id":"volunteer","q":"Would you like to volunteer for the YU Conference 2027?","type":"radio","opts":["Yes","No","Maybe"]},{"id":"volArea","q":"If yes, which area would you prefer to volunteer in?","type":"checkbox","opts":["Planning and Coordination","Publicity and Media","Protocol and Hospitality","Registration","Logistics","Technical and ICT","Security and Welfare","Sponsorship and Partnerships","Any available area"]},{"id":"prevConf","q":"Have you previously participated in a youth conference, seminar or leadership programme?","type":"radio","opts":["Yes","No"]},{"id":"prevConfDetail","q":"If yes, briefly mention the programme","type":"textarea","opts":null},{"id":"community","q":"Would you like to become part of the YU youth development community beyond the conference?","type":"radio","opts":["Yes","No","Maybe"]},{"id":"future","q":"Would you be interested in future YU activities such as training, mentorship, workshops and community outreach?","type":"radio","opts":["Yes","No","Maybe"]},{"id":"heard","q":"How did you hear about YU Conference 2027?","type":"radio","opts":["Facebook","WhatsApp","Instagram","TikTok","Friend or Associate","Community or Organisation","Other"]},{"id":"suggestions","q":"What suggestions would you like to make towards the success of YU Conference 2027?","type":"textarea","opts":null}]},{"t":"Confirmation","f":[{"id":"accurate","q":"Do you confirm that the information provided is accurate?","type":"checkbox","opts":["Yes, I confirm."]},{"id":"consent","q":"Do you consent to being contacted by the YU Initiative regarding the conference and related youth development programmes?","type":"radio","opts":["Yes","No"]}]}],"volForm":[{"t":"","f":[{"id":"fullName","q":"Full name","type":"text","opts":null},{"id":"email","q":"Email address","type":"email","opts":null},{"id":"phone","q":"Phone / WhatsApp number","type":"tel","opts":null},{"id":"state","q":"State of residence","type":"select","opts":null},{"id":"occupation","q":"Occupation / field of study","type":"text","opts":null},{"id":"role","q":"I would like to serve as","type":"radio","opts":["Volunteer","Mentor","Both"]},{"id":"areas","q":"Preferred committee(s)","type":"checkbox","opts":["Planning and Coordination","Publicity and Media","Protocol and Hospitality","Registration","Logistics","Technical and ICT","Security and Welfare","Sponsorship and Partnerships","Any available area"]},{"id":"experience","q":"Relevant experience or skills","type":"textarea","opts":null},{"id":"availability","q":"Availability","type":"radio","opts":["Weekdays","Weekends","Both","Event day only"]}]}],"partForm":[{"t":"","f":[{"id":"org","q":"Organisation name","type":"text","opts":null},{"id":"contact","q":"Contact person","type":"text","opts":null},{"id":"email","q":"Email address","type":"email","opts":null},{"id":"phone","q":"Phone number","type":"tel","opts":null},{"id":"type","q":"Type of partnership","type":"radio","opts":["Financial sponsorship","Programme sponsorship","Technical partnership","Educational partnership","Media partnership","Institutional collaboration","Mentorship / professional support"]},{"id":"tier","q":"Sponsorship category of interest","type":"select","opts":null},{"id":"message","q":"Tell us about your interest","type":"textarea","opts":null},{"id":"proposal","q":"Send me the sponsorship proposal","type":"checkbox","opts":["Yes, please email me the proposal"]}]}],"donForm":[{"t":"","f":[{"id":"fullName","q":"Full name / organisation","type":"text","opts":null},{"id":"email","q":"Email address","type":"email","opts":null},{"id":"phone","q":"Phone number","type":"tel","opts":null},{"id":"kind","q":"How would you like to support?","type":"radio","opts":["Financial support","Materials / equipment","Venue or logistics","Other"]},{"id":"message","q":"Message","type":"textarea","opts":null}]}],"conForm":[{"t":"","f":[{"id":"fullName","q":"Full name","type":"text","opts":null},{"id":"email","q":"Email address","type":"email","opts":null},{"id":"phone","q":"Phone number","type":"tel","opts":null},{"id":"subject","q":"What is this about?","type":"select","opts":null},{"id":"message","q":"Your message","type":"textarea","opts":null},{"id":"agree","q":"Consent","type":"checkbox","opts":["I agree to YU Initiative contacting me about this enquiry."]}]}]};
+SCHEMA.newsletter = [{ t: '', f: [{ id: 'email', q: 'Email address', type: 'email' }] }];
+const KINDS = [['registration', 'Registrations', 'regForm', 'Registration'], ['volunteer', 'Volunteers', 'volForm', 'Volunteer application'], ['partnership', 'Partnerships', 'partForm', 'Partnership enquiry'], ['support', 'Support', 'donForm', 'Offer of support'], ['contact', 'Messages', 'conForm', 'Message'], ['newsletter', 'Newsletter', 'newsletter', 'Newsletter sign-up']];
+const KMAP = Object.fromEntries(KINDS.map(k => [k[0], k]));
+const nice = k => k.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase());
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` };
 const say = (t, bad) => { $('#msg').textContent = t; $('#msg').className = bad ? 'err' : '' };
+const ago = iso => {
+  const s = (Date.now() - new Date(iso)) / 1000;
+  if (s < 60) return 'Just now'; if (s < 3600) return Math.floor(s / 60) + ' min ago'; if (s < 86400) return Math.floor(s / 3600) + ' hr ago';
+  if (s < 172800) return 'Yesterday'; return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+};
+const full = iso => new Date(iso).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const nameOf = r => r.data.fullName || r.data.org || r.data.contact || r.data.email || 'No name given';
+const initials = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() || '?';
+const hue = n => 'c' + ([...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 4);
+const line2 = r => { const d = r.data; return r.kind === 'contact' ? [d.subject, d.message].filter(Boolean).join(' · ') : r.kind === 'partnership' ? [d.type, d.tier].filter(Boolean).join(' · ') : [d.phone, d.state || d.email].filter(Boolean).join(' · ') };
+const hr = new Date().getHours(); $('#hi').textContent = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
 
-/* LIVE = running on Netlify behind the staff login: data comes from /manage/api/.
-   Opened as a plain file (testing), it falls back to what this browser saved. */
-let LIVE = false, subs = [], posts = [], kind = 'registration';
+let LIVE = false, subs = [], posts = [], kind = 'registration', view = [], cur = -1;
+const seen = local.get('yu_seen', {});
 const api = async (path, opt = {}) => {
   const r = await fetch('/manage/api/' + path, { cache: 'no-store', ...opt, headers: { 'Content-Type': 'application/json', ...(opt.headers || {}) } });
   const j = await r.json().catch(() => ({}));
@@ -84,70 +221,133 @@ async function load() {
     LIVE = true; subs = a.items || []; posts = b.posts || [];
   } catch (e) {
     if (LIVE) say('Could not load: ' + e.message, true);
-    else { subs = local.get('yu_submissions', []); posts = local.get('yu_news', []); $('#note').textContent = 'Test mode: showing only what was submitted on this browser. On the live site this page shows every submission.' }
+    else {
+      subs = local.get('yu_submissions', []).map((s, i) => ({ key: 'local-' + i, ...s })).reverse(); posts = local.get('yu_news', []);
+      $('#note').textContent = 'Test mode: showing only what was submitted on this browser. On the live site you will see every submission.';
+    }
   }
+  subs.sort((a, b) => String(b.submittedAt).localeCompare(String(a.submittedAt)));
   $('#refresh').disabled = false; render();
 }
-const rowsOf = () => subs.filter(s => s.kind === kind);
-const render = () => {
+const rowsOf = k => subs.filter(s => s.kind === k);
+function render() {
+  $('#tabs').innerHTML = KINDS.map(([k, l]) => { const rows = rowsOf(k), fresh = rows.filter(r => new Date(r.submittedAt) > new Date(seen[k] || 0)).length;
+    return `<button class="tab" aria-pressed="${k === kind}" data-k="${k}"><b>${rows.length}</b><span>${l}${fresh && k !== kind && seen[k] ? `<i class="new">${fresh} new</i>` : ''}</span></button>` }).join('');
+  $('#listTitle').textContent = KMAP[kind][1];
   const q = $('#q').value.trim().toLowerCase();
-  $('#stats').innerHTML = KINDS.map(([k, l]) => `<button aria-pressed="${k === kind}" data-k="${k}"><b>${subs.filter(s => s.kind === k).length}</b><span>${l}</span></button>`).join('');
-  const rows = rowsOf().filter(r => !q || JSON.stringify(r.data).toLowerCase().includes(q));
-  const cols = [...new Set(rows.flatMap(r => Object.keys(r.data || {})))];
-  $('#tbl').innerHTML = rows.length
-    ? `<thead><tr><th>Submitted</th>${cols.map(c => `<th>${esc(nice(c))}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><td style="white-space:nowrap">${esc(new Date(r.submittedAt).toLocaleString('en-GB'))}</td>${cols.map(c => `<td>${esc(r.data[c])}</td>`).join('')}</tr>`).join('')}</tbody>`
-    : `<tbody><tr><td class="empty">${q ? 'Nothing matches your search.' : 'Nothing here yet.'}</td></tr></tbody>`;
-  $('#posts').innerHTML = posts.length ? posts.map(n => `<li><span><b>${esc(n.title)}</b><br><small>${esc(n.cat)} · ${esc(n.date)}</small></span><button data-del="${esc(n.id)}">Remove</button></li>`).join('') : '<li><small>No updates published yet.</small></li>';
-};
-$('#stats').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { kind = b.dataset.k; say(''); render() } });
+  view = rowsOf(kind).filter(r => !q || Object.values(r.data).join(' ').toLowerCase().includes(q));
+  $('#list').innerHTML = view.length ? view.map((r, i) => { const n = nameOf(r);
+    return `<button class="sub" data-i="${i}"><span class="av ${hue(n)}">${esc(initials(n))}</span><span class="t"><span class="n">${esc(n)}</span><span class="m">${esc(line2(r)) || '&nbsp;'}</span><span class="w">${esc(ago(r.submittedAt))}</span></span></button>` }).join('')
+    : `<div class="empty"><b>${q ? 'Nothing matches your search' : 'Nothing here yet'}</b>${q ? 'Try a name, phone number or email.' : 'New ' + KMAP[kind][1].toLowerCase() + ' will appear here as soon as they are sent.'}</div>`;
+  $('#posts').innerHTML = posts.length ? posts.map(n => `<li><span class="ph" style="${n.img ? `background-image:url('${esc(n.img)}')` : ''}"></span><span class="tx"><b>${esc(n.title)}</b><small>${esc(n.cat)} · ${esc(n.date)}</small></span><button data-del="${esc(n.id)}">Remove</button></li>`).join('') : '<li><span class="tx"><small>No updates published yet.</small></span></li>';
+}
+const markSeen = () => { seen[kind] = new Date().toISOString(); local.set('yu_seen', seen) };
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; markSeen(); kind = b.dataset.k; say(''); $('#q').value = ''; render(); markSeen() });
 $('#q').addEventListener('input', render);
 $('#refresh').onclick = () => { say(''); load() };
+
+/* ---------- form view ---------- */
+const answerHTML = (f, v) => {
+  const val = v == null ? '' : String(v);
+  if (f.opts && f.opts.length) {
+    const chosen = f.type === 'checkbox' ? val.split(/;\s*/).map(s => s.trim()).filter(Boolean) : [val];
+    const extra = chosen.filter(c => c && !f.opts.includes(c));
+    return `<div class="opts">${[...f.opts, ...extra].map(o => `<span class="opt ${f.type === 'checkbox' ? 'ck' : ''} ${chosen.includes(o) ? 'on' : ''}"><span class="bx"></span>${esc(o)}</span>`).join('')}</div>`;
+  }
+  if (!val) return '<div class="a none">Not answered</div>';
+  return `<div class="a ${f.type === 'textarea' ? 'long' : ''}">${esc(val)}</div>`;
+};
+function openView(i) {
+  cur = i; const r = view[i]; if (!r) return;
+  const n = nameOf(r), d = r.data, k = KMAP[r.kind], secs = SCHEMA[k[2]] || [];
+  $('#shAv').className = 'av ' + hue(n); $('#shAv').textContent = initials(n);
+  $('#shName').textContent = n; $('#shSub').textContent = `${k[3]} · ${full(r.submittedAt)}`;
+  const phone = (d.whatsapp || d.phone || '').replace(/\D/g, ''), intl = phone.startsWith('0') ? '234' + phone.slice(1) : phone;
+  $('#shQuick').innerHTML = [
+    d.phone ? `<a href="tel:${esc(d.phone.replace(/\s/g, ''))}">Call</a>` : '',
+    phone ? `<a class="wa" href="https://wa.me/${intl}" target="_blank" rel="noopener">WhatsApp</a>` : '',
+    d.email ? `<a href="mailto:${esc(d.email)}">Email</a>` : '',
+    `<button id="shPrint">Print</button>`, `<button class="del" id="shDel">Delete</button>`].join('');
+  const known = new Set(secs.flatMap(s => s.f.map(f => f.id)));
+  const rest = Object.keys(d).filter(x => !known.has(x));
+  const all = [...secs]; if (rest.length) all.push({ t: 'Other details', f: rest.map(id => ({ id, q: nice(id), type: 'text' })) });
+  $('#shBody').innerHTML = all.map((s, si) => `<fieldset><legend>${all.length > 1 ? `<i>${si + 1}</i>` : ''}${esc(s.t || k[3])}</legend>${s.f.map(f => `<div class="fv"><div class="q">${esc(f.q)}</div>${answerHTML(f, d[f.id])}</div>`).join('')}</fieldset>`).join('') + `<p class="meta">Received ${esc(full(r.submittedAt))}</p>`;
+  $('#shBody').scrollTop = 0;
+  $('#shPos').textContent = `${i + 1} of ${view.length}`; $('#shPrev').disabled = i === 0; $('#shNext').disabled = i === view.length - 1;
+  $('#sheet').classList.add('on'); $('#ov').classList.add('on'); document.body.classList.add('lock');
+  $('#shPrint').onclick = () => print();
+  let armed = false;
+  $('#shDel').onclick = async () => {
+    if (!armed) { armed = true; $('#shDel').classList.add('armed'); $('#shDel').textContent = 'Tap again to delete'; setTimeout(() => { armed = false; const b = $('#shDel'); if (b) { b.classList.remove('armed'); b.textContent = 'Delete' } }, 3000); return }
+    try {
+      if (LIVE) await api('submissions?key=' + encodeURIComponent(r.key), { method: 'DELETE' });
+      else { const all = local.get('yu_submissions', []); const idx = Number(r.key.split('-')[1]); all.splice(idx, 1); local.set('yu_submissions', all) }
+      subs = subs.filter(s => s !== r); closeView(); render(); say(`${n} was deleted.`);
+      if (!LIVE) load();
+    } catch (e) { say('Could not delete: ' + e.message, true); closeView() }
+  };
+  $('#shX').focus({ preventScroll: true });
+}
+function closeView() { $('#sheet').classList.remove('on'); $('#ov').classList.remove('on'); document.body.classList.remove('lock'); cur = -1 }
+$('#list').addEventListener('click', e => { const b = e.target.closest('.sub'); if (b) openView(+b.dataset.i) });
+$('#shX').onclick = closeView; $('#ov').onclick = closeView;
+$('#shPrev').onclick = () => openView(cur - 1); $('#shNext').onclick = () => openView(cur + 1);
+document.addEventListener('keydown', e => { if (cur < 0) return; if (e.key === 'Escape') closeView(); if (e.key === 'ArrowRight' && cur < view.length - 1) openView(cur + 1); if (e.key === 'ArrowLeft' && cur > 0) openView(cur - 1) });
+// swipe down to close on phones
+let y0 = null; $('.sh-head').addEventListener('touchstart', e => { y0 = e.touches[0].clientY }, { passive: true });
+$('.sh-head').addEventListener('touchend', e => { if (y0 != null && e.changedTouches[0].clientY - y0 > 80) closeView(); y0 = null });
+
+/* ---------- copy / clear ---------- */
 $('#copy').onclick = async () => {
-  const rows = rowsOf(); if (!rows.length) { say('Nothing to copy yet.'); return }
-  const cols = [...new Set(rows.flatMap(r => Object.keys(r.data || {})))], q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const tsv = [['Submitted', ...cols.map(nice)].map(q).join('\t'), ...rows.map(r => [new Date(r.submittedAt).toLocaleString('en-GB'), ...cols.map(c => r.data[c])].map(q).join('\t'))].join('\n');
-  try { await navigator.clipboard.writeText(tsv); say(`Copied ${rows.length} rows. Paste into Excel or Google Sheets.`) } catch { say('Copy was blocked by the browser.', true) }
+  const rows = rowsOf(kind); if (!rows.length) { say('Nothing to copy yet.'); return }
+  const k = KMAP[kind], fields = (SCHEMA[k[2]] || []).flatMap(s => s.f), ids = [...new Set([...fields.map(f => f.id), ...rows.flatMap(r => Object.keys(r.data))])];
+  const head = id => (fields.find(f => f.id === id) || {}).q || nice(id), q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const tsv = [['Submitted', ...ids.map(head)].map(q).join('\t'), ...rows.map(r => [new Date(r.submittedAt).toLocaleString('en-GB'), ...ids.map(c => r.data[c])].map(q).join('\t'))].join('\n');
+  try { await navigator.clipboard.writeText(tsv); say(`Copied ${rows.length} ${k[1].toLowerCase()}. Paste into Excel or Google Sheets.`) } catch { say('Copy was blocked by the browser.', true) }
 };
 let armed = false;
 $('#clear').onclick = async () => {
-  if (!armed) { armed = true; $('#clear').textContent = 'Tap again to clear'; setTimeout(() => { armed = false; $('#clear').textContent = 'Clear this list' }, 3000); return }
-  armed = false; $('#clear').textContent = 'Clear this list'; $('#clear').disabled = true;
+  const b = $('#clear');
+  if (!armed) { armed = true; b.classList.add('armed'); b.textContent = 'Tap again to clear'; setTimeout(() => { armed = false; b.classList.remove('armed'); b.textContent = 'Clear list' }, 3000); return }
+  armed = false; b.classList.remove('armed'); b.textContent = 'Clear list'; b.disabled = true;
   try {
     if (LIVE) await api('submissions?kind=' + kind, { method: 'DELETE' });
     else local.set('yu_submissions', local.get('yu_submissions', []).filter(s => s.kind !== kind));
-    subs = subs.filter(s => s.kind !== kind); say('List cleared.');
+    subs = subs.filter(s => s.kind !== kind); say(KMAP[kind][1] + ' list cleared.');
   } catch (e) { say('Could not clear: ' + e.message, true) }
-  $('#clear').disabled = false; render();
+  b.disabled = false; render();
 };
-// shrink photos before upload so news pages stay fast
+
+/* ---------- news ---------- */
 const shrink = file => new Promise((ok, no) => {
   const img = new Image(), url = URL.createObjectURL(file);
   img.onload = () => { const k = Math.min(1, 1400 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', .82)) };
   img.onerror = () => no(new Error('That file is not a photo this browser can read.')); img.src = url;
 });
 $('#n-date').value = today();
+$('#n-img').addEventListener('change', () => { const f = $('#n-img').files[0]; if (!f) return; $('#n-prev').src = URL.createObjectURL(f); $('#n-prev').style.display = 'block'; $('#n-pt').textContent = f.name });
+const note = (t, bad) => { const m = document.createElement('p'); m.className = 'ok' + (bad ? ' err' : ''); m.textContent = t; $('#news').after(m); setTimeout(() => m.remove(), 3800) };
 $('#news').addEventListener('submit', async e => {
   e.preventDefault();
-  const t = $('#n-title').value.trim(), b = $('#n-body').value.trim(); if (!t || !b) { note('Add a headline and the article text.'); return }
-  const btn = $('#news button[type=submit]'); btn.disabled = true; btn.textContent = 'Publishing…';
+  const t = $('#n-title').value.trim(), b = $('#n-body').value.trim(); if (!t || !b) { note('Add a headline and the article text.', 1); return }
+  const btn = $('#n-go'); btn.disabled = true; btn.textContent = 'Publishing…';
   try {
     const file = $('#n-img').files[0], img = file ? await shrink(file) : '';
     const post = { title: t, cat: $('#n-cat').value, date: /^\d{4}-\d{2}-\d{2}$/.test($('#n-date').value) ? $('#n-date').value : today(), body: b, img };
     if (LIVE) { const r = await api('news', { method: 'POST', body: JSON.stringify(post) }); posts.unshift(r.post) }
     else { post.id = 'u' + Date.now(); posts.unshift(post); local.set('yu_news', posts) }
-    e.target.reset(); $('#n-date').value = today(); render(); note('Update published. It is now on the News page.');
-  } catch (err) { note('Could not publish: ' + err.message) }
+    e.target.reset(); $('#n-date').value = today(); $('#n-prev').style.display = 'none'; $('#n-pt').textContent = 'Tap to choose a photo'; render(); note('Published. It is now on the News page.');
+  } catch (err) { note('Could not publish: ' + err.message, 1) }
   btn.disabled = false; btn.textContent = 'Publish update';
 });
 $('#posts').addEventListener('click', async e => {
   const b = e.target.closest('[data-del]'); if (!b) return;
-  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to remove'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Remove' }, 3000); return }
+  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Remove' }, 3000); return }
   try {
     if (LIVE) await api('news?id=' + encodeURIComponent(b.dataset.del), { method: 'DELETE' });
     posts = posts.filter(n => n.id !== b.dataset.del); if (!LIVE) local.set('yu_news', posts); render();
-  } catch (err) { note('Could not remove: ' + err.message) }
+  } catch (err) { note('Could not remove: ' + err.message, 1) }
 });
-function note(t) { const m = document.createElement('p'); m.className = 'note'; m.textContent = t; $('#news').after(m); setTimeout(() => m.remove(), 3500) }
 load();
 }
 </script>
