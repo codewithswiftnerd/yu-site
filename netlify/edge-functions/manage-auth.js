@@ -13,10 +13,10 @@ const same = (a, b) => {               // compare without leaking timing
 };
 
 export default async (request, context) => {
-  const user = Netlify.env.get("ADMIN_USER") || "yuadmin";
+  const user = Netlify.env.get("ADMIN_USER");
   const pass = Netlify.env.get("ADMIN_PASSWORD");
-  if (!pass) {
-    return new Response("The staff area is not set up yet. Add ADMIN_PASSWORD in Netlify's environment variables.", { status: 503 });
+  if (!user || !pass) {
+    return new Response("The staff area is not set up yet. Add ADMIN_USER and ADMIN_PASSWORD in Netlify's environment variables.", { status: 503 });
   }
   const header = request.headers.get("authorization") || "";
   const [scheme, encoded] = header.split(" ");

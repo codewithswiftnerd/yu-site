@@ -12,7 +12,7 @@ Do NOT use drag-and-drop: it skips the parts that save forms and lock the staff 
 
 ## 3. Staff login (required)
 Site configuration > Environment variables > add:
-- ADMIN_USER = the username you want (for example yuadmin)
+- ADMIN_USER = a username of your choice
 - ADMIN_PASSWORD = a strong password
 Then Deploys > Trigger deploy > Deploy site.
 
