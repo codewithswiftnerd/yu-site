@@ -1,36 +1,33 @@
-# Deploying the YU Initiative website on Netlify
+# YU Initiative website: going live on Netlify
 
-## 1. Deploy from GitHub (not drag-and-drop)
-The staff-area lock is a Netlify edge function. Edge functions only run when the
-site is deployed from Git or the Netlify CLI. A drag-and-drop deploy would leave
-/manage unprotected.
+## 1. Put the code on GitHub
+Push everything in this folder to the root of your GitHub repo:
+index.html, package.json, netlify.toml, DEPLOY.md, and the assets, manage and netlify folders.
+Delete any old files in the repo that are not in this list.
 
-1. Push this folder to your GitHub repository.
-2. Netlify: Add new site > Import an existing project > GitHub > choose the repo.
-3. Build command: leave empty. Publish directory: `.` (already set in netlify.toml).
-4. Site name: e.g. `yuinitiative`, so the site lives at https://yuinitiative.netlify.app
+## 2. Connect it on Netlify
+Add new site > Import an existing project > GitHub > pick the repo.
+Leave "Build command" empty and "Publish directory" as `.` (netlify.toml sets it). Deploy.
+Do NOT use drag-and-drop: it skips the parts that save forms and lock the staff page.
 
-## 2. Set the staff username and password
-Netlify: Site configuration > Environment variables > Add a variable
-- `ADMIN_USER`      e.g. `yuadmin`
-- `ADMIN_PASSWORD`  a long password (12+ characters, not used anywhere else)
+## 3. Staff login (required)
+Site configuration > Environment variables > add:
+- ADMIN_USER = the username you want (for example yuadmin)
+- ADMIN_PASSWORD = a strong password
+Then Deploys > Trigger deploy > Deploy site.
 
-Then trigger a new deploy (Deploys > Trigger deploy) so the function picks them up.
+## 4. Email alerts (optional but recommended)
+Forms > Enable form detection, then Deploys > Trigger deploy > Clear cache and deploy site.
+Then Site configuration > Notifications > Form submission notifications > Email.
+Every submission is copied to Netlify Forms, so alerts and CSV downloads work there too.
 
-## 3. Using the staff area
-Go to https://yuinitiative.netlify.app/manage
-The browser asks for the username and password before anything loads.
-The public website has no link to this page.
+## The staff page
+Open https://YOUR-SITE.netlify.app/manage and sign in with ADMIN_USER and ADMIN_PASSWORD.
+- Every registration, volunteer, partnership, support, contact and newsletter form from every visitor shows here.
+- Tap a box to switch lists, search, Copy for Excel (paste into Excel or Google Sheets), Clear this list.
+- Publish a news update: it appears on the News page and homepage for everyone. Remove takes it down.
+Data is stored in Netlify Blobs (built into Netlify, no extra account).
 
-To change the password later: edit ADMIN_PASSWORD in Netlify and redeploy.
-
-## 4. Collecting form submissions (Netlify Forms)
-All forms (registration, volunteer, partnership, support, contact, newsletter) post to Netlify Forms.
-1. Netlify: Forms > Enable form detection, then redeploy once.
-2. After the deploy, Forms lists six forms: registration, volunteer, partnership, support, contact, newsletter.
-3. Email alerts: Site configuration > Notifications > Emails and webhooks > Form submission notifications.
-4. Download entries: open a form > Download as CSV.
-Spam: each form has a hidden trap field; Netlify also filters spam automatically.
-
-If you connect a custom domain (e.g. yuinitiative.org), add it to SITE_HOSTS near the top of the
-script in index.html, otherwise forms on that domain only save in the visitor's browser.
+## Custom domain
+yuinitiative.org and www.yuinitiative.org already work. For any other domain,
+add it to the SITE_HOSTS line near the top of the script in index.html.

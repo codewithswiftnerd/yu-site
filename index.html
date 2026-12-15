@@ -888,8 +888,9 @@ footer .base .wrap{justify-content:center;flex-direction:column;align-items:cent
 <script>
 {
 /* ================= CONFIG =================
-   Forms are collected by Netlify Forms when the site runs on one of SITE_HOSTS.
-   Staff see every submission in Netlify: Site > Forms (download as CSV, email alerts).
+   On one of SITE_HOSTS every form is sent to /api/submit (netlify/edge-functions/submit.js),
+   which saves it for the staff page at /manage and copies it to Netlify Forms for email alerts.
+   News published on /manage is read from /api/news.
    Add the custom domain here once it is connected, e.g. 'yuinitiative.org', 'www.yuinitiative.org'.
    Anywhere else (local files, previews) submissions are only kept in this browser for testing. */
 const SITE_HOSTS = [/\.netlify\.app$/, 'yuinitiative.org', 'www.yuinitiative.org'];
@@ -979,7 +980,8 @@ const baseNews = [
   {id:'n2',cat:'Announcements',date:'2026-12-03',title:'Call for volunteers: join the YU Conference planning team',body:'We are building our volunteer team across ten committees, from publicity and media to registration, logistics, protocol and ICT. Apply on the Get Involved page.'},
   {id:'n3',cat:'Youth Opportunities',date:'2026-12-03',title:'Sponsorship and partnership opportunities now open',body:'Individuals and organisations who share our vision are invited to support YU Conference 2027 as sponsors and strategic partners. Sponsorship tiers range from Supporting Partner to Title Sponsor.'}
 ];
-const allNews = () => [...store.get('yu_news', []), ...baseNews].sort((a,b) => b.date.localeCompare(a.date));
+let liveNews = [];
+const allNews = () => [...liveNews, ...(ON_NETLIFY ? [] : store.get('yu_news', [])), ...baseNews].sort((a,b) => b.date.localeCompare(a.date));
 const fmtDate = d => { const [y,m,dd] = d.split('-').map(Number); return new Date(y,m-1,dd).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}) };
 const postHTML = n => { const url = encodeURIComponent(location.href.split('#')[0] + '#news'), t = encodeURIComponent(n.title);
   return `<article class="${n.img?'':'nopic'}" data-id="${esc(n.id)}" tabindex="0" aria-label="Read: ${esc(n.title)}"><div class="pic">${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy">`:esc(n.cat)}</div><div><time>${esc(n.cat)} · ${fmtDate(n.date)}</time><h3>${esc(n.title)}</h3><p class="nb">${esc(n.body)}</p><span class="rmore">Read more</span><div class="sh">Share on <a href="https://wa.me/?text=${t}%20${url}">WhatsApp</a><a href="https://www.facebook.com/sharer/sharer.php?u=${url}">Facebook</a><a href="https://www.linkedin.com/sharing/share-offsite/?url=${url}">LinkedIn</a><a href="https://twitter.com/intent/tweet?text=${t}&url=${url}">X</a></div></div></article>` };
@@ -993,6 +995,7 @@ const renderNews = () => {
   $('#newsList').innerHTML = f.length ? f.map(postHTML).join('') : `<p class="nores">${q ? 'No updates match your search.' : 'No updates in this category yet.'}</p>`;
   $('#newsFilters').innerHTML = newsCats.map(c => `<button aria-pressed="${c===newsCat}" data-c="${c}">${c}</button>`).join('');
 };
+if (ON_NETLIFY) fetch('/api/news').then(r => r.ok ? r.json() : []).then(p => { if (Array.isArray(p) && p.length) { liveNews = p; renderNews() } }).catch(() => {});
 $('#newsFilters').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { newsCat = b.dataset.c; renderNews() } });
 $('#newsQ').addEventListener('input', renderNews);
 
@@ -1080,8 +1083,7 @@ const collect = form => { const o = {}; FORMS[form.id].forEach(r => { if (r.leng
 const send = async (kind, data, trap = '') => {
   const rec = { kind, data, submittedAt: new Date().toISOString() };
   if (ON_NETLIFY) {
-    const body = new URLSearchParams({ 'form-name': kind, 'bot-field': trap, ...data }).toString();
-    const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+    const r = await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind, data, trap }) });
     if (!r.ok) throw new Error('Server error ' + r.status);
   }
   const all = store.get('yu_submissions', []); all.push(rec); store.set('yu_submissions', all);

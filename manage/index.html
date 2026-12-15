@@ -25,7 +25,7 @@ h1{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.03em;margin:34px 0 4px}h2{f
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .bar input{flex:1 1 220px;min-height:46px;border:1.5px solid #E2E5EA;border-radius:999px;padding:0 18px;font:inherit}
 .btn{min-height:46px;padding:0 20px;border-radius:999px;border:0;font:700 15px Manrope,sans-serif;cursor:pointer;background:var(--green);color:#fff}.btn.line{background:none;border:2px solid var(--ink);color:var(--ink)}.btn.red{background:none;border:2px solid #B42318;color:#B42318}
-#msg{color:var(--green);font-weight:700;font-size:14px}
+#msg{color:var(--green);font-weight:700;font-size:14px}#msg.err{color:#B42318}.lead{color:var(--mute);margin:0 0 22px}.btn:disabled{opacity:.6;cursor:wait}
 .tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}th{white-space:nowrap;background:var(--card);position:sticky;top:0}
 td.empty{color:var(--mute);padding:28px 10px;text-align:center}
 .f{margin-bottom:14px}.f label{display:block;font-weight:700;margin-bottom:6px}.f input,.f select,.f textarea{width:100%;min-height:46px;border:1.5px solid #E2E5EA;border-radius:12px;padding:10px 14px;font:inherit}.f textarea{min-height:120px}
@@ -38,10 +38,10 @@ td.empty{color:var(--mute);padding:28px 10px;text-align:center}
 <header><div class="wrap"><img src="../assets/logo-yu-transparent.png" alt="YU Initiative"><div><b>Staff area</b><br><span>Not linked from the public website</span></div><a href="../">View website</a></div></header>
 <main class="wrap">
   <h1>Submissions</h1>
-  <p class="note" id="note">Every submission from every visitor is in Netlify: open the site in Netlify, then Forms. You can download each form as a spreadsheet there and turn on email alerts. The list below only shows submissions made on this browser, which is useful for testing.</p>
+  <p class="lead" id="note">Every form sent from the website lands here. Tap a box to switch lists.</p>
   <div class="stats" id="stats"></div>
   <div class="panel">
-    <div class="bar"><input type="search" id="q" placeholder="Search this list" aria-label="Search submissions"><button class="btn" id="copy">Copy for Excel</button><button class="btn red" id="clear">Clear this list</button><span id="msg" role="status"></span></div>
+    <div class="bar"><input type="search" id="q" placeholder="Search this list" aria-label="Search submissions"><button class="btn line" id="refresh">Refresh</button><button class="btn" id="copy">Copy for Excel</button><button class="btn red" id="clear">Clear this list</button><span id="msg" role="status"></span></div>
     <div class="tw"><table id="tbl"></table></div>
   </div>
   <div class="panel">
@@ -53,7 +53,7 @@ td.empty{color:var(--mute);padding:28px 10px;text-align:center}
       <div class="f"><label for="n-body">Article text</label><textarea id="n-body" required></textarea></div>
       <button class="btn" type="submit">Publish update</button>
     </form>
-    <h2 style="margin-top:28px">Published from this page</h2>
+    <h2 style="margin-top:28px">Published updates</h2>
     <ul class="posts" id="posts"></ul>
   </div>
 </main>
@@ -61,49 +61,94 @@ td.empty{color:var(--mute);padding:28px 10px;text-align:center}
 {
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
+const local = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
 const KINDS = [['registration', 'Registrations'], ['volunteer', 'Volunteers'], ['partnership', 'Partnerships'], ['support', 'Support'], ['contact', 'Messages'], ['newsletter', 'Newsletter']];
-let kind = 'registration';
 const NAMES = { fullName: 'Full name', lga: 'LGA', whatsapp: 'WhatsApp', involvedDetail: 'Involvement details', prevConf: 'Previous programme', prevConfDetail: 'Which programme', volArea: 'Volunteer area', heard: 'Heard about us via', accurate: 'Confirmed accurate', consent: 'Consent to contact', agree: 'Consent', org: 'Organisation', tier: 'Sponsorship tier', proposal: 'Wants proposal', kind: 'Type of support', areas: 'Committees', role: 'Role', availability: 'Availability' };
 const nice = k => NAMES[k] || k.replace(/([A-Z])/g, ' $1').replace(/^./, c => c.toUpperCase());
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` };
-const rowsOf = () => store.get('yu_submissions', []).filter(s => s.kind === kind);
+const say = (t, bad) => { $('#msg').textContent = t; $('#msg').className = bad ? 'err' : '' };
+
+/* LIVE = running on Netlify behind the staff login: data comes from /manage/api/.
+   Opened as a plain file (testing), it falls back to what this browser saved. */
+let LIVE = false, subs = [], posts = [], kind = 'registration';
+const api = async (path, opt = {}) => {
+  const r = await fetch('/manage/api/' + path, { cache: 'no-store', ...opt, headers: { 'Content-Type': 'application/json', ...(opt.headers || {}) } });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || 'Server error ' + r.status);
+  return j;
+};
+async function load() {
+  $('#refresh').disabled = true;
+  try {
+    const [a, b] = await Promise.all([api('submissions'), api('news')]);
+    LIVE = true; subs = a.items || []; posts = b.posts || [];
+  } catch (e) {
+    if (LIVE) say('Could not load: ' + e.message, true);
+    else { subs = local.get('yu_submissions', []); posts = local.get('yu_news', []); $('#note').textContent = 'Test mode: showing only what was submitted on this browser. On the live site this page shows every submission.' }
+  }
+  $('#refresh').disabled = false; render();
+}
+const rowsOf = () => subs.filter(s => s.kind === kind);
 const render = () => {
-  const all = store.get('yu_submissions', []), q = $('#q').value.trim().toLowerCase();
-  $('#stats').innerHTML = KINDS.map(([k, l]) => `<button aria-pressed="${k === kind}" data-k="${k}"><b>${all.filter(s => s.kind === k).length}</b><span>${l}</span></button>`).join('');
+  const q = $('#q').value.trim().toLowerCase();
+  $('#stats').innerHTML = KINDS.map(([k, l]) => `<button aria-pressed="${k === kind}" data-k="${k}"><b>${subs.filter(s => s.kind === k).length}</b><span>${l}</span></button>`).join('');
   const rows = rowsOf().filter(r => !q || JSON.stringify(r.data).toLowerCase().includes(q));
-  const cols = rows.length ? Object.keys(rows[0].data) : [];
+  const cols = [...new Set(rows.flatMap(r => Object.keys(r.data || {})))];
   $('#tbl').innerHTML = rows.length
     ? `<thead><tr><th>Submitted</th>${cols.map(c => `<th>${esc(nice(c))}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><td style="white-space:nowrap">${esc(new Date(r.submittedAt).toLocaleString('en-GB'))}</td>${cols.map(c => `<td>${esc(r.data[c])}</td>`).join('')}</tr>`).join('')}</tbody>`
     : `<tbody><tr><td class="empty">${q ? 'Nothing matches your search.' : 'Nothing here yet.'}</td></tr></tbody>`;
-  const mine = store.get('yu_news', []);
-  $('#posts').innerHTML = mine.length ? mine.map(n => `<li><span><b>${esc(n.title)}</b><br><small>${esc(n.cat)} · ${esc(n.date)}</small></span><button data-del="${esc(n.id)}">Remove</button></li>`).join('') : '<li><small>No updates published from this page yet.</small></li>';
+  $('#posts').innerHTML = posts.length ? posts.map(n => `<li><span><b>${esc(n.title)}</b><br><small>${esc(n.cat)} · ${esc(n.date)}</small></span><button data-del="${esc(n.id)}">Remove</button></li>`).join('') : '<li><small>No updates published yet.</small></li>';
 };
-$('#stats').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { kind = b.dataset.k; $('#msg').textContent = ''; render() } });
+$('#stats').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { kind = b.dataset.k; say(''); render() } });
 $('#q').addEventListener('input', render);
+$('#refresh').onclick = () => { say(''); load() };
 $('#copy').onclick = async () => {
-  const rows = rowsOf(); if (!rows.length) { $('#msg').textContent = 'Nothing to copy yet.'; return }
-  const cols = Object.keys(rows[0].data), q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const csv = [['Submitted', ...cols.map(nice)].map(q).join(','), ...rows.map(r => [r.submittedAt, ...cols.map(c => r.data[c])].map(q).join(','))].join('\n');
-  try { await navigator.clipboard.writeText(csv); $('#msg').textContent = `Copied ${rows.length} rows. Paste into Excel or Google Sheets.` } catch { $('#msg').textContent = 'Copy was blocked by the browser.' }
+  const rows = rowsOf(); if (!rows.length) { say('Nothing to copy yet.'); return }
+  const cols = [...new Set(rows.flatMap(r => Object.keys(r.data || {})))], q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const tsv = [['Submitted', ...cols.map(nice)].map(q).join('\t'), ...rows.map(r => [new Date(r.submittedAt).toLocaleString('en-GB'), ...cols.map(c => r.data[c])].map(q).join('\t'))].join('\n');
+  try { await navigator.clipboard.writeText(tsv); say(`Copied ${rows.length} rows. Paste into Excel or Google Sheets.`) } catch { say('Copy was blocked by the browser.', true) }
 };
 let armed = false;
-$('#clear').onclick = () => {
+$('#clear').onclick = async () => {
   if (!armed) { armed = true; $('#clear').textContent = 'Tap again to clear'; setTimeout(() => { armed = false; $('#clear').textContent = 'Clear this list' }, 3000); return }
-  store.set('yu_submissions', store.get('yu_submissions', []).filter(s => s.kind !== kind)); armed = false; $('#clear').textContent = 'Clear this list'; $('#msg').textContent = 'List cleared.'; render();
+  armed = false; $('#clear').textContent = 'Clear this list'; $('#clear').disabled = true;
+  try {
+    if (LIVE) await api('submissions?kind=' + kind, { method: 'DELETE' });
+    else local.set('yu_submissions', local.get('yu_submissions', []).filter(s => s.kind !== kind));
+    subs = subs.filter(s => s.kind !== kind); say('List cleared.');
+  } catch (e) { say('Could not clear: ' + e.message, true) }
+  $('#clear').disabled = false; render();
 };
+// shrink photos before upload so news pages stay fast
+const shrink = file => new Promise((ok, no) => {
+  const img = new Image(), url = URL.createObjectURL(file);
+  img.onload = () => { const k = Math.min(1, 1400 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', .82)) };
+  img.onerror = () => no(new Error('That file is not a photo this browser can read.')); img.src = url;
+});
 $('#n-date').value = today();
 $('#news').addEventListener('submit', async e => {
   e.preventDefault();
-  const t = $('#n-title').value.trim(), b = $('#n-body').value.trim(); if (!t || !b) { $('#msg').textContent = ''; alertBox('Add a headline and the article text.'); return }
-  const file = $('#n-img').files[0];
-  const img = file ? await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(file) }) : '';
-  const n = store.get('yu_news', []); n.unshift({ id: 'u' + Date.now(), title: t, cat: $('#n-cat').value, date: /^\d{4}-\d{2}-\d{2}$/.test($('#n-date').value) ? $('#n-date').value : today(), body: b, img }); store.set('yu_news', n);
-  e.target.reset(); $('#n-date').value = today(); render(); alertBox('Update published.');
+  const t = $('#n-title').value.trim(), b = $('#n-body').value.trim(); if (!t || !b) { note('Add a headline and the article text.'); return }
+  const btn = $('#news button[type=submit]'); btn.disabled = true; btn.textContent = 'Publishing…';
+  try {
+    const file = $('#n-img').files[0], img = file ? await shrink(file) : '';
+    const post = { title: t, cat: $('#n-cat').value, date: /^\d{4}-\d{2}-\d{2}$/.test($('#n-date').value) ? $('#n-date').value : today(), body: b, img };
+    if (LIVE) { const r = await api('news', { method: 'POST', body: JSON.stringify(post) }); posts.unshift(r.post) }
+    else { post.id = 'u' + Date.now(); posts.unshift(post); local.set('yu_news', posts) }
+    e.target.reset(); $('#n-date').value = today(); render(); note('Update published. It is now on the News page.');
+  } catch (err) { note('Could not publish: ' + err.message) }
+  btn.disabled = false; btn.textContent = 'Publish update';
 });
-$('#posts').addEventListener('click', e => { const b = e.target.closest('[data-del]'); if (!b) return; store.set('yu_news', store.get('yu_news', []).filter(n => n.id !== b.dataset.del)); render() });
-function alertBox(t) { const m = document.createElement('p'); m.className = 'note'; m.textContent = t; $('#news').after(m); setTimeout(() => m.remove(), 2600) }
-render();
+$('#posts').addEventListener('click', async e => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to remove'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Remove' }, 3000); return }
+  try {
+    if (LIVE) await api('news?id=' + encodeURIComponent(b.dataset.del), { method: 'DELETE' });
+    posts = posts.filter(n => n.id !== b.dataset.del); if (!LIVE) local.set('yu_news', posts); render();
+  } catch (err) { note('Could not remove: ' + err.message) }
+});
+function note(t) { const m = document.createElement('p'); m.className = 'note'; m.textContent = t; $('#news').after(m); setTimeout(() => m.remove(), 3500) }
+load();
 }
 </script>
 </body>
