@@ -22,7 +22,10 @@ Then Site configuration > Notifications > Form submission notifications > Email.
 Every submission is copied to Netlify Forms, so alerts and CSV downloads work there too.
 
 ## The staff page
-Open https://YOUR-SITE.netlify.app/manage and sign in with ADMIN_USER and ADMIN_PASSWORD.
+Open https://YOUR-SITE.netlify.app/manage and sign in on the staff sign-in page with ADMIN_USER and ADMIN_PASSWORD.
+- Tick "Keep me signed in" to stay signed in for 30 days on that device; otherwise it lasts 12 hours. Use Sign out on shared computers.
+- After 6 wrong passwords, sign-in is locked for 15 minutes from that connection.
+- Changing ADMIN_PASSWORD in Netlify (and redeploying) signs everyone out.
 - Every registration, volunteer, partnership, support, contact and newsletter form from every visitor shows here.
 - Tap a box to switch lists, search, Copy for Excel (paste into Excel or Google Sheets), Clear this list.
 - Publish a news update: it appears on the News page and homepage for everyone. Remove takes it down.

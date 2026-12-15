@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0F3A7D">
+<title>Staff sign in · YU Initiative</title>
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#164A9A;--deep:#0F3A7D;--deeper:#0A2A5E;--green:#168447;--lgreen:#E8F5EE;--gold:#E7B72F;--ink:#0B0F14;--mute:#5B6573;--line:#E2E6EC}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#EEF2F8;display:grid;place-items:center;padding:24px}
+button,input{font:inherit;color:inherit}
+.shell{width:min(980px,100%);display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:34px;overflow:hidden;box-shadow:0 40px 90px rgba(15,58,125,.16)}
+.side{position:relative;overflow:hidden;color:#fff;padding:44px 44px 40px;display:flex;flex-direction:column;
+  background:radial-gradient(520px 320px at 100% 0%,rgba(22,132,71,.55),transparent 65%),radial-gradient(420px 300px at 0% 100%,rgba(231,183,47,.22),transparent 70%),linear-gradient(160deg,#1B56B0,var(--deep) 55%,var(--deeper))}
+.side::after{content:"";position:absolute;width:420px;height:420px;right:-170px;bottom:-170px;border-radius:50%;border:2px dashed rgba(231,183,47,.35)}
+.logo{background:#fff;border-radius:18px;padding:10px 14px;display:inline-flex;align-self:flex-start}.logo img{height:52px;display:block}
+.side h1,.side p{position:relative;z-index:1}.side h1{font-size:clamp(30px,3.6vw,42px);line-height:1.06;letter-spacing:-.035em;margin:auto 0 12px;padding-top:60px}
+.side h1 span{color:var(--gold)}
+.side p{margin:0;color:#D4E0F5;max-width:340px}
+.side small{margin-top:34px;color:#A9BEE3;font-size:13.5px;position:relative;z-index:1}
+.main{padding:52px clamp(26px,5vw,56px) 44px;display:flex;flex-direction:column;justify-content:center}
+.main h2{margin:0 0 6px;font-size:30px;letter-spacing:-.03em}
+.main .lead{margin:0 0 28px;color:var(--mute)}
+.f{margin-bottom:18px}
+.f label{display:block;font-weight:700;font-size:15px;margin-bottom:8px}
+.box{position:relative}
+.f input{width:100%;min-height:54px;border:1.5px solid var(--line);border-radius:16px;padding:0 18px;background:#F8FAFC;transition:border-color .2s,box-shadow .2s,background .2s}
+.f input:focus{outline:none;border-color:var(--deep);background:#fff;box-shadow:0 0 0 4px rgba(15,58,125,.10)}
+.f.bad input{border-color:#D92D20;background:#FFF8F7}
+.pw input{padding-right:86px}
+.show{position:absolute;right:8px;top:50%;transform:translateY(-50%);min-height:38px;padding:0 14px;border-radius:12px;border:0;background:#EAEFF6;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--deep)}
+.show:hover{background:#DCE4F1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 24px;flex-wrap:wrap}
+.check{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;cursor:pointer;user-select:none}
+.check input{appearance:none;width:22px;height:22px;border:2px solid #C5CCD6;border-radius:7px;margin:0;display:grid;place-items:center;cursor:pointer;transition:all .15s}
+.check input:checked{background:var(--green);border-color:var(--green)}
+.check input:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.caps{font-size:13.5px;font-weight:700;color:#B54708;display:none}
+.go{width:100%;min-height:56px;border:0;border-radius:999px;background:var(--green);color:#fff;font-weight:800;font-size:16.5px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:12px;transition:filter .2s,transform .1s}
+.go:hover{filter:brightness(1.08)}.go:active{transform:scale(.98)}
+.go:disabled{cursor:wait;filter:saturate(.7)}
+.spin{width:20px;height:20px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .8s linear infinite;display:none}
+.go.busy .spin{display:block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.err{display:none;background:#FEF3F2;color:#B42318;border-radius:14px;padding:12px 16px;font-weight:700;font-size:14.5px;margin-bottom:18px}
+.err.on{display:block;animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.ok{display:none;background:var(--lgreen);color:var(--green);border-radius:14px;padding:12px 16px;font-weight:700;font-size:14.5px;margin-bottom:18px}
+.ok.on{display:block}
+.back{margin-top:26px;text-align:center;font-size:14.5px;color:var(--mute)}
+.back a{color:var(--deep);font-weight:700;text-decoration:none}.back a:hover{text-decoration:underline}
+@media(max-width:820px){
+  body{padding:0;place-items:stretch;background:#fff}
+  .shell{grid-template-columns:1fr;border-radius:0;box-shadow:none;min-height:100%}
+  .side{padding:26px 24px 30px;border-radius:0 0 30px 30px}
+  .side::after{display:none}.side h1{padding-top:34px;margin-top:0;font-size:30px}.side small{display:none}
+  .logo img{height:42px}
+  .main{padding:30px 24px 36px;justify-content:flex-start}
+  .main h2{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <section class="side">
+    <div class="logo"><img src="../../assets/logo-yu-transparent.png" alt="YU Initiative"></div>
+    <h1>Welcome back to the <span>YU team</span> space.</h1>
+    <p>Registrations, messages, volunteers and news for YU Conference 2027, all in one place.</p>
+    <small>For YU Initiative staff only. Every sign-in is checked on our server.</small>
+  </section>
+  <section class="main">
+    <h2>Staff sign in</h2>
+    <p class="lead">Use the username and password the YU team gave you.</p>
+    <div class="err" id="err" role="alert"></div>
+    <div class="ok" id="ok" role="status"></div>
+    <form id="form" novalidate>
+      <div class="f" id="fu"><label for="u">Username</label><div class="box"><input id="u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div></div>
+      <div class="f" id="fp"><label for="p">Password</label><div class="box pw"><input id="p" name="password" type="password" autocomplete="current-password" required><button type="button" class="show" id="show" aria-controls="p" aria-pressed="false">Show</button></div></div>
+      <div class="row"><label class="check"><input type="checkbox" id="remember"> Keep me signed in for 30 days</label><span class="caps" id="caps">Caps Lock is on</span></div>
+      <button class="go" id="go" type="submit"><span class="spin" aria-hidden="true"></span><span id="goT">Sign in</span></button>
+    </form>
+    <p class="back">Not staff? <a href="../../">Go to the YU Initiative website</a></p>
+  </section>
+</div>
+<script>
+{
+const $ = s => document.querySelector(s);
+const err = t => { const e = $('#err'); e.textContent = t; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on') };
+$('#show').onclick = () => { const p = $('#p'), on = p.type === 'password'; p.type = on ? 'text' : 'password'; $('#show').textContent = on ? 'Hide' : 'Show'; $('#show').setAttribute('aria-pressed', on); p.focus() };
+$('#p').addEventListener('keyup', e => { $('#caps').style.display = e.getModifierState && e.getModifierState('CapsLock') ? 'inline' : 'none' });
+['u', 'p'].forEach(id => $('#' + id).addEventListener('input', () => $('#f' + id).classList.remove('bad')));
+try { const u = localStorage.getItem('yu_staff_user'); if (u) { $('#u').value = u; $('#remember').checked = true } } catch {}
+($('#u').value ? $('#p') : $('#u')).focus();
+$('#form').addEventListener('submit', async e => {
+  e.preventDefault(); $('#err').classList.remove('on');
+  const username = $('#u').value.trim(), password = $('#p').value;
+  $('#fu').classList.toggle('bad', !username); $('#fp').classList.toggle('bad', !password);
+  if (!username || !password) { err(!username && !password ? 'Enter your username and password.' : !username ? 'Enter your username.' : 'Enter your password.'); return }
+  if (location.protocol === 'file:') { err('Sign-in works on the live website, once it is deployed on Netlify.'); return }
+  const go = $('#go'); go.disabled = true; go.classList.add('busy'); $('#goT').textContent = 'Signing in…';
+  try {
+    const r = await fetch('/manage/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password, remember: $('#remember').checked }), credentials: 'same-origin' });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { $('#fp').classList.add('bad'); err(j.error || 'Could not sign in. Please try again.'); $('#p').select(); throw 0 }
+    try { $('#remember').checked ? localStorage.setItem('yu_staff_user', username) : localStorage.removeItem('yu_staff_user') } catch {}
+    $('#ok').textContent = 'Signed in. Opening the dashboard…'; $('#ok').classList.add('on'); $('#goT').textContent = 'Opening…';
+    location.replace('/manage/');
+    return;
+  } catch (x) { if (x !== 0) err('No connection. Check your internet and try again.') }
+  go.disabled = false; go.classList.remove('busy'); $('#goT').textContent = 'Sign in';
+});
+}
+</script>
+</body>
+</html>

@@ -125,6 +125,7 @@ fieldset>.fv:first-of-type{clear:both}
 .sh-foot .btn{flex:1}
 .sh-foot .pos{align-self:center;color:var(--mute);font-weight:700;font-size:14px;white-space:nowrap;padding:0 6px}
 body.lock{overflow:hidden}
+@media(max-width:520px){.hide-s{display:none!important}}
 .kick{display:none;color:#BFD0EE;font-weight:700;font-size:14px;margin-bottom:6px}@media(max-width:420px){.bar .who{display:none}.kick{display:block}}
 @media(max-width:600px){.logo img{height:30px}.bar{gap:10px}.bar .who b{font-size:14px;line-height:1.15}.bar .who span{display:none}.bar .who{flex:1 1 auto}.ghost{min-height:38px;padding:0 14px;font-size:13.5px}.bar .acts{gap:6px}.tabs{scroll-padding-left:max(4vw,18px)}.top{padding-bottom:88px}.quick .del{margin-left:0}}
 @media print{body>*:not(.sheet){display:none!important}.sheet{position:static;transform:none;width:auto;box-shadow:none}.sh-foot,.quick,.x{display:none!important}.sh-body{overflow:visible}fieldset{break-inside:avoid;border:1px solid #ddd}}
@@ -136,7 +137,7 @@ body.lock{overflow:hidden}
     <div class="bar">
       <div class="logo"><img src="../assets/logo-yu-transparent.png" alt="YU Initiative"></div>
       <div class="who"><b>Staff dashboard</b><span>YU Initiative</span></div>
-      <div class="acts"><button class="ghost" id="refresh">Refresh</button><a class="ghost" href="../">View site</a></div>
+      <div class="acts"><button class="ghost" id="refresh">Refresh</button><a class="ghost hide-s" href="../">View site</a><button class="ghost" id="out">Sign out</button></div>
     </div>
     <div class="hello"><div class="kick">Staff dashboard</div><h1 id="hi">Welcome back</h1><p id="note">Every form sent from the website lands here. Tap a box to switch lists, then tap a person to see their form.</p></div>
   </div>
@@ -211,6 +212,7 @@ const seen = local.get('yu_seen', {});
 const api = async (path, opt = {}) => {
   const r = await fetch('/manage/api/' + path, { cache: 'no-store', ...opt, headers: { 'Content-Type': 'application/json', ...(opt.headers || {}) } });
   const j = await r.json().catch(() => ({}));
+  if (r.status === 401 && j.signedOut) { location.replace('/manage/login/'); throw new Error('Signed out') }
   if (!r.ok) throw new Error(j.error || 'Server error ' + r.status);
   return j;
 };
@@ -245,6 +247,7 @@ const markSeen = () => { seen[kind] = new Date().toISOString(); local.set('yu_se
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (!b) return; markSeen(); kind = b.dataset.k; say(''); $('#q').value = ''; render(); markSeen() });
 $('#q').addEventListener('input', render);
 $('#refresh').onclick = () => { say(''); load() };
+$('#out').onclick = async () => { try { await fetch('/manage/api/logout', { method: 'POST' }) } catch {} location.replace(location.protocol === 'file:' ? 'login/index.html' : '/manage/login/') };
 
 /* ---------- form view ---------- */
 const answerHTML = (f, v) => {
