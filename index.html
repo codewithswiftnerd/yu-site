@@ -909,8 +909,8 @@ const SITE_HOSTS = [/\.netlify\.app$/, 'yuinitiative.org', 'www.yuinitiative.org
 const ON_NETLIFY = SITE_HOSTS.some(h => h instanceof RegExp ? h.test(location.hostname) : h === location.hostname);
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} } };
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k, d) { try { const x = JSON.parse(localStorage.getItem(k)); return x == null ? d : x } catch (_e) { return d } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (_e) {} } };
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 3500) };
 $('#yr').textContent = new Date().getFullYear();
 
@@ -1002,7 +1002,7 @@ let newsCat = 'All';
 const renderNews = () => {
   const list = allNews();
   $('#homeNews') && ($('#homeNews').innerHTML = list.slice(0,3).map(postHTML).join(''));
-  const q = ($('#newsQ')?.value || '').trim().toLowerCase();
+  const q = (($('#newsQ') || {}).value || '').trim().toLowerCase();
   const f = list.filter(n => (newsCat === 'All' || n.cat === newsCat) && (!q || (n.title + ' ' + n.body + ' ' + n.cat).toLowerCase().includes(q)));
   $('#newsList').innerHTML = f.length ? f.map(postHTML).join('') : `<p class="nores">${q ? 'No updates match your search.' : 'No updates in this category yet.'}</p>`;
   $('#newsFilters').innerHTML = newsCats.map(c => `<button aria-pressed="${c===newsCat}" data-c="${c}">${c}</button>`).join('');
@@ -1075,7 +1075,7 @@ const buildForm = fid => {
 Object.keys(FORMS).forEach(buildForm);
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}` };
 
-const valOf = (form, id, type) => type === 'checkbox' ? $$(`[name="${id}"]:checked`, form).map(i => i.value) : type === 'radio' ? ($(`[name="${id}"]:checked`, form)?.value || '') : ($(`[name="${id}"]`, form)?.value || '').trim();
+const valOf = (form, id, type) => type === 'checkbox' ? $$(`[name="${id}"]:checked`, form).map(i => i.value) : type === 'radio' ? (($(`[name="${id}"]:checked`, form) || {}).value || '') : (($(`[name="${id}"]`, form) || {}).value || '').trim();
 const syncCond = form => $$('.cond', form).forEach(w => { const v = valOf(form, w.dataset.cond, 'radio'); w.classList.toggle('on', w.dataset.vals.split('|').includes(v)) });
 const validate = form => {
   let ok = true, first = null;
@@ -1088,7 +1088,7 @@ const validate = form => {
     if (!bad && v && t === 'number') bad = !(+v >= 10 && +v <= 99);
     w.classList.toggle('bad', bad); if (bad) { ok = false; first = first || w }
   });
-  if (first) { first.scrollIntoView({ block: 'center' }); $('input,select,textarea', first)?.focus({ preventScroll: true }) }
+  if (first) { first.scrollIntoView({ block: 'center' }); { const fi = $('input,select,textarea', first); if (fi) fi.focus({ preventScroll: true }) } }
   return ok;
 };
 const collect = form => { const o = {}; FORMS[form.id].forEach(r => { if (r.length > 1 && r[2] !== 'file') { const v = valOf(form, r[0], r[2]); o[r[0]] = Array.isArray(v) ? v.join('; ') : v } }); return o };
@@ -1104,14 +1104,14 @@ const regProgress = () => { const f = $('#regForm'), req = $$('.f[data-req="1"]'
 
 $$('form[data-kind]').forEach(form => {
   form.addEventListener('change', () => { syncCond(form); if (form.id === 'regForm') { regProgress(); store.set('yu_reg_draft', collect(form)) } });
-  form.addEventListener('input', e => { e.target.closest('.f')?.classList.remove('bad'); if (form.id === 'regForm') regProgress() });
+  form.addEventListener('input', e => { { const fb = e.target.closest('.f'); if (fb) fb.classList.remove('bad') }; if (form.id === 'regForm') regProgress() });
   form.addEventListener('submit', async e => {
     e.preventDefault(); if (!validate(form)) { toast('Please complete the highlighted fields.'); return }
     const btn = $('button[type=submit]', form); btn.disabled = true;
     try {
       {
-        await send(form.dataset.kind, collect(form), $('[name=bot-field]', form)?.value || '');
-        if (form.id === 'regForm') { store.set('yu_reg_draft', null); form.outerHTML = `<div class="done"><h2>You're registered.</h2><p class="lead">Thank you for pre-registering for YU Conference 2027. We will contact you with the date, venue and further updates.</p><p style="margin-top:20px"><a class="btn b-green" href="https://wa.me/?text=${encodeURIComponent('I just registered for YU Conference 2027 – Youthful & Useful! Register here: ' + location.href.split('#')[0] + '#register')}">Invite friends on WhatsApp</a></p></div>`; $('.prog-bar').hidden = true; document.querySelector('.stepper')?.remove(); $('#regWelcome').hidden = true; scrollTo(0,0) }
+        await send(form.dataset.kind, collect(form), ($('[name=bot-field]', form) || {}).value || '');
+        if (form.id === 'regForm') { store.set('yu_reg_draft', null); form.outerHTML = `<div class="done"><h2>You're registered.</h2><p class="lead">Thank you for pre-registering for YU Conference 2027. We will contact you with the date, venue and further updates.</p><p style="margin-top:20px"><a class="btn b-green" href="https://wa.me/?text=${encodeURIComponent('I just registered for YU Conference 2027 – Youthful & Useful! Register here: ' + location.href.split('#')[0] + '#register')}">Invite friends on WhatsApp</a></p></div>`; $('.prog-bar').hidden = true; { const sp = document.querySelector('.stepper'); if (sp) sp.remove() } $('#regWelcome').hidden = true; scrollTo(0,0) }
         else {
           const d = collect(form), who = (d.fullName || d.contact || d.org || '').split(' ')[0];
           const what = { volunteer: 'volunteer application', partnership: 'partnership enquiry', support: 'message', contact: 'message' }[form.dataset.kind] || 'submission';
@@ -1121,14 +1121,14 @@ $$('form[data-kind]').forEach(form => {
           box.scrollIntoView({ block: 'center' });
         }
       }
-    } catch { toast('Could not send. Please check your connection and try again.') }
+    } catch (_e) { toast('Could not send. Please check your connection and try again.') }
     btn && (btn.disabled = false);
   });
 });
 // restore registration draft
 { const d = store.get('yu_reg_draft', null), f = $('#regForm'); if (d) { Object.entries(d).forEach(([k, v]) => { const els = $$(`[name="${k}"]`, f); if (!els.length || !v) return; if (els[0].type === 'radio' || els[0].type === 'checkbox') { const vs = v.split('; '); els.forEach(i => i.checked = vs.includes(i.value)) } else els[0].value = v }); syncCond(f) } regProgress() }
 
-$('#nlForm').addEventListener('submit', async e => { e.preventDefault(); const v = $('#nlEmail').value.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { toast('Enter a valid email address.'); return } try { await send('newsletter', { email: v }); e.target.reset(); toast('Subscribed! Watch your inbox for YU updates.') } catch { toast('Could not subscribe. Please try again.') } });
+$('#nlForm').addEventListener('submit', async e => { e.preventDefault(); const v = $('#nlEmail').value.trim(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { toast('Enter a valid email address.'); return } try { await send('newsletter', { email: v }); e.target.reset(); toast('Subscribed! Watch your inbox for YU updates.') } catch (_e) { toast('Could not subscribe. Please try again.') } });
 
 /* ================= GET INVOLVED TABS ================= */
 const setTab = t => { $$('.tabs [data-t]').forEach(b => b.setAttribute('aria-selected', b.dataset.t === t)); $$('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== t) };
@@ -1149,7 +1149,7 @@ const PAGES = ['home','about','programmes','conference','news','get-involved','g
 const TITLES = {home:'YU Initiative – Youthful & Useful',about:'About Us',programmes:'Our Programmes',conference:'YU Conference 2027',news:'News & Updates','get-involved':'Get Involved',gallery:'Gallery',contact:'Contact Us',register:'Register – YU Conference 2027'};
 window.YU = { validate, collect, toast, allNews, fmtDate, esc, FORMS, syncCond };
 const route = () => {
-  let p = location.hash.slice(1); if (!PAGES.includes(p)) { const el = p && document.getElementById(p); const pg = el?.closest('.page'); p = pg ? pg.id.slice(2) : 'home' }
+  let p = location.hash.slice(1); if (!PAGES.includes(p)) { const el = p && document.getElementById(p); const pg = el && el.closest('.page'); p = pg ? pg.id.slice(2) : 'home' }
   $$('.page').forEach(s => s.hidden = s.id !== 'p-' + p); document.body.dataset.page = p;
   $$('nav.menu a').forEach(a => a.getAttribute('href') === '#' + p ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = p === 'home' ? TITLES.home : TITLES[p] + ' · YU Initiative';

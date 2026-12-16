@@ -97,7 +97,7 @@ const err = t => { const e = $('#err'); e.textContent = t; e.classList.remove('o
 $('#show').onclick = () => { const p = $('#p'), on = p.type === 'password'; p.type = on ? 'text' : 'password'; $('#show').textContent = on ? 'Hide' : 'Show'; $('#show').setAttribute('aria-pressed', on); p.focus() };
 $('#p').addEventListener('keyup', e => { $('#caps').style.display = e.getModifierState && e.getModifierState('CapsLock') ? 'inline' : 'none' });
 ['u', 'p'].forEach(id => $('#' + id).addEventListener('input', () => $('#f' + id).classList.remove('bad')));
-try { const u = localStorage.getItem('yu_staff_user'); if (u) { $('#u').value = u; $('#remember').checked = true } } catch {}
+try { const u = localStorage.getItem('yu_staff_user'); if (u) { $('#u').value = u; $('#remember').checked = true } } catch (_e) {}
 ($('#u').value ? $('#p') : $('#u')).focus();
 $('#form').addEventListener('submit', async e => {
   e.preventDefault(); $('#err').classList.remove('on');
@@ -110,7 +110,7 @@ $('#form').addEventListener('submit', async e => {
     const r = await fetch('/manage/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username, password, remember: $('#remember').checked }), credentials: 'same-origin' });
     const j = await r.json().catch(() => ({}));
     if (!r.ok) { $('#fp').classList.add('bad'); err(j.error || 'Could not sign in. Please try again.'); $('#p').select(); throw 0 }
-    try { $('#remember').checked ? localStorage.setItem('yu_staff_user', username) : localStorage.removeItem('yu_staff_user') } catch {}
+    try { $('#remember').checked ? localStorage.setItem('yu_staff_user', username) : localStorage.removeItem('yu_staff_user') } catch (_e) {}
     $('#ok').textContent = 'Signed in. Opening the dashboard…'; $('#ok').classList.add('on'); $('#goT').textContent = 'Opening…';
     location.replace('/manage/');
     return;
